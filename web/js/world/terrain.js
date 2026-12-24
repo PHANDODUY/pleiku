@@ -1,11 +1,8 @@
 // Địa hình nhiều mức chi tiết (CDLOD): cây tứ phân chọn ô trên CPU, độ cao nội suy B-spline trong vertex shader, khớp với World.H
 import { T, G, standard } from '../gfx/shader.js';
-import { COVER } from './data.js';
-
-// màu sRGB: [chính, phụ, lớp chi tiết]
-export const PAL = []; const P = (c, a, b, d) => PAL[c] = [a, b, d];
-P(COVER.GRASS, '#8a9356', '#aa9f64', 0); P(COVER.URBAN, '#b3a797', '#a48a74', 1); P(COVER.COFFEE, '#6f4a30', '#5c6a35', 3); P(COVER.TEA, '#5f7f36', '#7a5236', 0); P(COVER.PINE, '#8d6040', '#6d6a3c', 2); P(COVER.TREE, '#5e6b36', '#77613c', 3); P(COVER.RED, '#a0502f', '#8b4329', 1); P(COVER.WATER, '#5a5a48', '#6a5a42', 1);
-P(COVER.CROP, '#8b8a48', '#94573a', 1); P(COVER.PINK, '#c08a86', '#a8906a', 0); P(COVER.ROCK, '#85807a', '#7a5a48', 4); P(COVER.PADDY, '#8fa048', '#b0a25a', 0); P(COVER.DAQUY, '#8a9040', '#b59a2c', 0); P(COVER.PLAZA, '#b3aca2', '#a59d94', 7); P(COVER.LAWN, '#7f9454', '#96a05c', 0);
+import { CLS } from './ground.js';
+import { MU, MAT_FN } from '../gfx/mats.js';
+import { GM } from '../gfx/groundmap.js';
 
 export class Terrain {
   constructor(W, tx, far) {
@@ -15,8 +12,8 @@ export class Terrain {
     const nt = new T.DataTexture(nd, w, W.hh); nt.minFilter = T.LinearFilter; nt.magFilter = T.LinearFilter; nt.needsUpdate = true;
     const ct = new T.DataTexture(W.cover, W.cw, W.ch, T.RedFormat, T.UnsignedByteType); ct.minFilter = ct.magFilter = T.NearestFilter; ct.unpackAlignment = 1; ct.needsUpdate = true;
     G.uHt.value = ht; G.uHg.value.set(W.hx0, W.hz0, W.cellH, 0); G.uHs.value.set(W.hw, W.hh); this.nrm = { uNrm: { value: nt } };
-    const lin = c => { const k = new T.Color(c); return new T.Vector3(k.r, k.g, k.b); };
-    this.u = { uCov: { value: ct }, uCg: { value: new T.Vector4(W.x0, W.z0, W.cellC, 0) }, uCs: { value: new T.Vector2(W.cw, W.ch) }, uOrg: { value: new T.Vector2() }, uCamR: { value: new T.Vector3() }, uDet: { value: tx.det }, uNoise: { value: tx.noise }, uFar: { value: far }, uFr: { value: new T.Vector4(W.x0, W.z0, W.x1 - W.x0, W.z1 - W.z0) }, uPa: { value: PAL.map(p => lin(p[0])) }, uPb: { value: PAL.map(p => lin(p[1])) }, uPl: { value: PAL.map(p => p[2]) }, ...this.nrm };
+    const v4 = f => CLS.map(c => new T.Vector4(...f(c)));
+    this.u = { uCov: { value: ct }, uCg: { value: new T.Vector4(W.x0, W.z0, W.cellC, 0) }, uCs: { value: new T.Vector2(W.cw, W.ch) }, uOrg: { value: new T.Vector2() }, uGm: GM.uGm, uGmO: GM.uGmO, uCamR: { value: new T.Vector3() }, uNoise: { value: tx.noise }, uFar: { value: far }, uFr: { value: new T.Vector4(W.x0, W.z0, W.x1 - W.x0, W.z1 - W.z0) }, uCa: { value: v4(c => [...c.ta, c.a]) }, uCb: { value: v4(c => [...c.tb, c.b]) }, uCk: { value: CLS.map(c => c.k) }, ...MU, ...this.nrm };
     const N = 8, pos = [], idx = []; for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) pos.push(i, 0, j); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const a = j * (N + 1) + i, b = a + 1, c = a + N + 1, d = c + 1; if ((i + j) & 1) idx.push(a, c, b, b, c, d); else idx.push(a, c, d, a, d, b); }
     const g = this.geo = new T.InstancedBufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(pos.map((_, i) => i % 3 === 1 ? 1 : 0), 3)); g.setIndex(idx); this.inst = new T.InstancedBufferAttribute(new Float32Array(1400 * 4), 4); this.inst.setUsage(T.DynamicDrawUsage); g.setAttribute('aT', this.inst); g.instanceCount = 0; g.boundingSphere = new T.Sphere(new T.Vector3(), 1e9);
     const mat = standard({ roughness: 1 }, {
@@ -27,18 +24,22 @@ vec4 bs(float f){ float a=1.-f; vec4 w; w.x=a*a*a/6.; w.y=(3.*f*f*f-6.*f*f+4.)/6
 float HH(vec2 p){ vec2 q=(p-uHg.xy)/uHg.z,b=floor(q); ivec2 i=ivec2(b)-1; vec4 wx=bs(q.x-b.x),wy=bs(q.y-b.y); float s=0.; for(int j=0;j<4;j++) s+=wy[j]*dot(wx,vec4(hT(i+ivec2(0,j)),hT(i+ivec2(1,j)),hT(i+ivec2(2,j)),hT(i+ivec2(3,j)))); return s; }`,
       vBegin: `vec2 g_=position.xz, w_=aT.xy+g_*aT.z; float d_=length(vec3(w_.x-uCamR.x,uCamR.y,w_.y-uCamR.z)), m_=clamp((d_/aT.w-.8)/.18,0.,1.); g_-=fract(g_*.5)*2.*m_; w_=aT.xy+g_*aT.z; transformed=vec3(w_.x,HH(w_+uOrg),w_.y); vLv=aT.z;`,
       vNormal: `objectNormal=vec3(0.,1.,0.);`,
-      fPars: `uniform sampler2D uCov,uNrm,uNoise,uFar; uniform highp sampler2DArray uDet; uniform vec4 uCg,uHg,uFr; uniform vec2 uCs,uHs; uniform vec3 uPa[15],uPb[15]; uniform float uPl[15]; varying float vLv; vec3 gN;
-int cv(ivec2 p){ return int(texelFetch(uCov,clamp(p,ivec2(0),ivec2(uCs)-1),0).r*255.+.5); }`,
+      fPars: `uniform sampler2D uCov,uNrm,uNoise,uFar,uGm; uniform vec4 uCg,uHg,uFr,uGmO; uniform vec2 uCs,uHs; uniform vec4 uCa[15],uCb[15]; uniform float uCk[15]; varying float vLv; vec3 gN; ${MAT_FN}
+int cv(ivec2 p){ return int(texelFetch(uCov,clamp(p,ivec2(0),ivec2(uCs)-1),0).r*255.+.5); }
+Mt cls(int c,vec2 P,vec2 gx,vec2 gy,float t,float z){ float k=1.-uCk[c], m=smoothstep(k-.16,k+.16,t); vec4 A=uCa[c],B=uCb[c]; Mt a,b; if(m<.97){ a=mtn(int(A.w+.5),P,gx,gy,z); a.c*=A.rgb; if(m<.03) return a; } b=mtn(int(B.w+.5),P,gx,gy,fract(z+.37)); b.c*=B.rgb; if(m>=.97) return b; return mBlend(a,b,m); }`,
       fSurf: `
-vec2 P=vW.xz; float dst=length(vW-cameraPosition); vec4 nL=texture2D(uNoise,P*.0047),nM=texture2D(uNoise,P*.043); vec2 ns=(texture2D(uNrm,((P-uHg.xy)/uHg.z+.5)/uHs).rg-.5)*2.56; gN=normalize(vec3(-ns.x,1.,-ns.y));
-vec2 q=(P-uCg.xy)/uCg.z+(nM.rg-.5)*.8+(nL.gr-.5)*.5, b=floor(q), f=smoothstep(.18,.82,q-b); ivec2 i=ivec2(b); int c0=cv(i),c1=cv(i+ivec2(1,0)),c2=cv(i+ivec2(0,1)),c3=cv(i+ivec2(1,1)); vec4 w=vec4((1.-f.x)*(1.-f.y),f.x*(1.-f.y),(1.-f.x)*f.y,f.x*f.y);
-float t=clamp(nL.r*.75+nM.g*.55-.18,0.,1.); vec3 c=w.x*mix(uPa[c0],uPb[c0],t)+w.y*mix(uPa[c1],uPb[c1],t)+w.z*mix(uPa[c2],uPb[c2],t)+w.w*mix(uPa[c3],uPb[c3],t);
-int cm=c0; float wm=w.x; if(w.y>wm){ wm=w.y; cm=c1; } if(w.z>wm){ wm=w.z; cm=c2; } if(w.w>wm) cm=c3; bool inF=P.x>uFr.x&&P.y>uFr.y&&P.x<uFr.x+uFr.z&&P.y<uFr.y+uFr.w; if(!inF){ c=mix(uPa[0],uPa[5],smoothstep(.35,.65,nL.r)); cm=5; }
-float ly=uPl[cm]; vec3 d1=texture(uDet,vec3(P*(ly>6.5?.25:.36),ly)).rgb*2., d2=texture(uDet,vec3(P*.047+.3,ly)).rgb*2.; float kn=1.-smoothstep(40.,190.,dst); c*=mix(vec3(1.),d1,kn)*mix(vec3(1.),d2,cm==1?.22:.4);
-if(cm==3||cm==8||cm==2){ float r=sin((P.x*.55+P.y*.84+nM.r*1.5)*(cm==2?2.1:cm==3?4.2:3.2)); c=mix(c,cm==8?vec3(.22,.09,.045):cm==3?vec3(.1,.17,.04):c*.8,smoothstep(.2,.9,r)*.35*(1.-smoothstep(120.,500.,dst))); }
-float sl=length(ns); c=mix(c,vec3(.25,.095,.05),smoothstep(.42,.8,sl+nM.r*.2)*.7);
-if(inF){ vec2 fu=(P-uFr.xy)/uFr.zw; vec3 fc=texture2D(uFar,vec2(fu.x,1.-fu.y)).rgb; c=mix(c,fc*(.9+.2*nM.g),smoothstep(350.,1100.,dst)); }
-c*=1.-uWet*.36; diffuseColor.rgb=c*.8; roughnessFactor=mix(.95,.55,uWet); normal=normalize((viewMatrix*vec4(gN,0.)).xyz);`,
+vec2 P=vW.xz, gx=dFdx(P), gy=dFdy(P); float dst=length(vW-cameraPosition); vec4 nL=texture2D(uNoise,P*.0047),nM=texture2D(uNoise,P*.043),nS=texture2D(uNoise,P*.23); vec2 ns=(texture2D(uNrm,((P-uHg.xy)/uHg.z+.5)/uHs).rg-.5)*2.56; gN=normalize(vec3(-ns.x,1.,-ns.y));
+vec2 q=(P-uCg.xy)/uCg.z+(nM.rg-.5)*1.1+(nL.gr-.5)*.6+(nS.rg-.5)*.16, b=floor(q), f=smoothstep(.1,.9,q-b); ivec2 i=ivec2(b); int c0=cv(i),c1=cv(i+ivec2(1,0)),c2=cv(i+ivec2(0,1)),c3=cv(i+ivec2(1,1)); vec4 w=vec4((1.-f.x)*(1.-f.y),f.x*(1.-f.y),(1.-f.x)*f.y,f.x*f.y);
+vec4 W=vec4(w.x+(c1==c0?w.y:0.)+(c2==c0?w.z:0.)+(c3==c0?w.w:0.), w.y+(c0==c1?w.x:0.)+(c2==c1?w.z:0.)+(c3==c1?w.w:0.), w.z+(c0==c2?w.x:0.)+(c1==c2?w.y:0.)+(c3==c2?w.w:0.), w.w+(c0==c3?w.x:0.)+(c1==c3?w.y:0.)+(c2==c3?w.z:0.));
+int ca=c0; float wa=W.x; if(W.y>wa){ wa=W.y; ca=c1; } if(W.z>wa){ wa=W.z; ca=c2; } if(W.w>wa){ wa=W.w; ca=c3; } int cb=ca; float wb=0.; if(c0!=ca&&W.x>wb){ wb=W.x; cb=c0; } if(c1!=ca&&W.y>wb){ wb=W.y; cb=c1; } if(c2!=ca&&W.z>wb){ wb=W.z; cb=c2; } if(c3!=ca&&W.w>wb){ wb=W.w; cb=c3; }
+bool inF=P.x>uFr.x&&P.y>uFr.y&&P.x<uFr.x+uFr.z&&P.y<uFr.y+uFr.w; if(!inF){ ca=nL.r>.5?5:0; wb=0.; }
+float t=clamp(nM.g*.62+nL.r*.42+nS.r*.22-.13,0.,1.), z=fract(nL.g*1.7+nM.r*.6); Mt m=cls(ca,P,gx,gy,t,z); if(wb>.04) m=mBlend(m,cls(cb,P,gx,gy,t,z),clamp(wb/(wa+wb),0.,.5));
+vec4 gm=vec4(0.); vec2 gu=(P-uGmO.xy)*uGmO.z+.5; float gk=smoothstep(.5,.46,max(abs(gu.x-.5),abs(gu.y-.5)))*uGmO.w; if(gk>0.){ vec4 g1=textureLod(uGm,gu,3.),g2=textureLod(uGm,gu,4.5); float rd=max(g1.r,g2.r*1.3)*gk, bd=max(g1.g,g2.g)*gk; float e=smoothstep(.10,.75,rd+bd*.8+(nS.g-.5)*.7); if(e>.02){ Mt d=mtx(nM.r>.52?M_RED:M_DIRT,P,gx,gy); d.c*=nM.r>.52?vec3(1.3,1.2,1.1):vec3(.95,.82,.76); m=mBlend(m,d,e*.72); } float li=g2.b*gk; if(li>.05){ Mt d=mtx(M_LITTER,P+.7,gx,gy); d.c*=vec3(1.7,1.4,1.1); m=mBlend(m,d,clamp(li*.75*nS.r*1.5,0.,.62)); } }
+float sl=length(ns); if(sl>.34){ Mt d=mtn(M_REDMUD,P,gx,gy,z); m=mBlend(m,d,smoothstep(.36,.75,sl+(nM.g-.5)*.3)*.9); }
+vec3 c=m.c; c*=.80+.42*nL.g; c*=mix(vec3(1.),mix(vec3(1.10,1.02,.86),vec3(.90,1.0,.94),nL.b),.7); c*=.86+.28*nM.g;
+if(ca==3||ca==8){ float r=sin((P.x*.55+P.y*.84+nM.r*1.5)*(ca==3?4.2:3.2)); c=mix(c,ca==8?c*.5:vec3(.05,.085,.022),smoothstep(.2,.9,r)*(ca==3?.55:.5)*(1.-smoothstep(160.,600.,dst))); }
+if(inF&&dst>420.){ vec2 fu=(P-uFr.xy)/uFr.zw; vec3 fc=texture2D(uFar,vec2(fu.x,1.-fu.y)).rgb; c=mix(c,fc*(.86+.28*nM.g),smoothstep(450.,1200.,dst)); }
+float nk=1.-smoothstep(25.,140.,dst), pud=uWet*smoothstep(.62,.40,m.h*.35+nM.g*.8); c*=mix(1.,.46,uWet*.85); gAO=mix(1.,.5+.5*m.h,nk*.8); diffuseColor.rgb=c; roughnessFactor=mix(mix(m.r,.42,uWet*.7),.07,pud*step(sl,.12)); vec2 tn=m.n*(1.-pud*.9)*mix(.45,1.,nk); vec3 Nw=normalize(vec3(gN.x+tn.x,gN.y,gN.z+tn.y)); normal=normalize((viewMatrix*vec4(Nw,0.)).xyz);`,
     });
     this.mesh = new T.Mesh(g, mat); this.mesh.frustumCulled = false;  this.fr = new T.Frustum(); this.m4 = new T.Matrix4(); this.box = new T.Box3(); this.lod = 1;
     // cao nhất, thấp nhất theo ô 1024 m để loại ô ngoài khung nhìn

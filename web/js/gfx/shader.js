@@ -104,8 +104,8 @@ varying vec3 vW; varying float vGH;
 float gAO,gSpecO; vec3 gTrans;
 vec3 shE(vec3 n){ return max(uSH[0]*.886227+(uSH[1]*n.y+uSH[2]*n.z+uSH[3]*n.x)*1.023328+(uSH[4]*(n.x*n.y)+uSH[5]*(n.y*n.z)+uSH[7]*(n.x*n.z))*.858086+uSH[6]*(.743125*n.z*n.z-.247708)+uSH[8]*.429043*(n.x*n.x-n.y*n.y),vec3(0.)); }
 #if PROBES == 1
-uniform highp sampler3D uPrb; uniform vec4 uPrbO;
-float skyVis(vec3 wp,vec3 n){ vec3 q=wp+n*1.7; float h=max(vGH+n.y*1.7,0.); vec4 t=textureLod(uPrb,vec3(q.xz*uPrbO.x,(h*uPrbO.y+.5)*uPrbO.z).xzy,0.); vec3 b=(t.xyz*2.-1.); float f=smoothstep(uPrbO.w,uPrbO.w*.8,length(wp.xz-cameraPosition.xz)); return mix(1.,clamp(t.w+dot(b,n),.03,1.),f); }
+uniform highp sampler3D uPrb; uniform vec4 uPrbO; // tâm x, z; w: đã sẵn sàng
+float skyVis(vec3 wp,vec3 n){ vec3 q=wp+n*1.5; vec2 u=(q.xz-uPrbO.xy)/256.+.5; float h=max(vGH+n.y*1.5,0.); vec4 t=textureLod(uPrb,vec3(u,((h-.9)/2.5+.5)/12.),0.); float sd=clamp(t.g+2.*dot(t.rb-.5,n.xz),0.,1.), v=n.y>0.?mix(sd,t.a,n.y*n.y):sd; vec2 e=abs(u-.5); return mix(1.,max(v,.02),smoothstep(.5,.43,max(e.x,e.y))*uPrbO.w); }
 #endif
 #if LAMPS > 0
 uniform sampler2D uLampG; uniform highp sampler2D uLampD; uniform vec4 uLampO;

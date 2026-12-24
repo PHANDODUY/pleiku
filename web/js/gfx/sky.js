@@ -86,11 +86,12 @@ if(d.y<0.) c=mix(c,uGroundL,uEnv>.5?smoothstep(.02,-.10,d.y):smoothstep(0.,-.05,
     const kE = useMoon ? moonE : sun; G.uKeyE.value.set(...kE); G.uKeyDir.value.copy(this.key); G.uSunDir.value.copy(s);
     if (w.storm > .4) { this.nextBolt -= dt; if (this.nextBolt < 0) { this.nextBolt = 4 + Math.random() * 11; this.flash = 1; this.onThunder && this.onThunder(.5 + Math.random() * 2.5); } } this.flash = Math.max(0, this.flash - dt * 3.4); const fl = this.flash * (Math.sin(this.flash * 40) > -.2 ? 1 : .2);
 
-    // ánh sáng gián tiếp: chiếu trời lên điều hoà cầu, cộng phần đất và nhà hắt lại
-    const L = this.L, sy = Math.max(s.y, 0), pre = skySH(L, [s.x, s.y, s.z], E0, [0, 0, 0], null), skyE = pre.up, direct = sun.map(v => v * sy), clear = lum(st) * E0 * sy + lum(skyE);
+    // ánh sáng gián tiếp: chiếu trời lên điều hoà cầu, cộng phần đất và nhà hắt lại. amb: đưa độ rọi khuếch tán về mức đo thực tế
+    // (khoảng 15% nắng trực tiếp lúc trưa, 20% khi nắng xiên, thêm phần mây trắng hắt xuống)
+    const amb = lerp(1.95, 1.5, smooth(5, 35, el)) * (1 + cov * .25), L = this.L, sy = Math.max(s.y, 0), pre = skySH(L, [s.x, s.y, s.z], E0, [0, 0, 0], null), skyE = pre.up.map(v => v * amb), direct = sun.map(v => v * sy), clear = lum(st) * E0 * sy + lum(skyE);
     const gl = clear * (.30 - .16 * w.rain - .06 * w.storm) / Math.PI, gc = [gl * .97, gl, gl * 1.05]; const mixE = skyE.map((v, i) => lerp(v + nk * [.012, .019, .040][i] * .55, gc[i] * Math.PI * .95 + nk * .012, grey)); const day = 1 - night;
     const gr = [.17, .135, .095].map((a, i) => a * (direct[i] * (1 - grey * .6) + mixE[i]) / Math.PI); const res = skySH(L, [s.x, s.y, s.z], E0, gr, [0, 1, 2].map(i => nk * [.0042, .0066, .0135][i])), S = res.sh;
-    for (let i = 0; i < 9; i++) { const o = i * 3, g0 = i ? (i === 1 ? .488603 * Math.PI * .8 : 0) : .282095 * Math.PI * 4 * .72; G.uSH.value[i].set(...[0, 1, 2].map(q => lerp(S[o + q], gc[q] * g0, grey) + fl * (i ? 0 : 1.2))); }
+    for (let i = 0; i < 9; i++) { const o = i * 3, g0 = i ? (i === 1 ? .488603 * Math.PI * .8 : 0) : .282095 * Math.PI * 4 * .72; G.uSH.value[i].set(...[0, 1, 2].map(q => lerp(S[o + q] * amb, gc[q] * g0, grey) + fl * (i ? 0 : 1.2))); }
     const cl = 1 - grey * .5; this.skyE = mixE; G.uGrey.value.set(gc[0], gc[1], gc[2], grey * .94); G.uBounce.value.set(...[.33, .285, .225].map((a, i) => a * (direct[i] * .55 * cl + kE[i] * .10 * day + mixE[i] * .62)));
     this.u.uGroundL.value.set(...gr); this.u.uSunL.value.set(...st.map(v => v * 950 * w.sun)); this.u.uMoonK.value = mk * .9; this.u.uStar.value = smooth(-6, -13, el) * (1 - grey) * .5; this.u.uFlash.value = fl * .8; this.u.uBow.value = w.bow * sat(el / 5) * (el < 42 ? 1 : 0) * .5 * clearSun / 3;
 
@@ -98,7 +99,7 @@ if(d.y<0.) c=mix(c,uGroundL,uEnv>.5?smoothstep(.02,-.10,d.y):smoothstep(0.,-.05,
     const dawn = smooth(4.4, 5.6, this.hour) * (1 - smooth(6.9, 8.4, this.hour)), mist = Math.max(w.mist, dawn * .42), hk = w.haze * (1 + dawn * 1.1); G.uBeta.value.set(9.5e-6 + 4.6e-5 * hk, 1.95e-5 + 4.7e-5 * hk, 4.3e-5 + 4.9e-5 * hk);
     G.uMist.value.set(mist * .0052 + w.rain * .0006, .034 - .016 * w.mist, this.fogY ?? 60, .62); G.uMistC.value.set(...mixE.map(v => v / Math.PI * .92));
     // phơi sáng cơ sở: mắt thích nghi một phần, nên chiều và đêm vẫn tối hơn trưa
-    const a = .17 * (lum(mixE) + lum(direct) * .8 + (useMoon ? lum(moonE) * .6 : lum(sun) * .16)) / Math.PI + .0011; this.exposure = clamp(.082 / Math.pow(a, .80), .35, 13) * (1 + w.hot * .06);
+    const a = .17 * (lum(mixE) + lum(direct) * .8 + (useMoon ? lum(moonE) * .6 : lum(sun) * .16)) / Math.PI + .0011; this.exposure = clamp(.098 / Math.pow(a, .84), .35, 13) * (1 + w.hot * .06);
     G.uWind.value = w.wind; G.uWet.value = w.wet; G.uRain.value = w.rain; G.uNight.value = night; G.uHour.value = this.hour; G.uSeason.value = w.season; G.uCloudP.value.set(this.off.x, this.off.y, cov, (1 - grey) * smooth(-1, 6, el)); this.off.x += dt * 26 * w.wind; this.off.y += dt * 11 * w.wind;
     const lamp = Math.max(1 - smooth(-3.5, 1.2, el), smooth(.5, .9, w.rain) * .6); this.lamp = G.uLampOn.value = lamp; const h = this.hour, late = h < 4.5 ? 0 : h < 6 ? smooth(4.5, 6, h) : h < 21 ? 1 : 1 - smooth(21, 23.6, h); this.late = late;
     this.lit = [lerp(.07, .62, late) * (h > 5 && h < 17 ? .4 : 1), h > 6 && h < 21.5 ? .92 : h >= 21.5 && h < 23.5 ? .4 : .1, lamp * lerp(.25, 1, late) * .95];

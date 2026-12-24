@@ -1,12 +1,13 @@
 // Ảnh toàn cảnh nhìn từ trên xuống: phủ lên địa hình ở xa để thấy đường và mái nhà.
 import { canvas, tex } from './textures.js';
 import { T } from '../gfx/shader.js';
-import { PAL } from './terrain.js';
+import { CLS, clsColor, toS } from './ground.js';
+import { AVG } from '../gfx/matlist.js';
 import { TINS } from './houses.js';
 import { hash } from '../core/util.js';
 
 export function farMap(W, big) {
-  const h = big ? 2048 : 1024, w = Math.round(h * (W.x1 - W.x0) / (W.z1 - W.z0)), [c, g] = canvas(w, h), k = h / (W.z1 - W.z0), im = new ImageData(W.cw, W.ch), col = PAL.map(p => p.slice(0, 2).map(s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16))));
+  const h = big ? 2048 : 1024, w = Math.round(h * (W.x1 - W.x0) / (W.z1 - W.z0)), [c, g] = canvas(w, h), k = h / (W.z1 - W.z0), im = new ImageData(W.cw, W.ch), col = CLS.map((q, c) => { const m = clsColor(c), a = AVG[q.a].map((v, i) => v * q.ta[i]); return [m.map(toS), a.map(toS)]; });
   for (let j = 0, o = 0; j < W.ch; j++) for (let i = 0; i < W.cw; i++, o += 4) { const a = col[W.cover[j * W.cw + i]], t = hash(i >> 1, j >> 1, 9), u = hash(i, j, 3); for (let q = 0; q < 3; q++) im.data[o + q] = (a[0][q] * (1 - t * .6) + a[1][q] * t * .6) * (.86 + u * .22); im.data[o + 3] = 255; }
   const [t, tg] = canvas(W.cw, W.ch); tg.putImageData(im, 0, 0); g.imageSmoothingEnabled = true; g.drawImage(t, 0, 0, w, h);
   const X = x => (x - W.x0) * k, Z = z => (z - W.z0) * k;
