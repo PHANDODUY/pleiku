@@ -1,0 +1,1227 @@
+{
+"ambientcg/AsphaltDamageSet001": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/AsphaltDamageSet002": {
+"ok": true,
+"files": 8,
+"errors": []
+},
+"ambientcg/Foliage001": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Foliage002": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Foliage003": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Foliage006": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Foliage007": {
+"ok": true,
+"files": 8,
+"errors": []
+},
+"ambientcg/Foliage008": {
+"ok": true,
+"files": 8,
+"errors": []
+},
+"ambientcg/Grass001": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Grass002": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Grass003": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Grass004": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Grass005": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Grass006": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Grass007": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Grass008": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Ground022": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Ground023": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Ground026": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Ground027": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Ground029": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Ground037": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Ground039": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Ground042": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Ground048": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Ground049A": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Ground051": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Ground052": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Ground054": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Ground063": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Ground066": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Ground068": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Ground070": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Ground080": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Ground103": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Ground104": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Ground106": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Ground107": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Ground108": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Ground109": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Ground110": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Ground111": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/Ground112": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/LeafSet004": {
+"ok": true,
+"files": 8,
+"errors": []
+},
+"ambientcg/LeafSet005": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/LeafSet009": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/LeafSet010": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/LeafSet013": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/LeafSet014": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/LeafSet015": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/LeafSet016": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/LeafSet017": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/LeafSet018": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/LeafSet019": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/LeafSet021": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/LeafSet022": {
+"ok": true,
+"files": 8,
+"errors": []
+},
+"ambientcg/LeafSet023": {
+"ok": true,
+"files": 8,
+"errors": []
+},
+"ambientcg/LeafSet024": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/LeafSet025": {
+"ok": true,
+"files": 8,
+"errors": []
+},
+"ambientcg/LeafSet026": {
+"ok": true,
+"files": 8,
+"errors": []
+},
+"ambientcg/LeafSet027": {
+"ok": true,
+"files": 8,
+"errors": []
+},
+"ambientcg/LeafSet028": {
+"ok": true,
+"files": 8,
+"errors": []
+},
+"ambientcg/LeafSet029": {
+"ok": true,
+"files": 8,
+"errors": []
+},
+"ambientcg/LeafSet030": {
+"ok": true,
+"files": 8,
+"errors": []
+},
+"ambientcg/ScatteredLeaves001": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/ScatteredLeaves008": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"ambientcg/ScatteredLeaves009": {
+"ok": true,
+"files": 7,
+"errors": []
+},
+"polyhaven/Barrel_01": {
+"ok": true,
+"tris": 2682,
+"errors": []
+},
+"polyhaven/Camera_01": {
+"ok": true,
+"tris": 26987,
+"errors": []
+},
+"polyhaven/CoffeeCart_01": {
+"ok": true,
+"tris": 27659,
+"errors": []
+},
+"polyhaven/Television_01": {
+"ok": true,
+"tris": 1918,
+"errors": []
+},
+"polyhaven/WetFloorSign_01": {
+"ok": true,
+"tris": 228,
+"errors": []
+},
+"polyhaven/WoodenTable_01": {
+"ok": true,
+"tris": 952,
+"errors": []
+},
+"polyhaven/anthurium_botany_01": {
+"ok": true,
+"tris": 67152,
+"errors": []
+},
+"polyhaven/asphalt_02": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/asphalt_04": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/bamboo_wall_02": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/bananas": {
+"ok": true,
+"tris": 46868,
+"errors": []
+},
+"polyhaven/bark_debris_01": {
+"ok": true,
+"tris": 193406,
+"errors": []
+},
+"polyhaven/barrel_03": {
+"ok": true,
+"tris": 1473,
+"errors": []
+},
+"polyhaven/belfast_sunset_puresky": {
+"ok": true,
+"files": 1,
+"errors": []
+},
+"polyhaven/boulder_01": {
+"ok": true,
+"tris": 66122,
+"errors": []
+},
+"polyhaven/brown_mud_02": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/brown_mud_leaves_01": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/calathea_orbifolia_01": {
+"ok": true,
+"tris": 16688,
+"errors": []
+},
+"polyhaven/cardboard_box_01": {
+"ok": true,
+"tris": 16952,
+"errors": []
+},
+"polyhaven/celandine_01": {
+"ok": true,
+"tris": 8966,
+"errors": []
+},
+"polyhaven/cement_bag": {
+"ok": true,
+"tris": 844,
+"errors": []
+},
+"polyhaven/clay_roof_tiles_03": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/compost_bags": {
+"ok": true,
+"tris": 18708,
+"errors": []
+},
+"polyhaven/concrete_floor_02": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/concrete_pavers": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/concrete_road_barrier": {
+"ok": true,
+"tris": 60928,
+"errors": []
+},
+"polyhaven/corrugated_iron_03": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/covered_car": {
+"ok": true,
+"tris": 12592,
+"errors": []
+},
+"polyhaven/dandelion_01": {
+"ok": true,
+"tris": 54764,
+"errors": []
+},
+"polyhaven/dead_tree_trunk": {
+"ok": true,
+"tris": 101802,
+"errors": []
+},
+"polyhaven/dry_branches_medium_01": {
+"ok": true,
+"tris": 16803,
+"errors": []
+},
+"polyhaven/exterior_aircon_unit": {
+"ok": true,
+"tris": 18986,
+"errors": []
+},
+"polyhaven/farm_soil": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/fern_02": {
+"ok": true,
+"tris": 6232,
+"errors": []
+},
+"polyhaven/fire_hydrant": {
+"ok": true,
+"tris": 86316,
+"errors": []
+},
+"polyhaven/flood_lights": {
+"ok": true,
+"tris": 76868,
+"errors": []
+},
+"polyhaven/flower_gazania": {
+"ok": true,
+"tris": 14340,
+"errors": []
+},
+"polyhaven/flower_heliophila": {
+"ok": true,
+"tris": 101621,
+"errors": []
+},
+"polyhaven/folding_wooden_stool": {
+"ok": true,
+"tris": 6324,
+"errors": []
+},
+"polyhaven/football": {
+"ok": true,
+"tris": 4296,
+"errors": []
+},
+"polyhaven/forest_leaves_03": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/forest_leaves_04": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/garden_hose_wall_mounted_01": {
+"ok": true,
+"tris": 11684,
+"errors": []
+},
+"polyhaven/granite_tile_03": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/grass_bermuda_01": {
+"ok": true,
+"tris": 941,
+"errors": []
+},
+"polyhaven/grass_medium_01": {
+"ok": true,
+"tris": 24730,
+"errors": []
+},
+"polyhaven/grass_medium_02": {
+"ok": true,
+"tris": 7842,
+"errors": []
+},
+"polyhaven/green_metal_rust": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/hand_truck": {
+"ok": true,
+"tris": 13220,
+"errors": []
+},
+"polyhaven/industrial_pastic_container": {
+"ok": true,
+"tris": 7118,
+"errors": []
+},
+"polyhaven/industrial_wall_lamp": {
+"ok": true,
+"tris": 4446,
+"errors": []
+},
+"polyhaven/island_tree_01": {
+"ok": true,
+"files": 2,
+"errors": []
+},
+"polyhaven/island_tree_02": {
+"ok": true,
+"files": 2,
+"errors": []
+},
+"polyhaven/island_tree_03": {
+"ok": true,
+"files": 2,
+"errors": []
+},
+"polyhaven/jacaranda_tree": {
+"ok": true,
+"files": 2,
+"errors": []
+},
+"polyhaven/japanese_camphor_bark": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/kloofendal_48d_partly_cloudy_puresky": {
+"ok": true,
+"files": 1,
+"errors": []
+},
+"polyhaven/kloppenheim_06_puresky": {
+"ok": true,
+"files": 1,
+"errors": []
+},
+"polyhaven/ladder_sectioned_01": {
+"ok": true,
+"tris": 29140,
+"errors": []
+},
+"polyhaven/large_iron_gate": {
+"ok": true,
+"tris": 38140,
+"errors": []
+},
+"polyhaven/long_white_tiles": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/metal_jerrycan": {
+"ok": true,
+"tris": 20022,
+"errors": []
+},
+"polyhaven/metal_stool_01": {
+"ok": true,
+"tris": 8334,
+"errors": []
+},
+"polyhaven/metal_stool_02": {
+"ok": true,
+"tris": 6532,
+"errors": []
+},
+"polyhaven/metal_stool_03": {
+"ok": true,
+"tris": 6576,
+"errors": []
+},
+"polyhaven/metal_trash_can": {
+"ok": true,
+"tris": 13960,
+"errors": []
+},
+"polyhaven/modular_chainlink_fence": {
+"ok": true,
+"tris": 89232,
+"errors": []
+},
+"polyhaven/modular_electric_cables": {
+"ok": true,
+"tris": 42078,
+"errors": []
+},
+"polyhaven/modular_electricity_poles": {
+"ok": true,
+"tris": 200610,
+"errors": []
+},
+"polyhaven/modular_metal_gutter": {
+"ok": true,
+"tris": 16490,
+"errors": []
+},
+"polyhaven/modular_pipes_plastic_01": {
+"ok": true,
+"tris": 47788,
+"errors": []
+},
+"polyhaven/modular_street_seating": {
+"ok": true,
+"tris": 25156,
+"errors": []
+},
+"polyhaven/namaqualand_boulder_02": {
+"ok": true,
+"tris": 97964,
+"errors": []
+},
+"polyhaven/namaqualand_boulder_03": {
+"ok": true,
+"tris": 64826,
+"errors": []
+},
+"polyhaven/namaqualand_boulder_04": {
+"ok": true,
+"tris": 59066,
+"errors": []
+},
+"polyhaven/namaqualand_boulder_05": {
+"ok": true,
+"tris": 89618,
+"errors": []
+},
+"polyhaven/namaqualand_boulder_06": {
+"ok": true,
+"tris": 109114,
+"errors": []
+},
+"polyhaven/nettle_plant": {
+"ok": true,
+"tris": 31304,
+"errors": []
+},
+"polyhaven/old_tyre": {
+"ok": true,
+"tris": 2880,
+"errors": []
+},
+"polyhaven/outdoor_table_chair_set_01": {
+"ok": true,
+"tris": 9828,
+"errors": []
+},
+"polyhaven/overcast_soil_puresky": {
+"ok": true,
+"files": 1,
+"errors": []
+},
+"polyhaven/pachira_aquatica_01": {
+"ok": true,
+"files": 2,
+"errors": []
+},
+"polyhaven/painted_metal_shutter": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/painted_plaster_wall": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/painted_wooden_bench": {
+"ok": true,
+"tris": 630,
+"errors": []
+},
+"polyhaven/palm_tree_bark": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/park_dirt": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/patterned_concrete_pavers": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/periwinkle_plant": {
+"ok": true,
+"tris": 34350,
+"errors": []
+},
+"polyhaven/pine_bark": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/pine_sapling_medium": {
+"ok": true,
+"files": 2,
+"errors": []
+},
+"polyhaven/pine_sapling_small": {
+"ok": true,
+"files": 2,
+"errors": []
+},
+"polyhaven/pine_tree_01": {
+"ok": true,
+"files": 2,
+"errors": []
+},
+"polyhaven/planter_box_01": {
+"ok": true,
+"tris": 8094,
+"errors": []
+},
+"polyhaven/planter_box_02": {
+"ok": true,
+"tris": 10944,
+"errors": []
+},
+"polyhaven/planter_box_03": {
+"ok": true,
+"tris": 13112,
+"errors": []
+},
+"polyhaven/planter_pot_clay": {
+"ok": true,
+"tris": 3080,
+"errors": []
+},
+"polyhaven/plastered_wall_03": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/plastic_bottle_gallon": {
+"ok": true,
+"tris": 13728,
+"errors": []
+},
+"polyhaven/plastic_broom": {
+"ok": true,
+"tris": 18736,
+"errors": []
+},
+"polyhaven/plastic_crate_01": {
+"ok": true,
+"tris": 18320,
+"errors": []
+},
+"polyhaven/plastic_crate_02": {
+"ok": true,
+"tris": 5840,
+"errors": []
+},
+"polyhaven/plastic_crate_03": {
+"ok": true,
+"tris": 21740,
+"errors": []
+},
+"polyhaven/plastic_jerrycan": {
+"ok": true,
+"tris": 7348,
+"errors": []
+},
+"polyhaven/plastic_monobloc_chair_01": {
+"ok": true,
+"tris": 3356,
+"errors": []
+},
+"polyhaven/plastic_thermos": {
+"ok": true,
+"tris": 5514,
+"errors": []
+},
+"polyhaven/potted_plant_01": {
+"ok": true,
+"tris": 176226,
+"errors": []
+},
+"polyhaven/potted_plant_02": {
+"ok": true,
+"tris": 69806,
+"errors": []
+},
+"polyhaven/potted_plant_04": {
+"ok": true,
+"tris": 8929,
+"errors": []
+},
+"polyhaven/power_box_01": {
+"ok": true,
+"tris": 21272,
+"errors": []
+},
+"polyhaven/propane_tank": {
+"ok": true,
+"tris": 5238,
+"errors": []
+},
+"polyhaven/qwantani_puresky": {
+"ok": true,
+"files": 1,
+"errors": []
+},
+"polyhaven/red_brick": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/red_dirt_mud_01": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/red_laterite_soil_stones": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/red_mud_stones": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/road_damaged": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/rock_07": {
+"ok": true,
+"tris": 14844,
+"errors": []
+},
+"polyhaven/rock_09": {
+"ok": true,
+"tris": 12416,
+"errors": []
+},
+"polyhaven/rock_face_01": {
+"ok": true,
+"tris": 20174,
+"errors": []
+},
+"polyhaven/rock_face_02": {
+"ok": true,
+"tris": 29566,
+"errors": []
+},
+"polyhaven/rock_face_04": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/rock_moss_set_01": {
+"ok": true,
+"tris": 63127,
+"errors": []
+},
+"polyhaven/rock_wall_08": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/rollershutter_door": {
+"ok": true,
+"tris": 1104,
+"errors": []
+},
+"polyhaven/rollershutter_window_01": {
+"ok": true,
+"tris": 1104,
+"errors": []
+},
+"polyhaven/rollershutter_window_02": {
+"ok": true,
+"tris": 1120,
+"errors": []
+},
+"polyhaven/rollershutter_window_03": {
+"ok": true,
+"tris": 1120,
+"errors": []
+},
+"polyhaven/roof_07": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/root_cluster_01": {
+"ok": true,
+"tris": 225261,
+"errors": []
+},
+"polyhaven/round_wooden_table_01": {
+"ok": true,
+"tris": 8640,
+"errors": []
+},
+"polyhaven/rural_asphalt_road": {
+"ok": true,
+"files": 1,
+"errors": []
+},
+"polyhaven/rusted_wheel_rim_01": {
+"ok": true,
+"tris": 16440,
+"errors": []
+},
+"polyhaven/rusty_corrugated_iron": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/sakura_bark": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/searsia_burchellii": {
+"ok": true,
+"files": 2,
+"errors": []
+},
+"polyhaven/searsia_lucida": {
+"ok": true,
+"files": 2,
+"errors": []
+},
+"polyhaven/security_camera_01": {
+"ok": true,
+"tris": 13571,
+"errors": []
+},
+"polyhaven/security_camera_02": {
+"ok": true,
+"tris": 12477,
+"errors": []
+},
+"polyhaven/security_light": {
+"ok": true,
+"tris": 4668,
+"errors": []
+},
+"polyhaven/shanghai_bund": {
+"ok": true,
+"files": 1,
+"errors": []
+},
+"polyhaven/shrub_01": {
+"ok": true,
+"tris": 156012,
+"errors": []
+},
+"polyhaven/shrub_02": {
+"ok": true,
+"tris": 27254,
+"errors": []
+},
+"polyhaven/shrub_03": {
+"ok": true,
+"tris": 8287,
+"errors": []
+},
+"polyhaven/shrub_04": {
+"ok": true,
+"tris": 27327,
+"errors": []
+},
+"polyhaven/shrub_sorrel_01": {
+"ok": true,
+"tris": 3319,
+"errors": []
+},
+"polyhaven/side_table_01": {
+"ok": true,
+"tris": 2756,
+"errors": []
+},
+"polyhaven/small_lpg_tank": {
+"ok": true,
+"tris": 15042,
+"errors": []
+},
+"polyhaven/small_wooden_table_01": {
+"ok": true,
+"tris": 3410,
+"errors": []
+},
+"polyhaven/standing_chalkboard_01": {
+"ok": true,
+"tris": 2372,
+"errors": []
+},
+"polyhaven/stone_01": {
+"ok": true,
+"tris": 53520,
+"errors": []
+},
+"polyhaven/street_lamp_01": {
+"ok": true,
+"tris": 30610,
+"errors": []
+},
+"polyhaven/street_lamp_02": {
+"ok": true,
+"tris": 20338,
+"errors": []
+},
+"polyhaven/studio_small_09": {
+"ok": true,
+"files": 1,
+"errors": []
+},
+"polyhaven/syferfontein_18d_clear_puresky": {
+"ok": true,
+"files": 1,
+"errors": []
+},
+"polyhaven/tarred_gravel": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/terrazzo_tiles": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/thatch_roof_angled": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/trashbag": {
+"ok": true,
+"tris": 4482,
+"errors": []
+},
+"polyhaven/tree_small_02": {
+"ok": true,
+"files": 2,
+"errors": []
+},
+"polyhaven/tree_stump_01": {
+"ok": true,
+"tris": 41046,
+"errors": []
+},
+"polyhaven/tree_stump_02": {
+"ok": true,
+"tris": 62345,
+"errors": []
+},
+"polyhaven/utility_box_01": {
+"ok": true,
+"tris": 4404,
+"errors": []
+},
+"polyhaven/utility_box_02": {
+"ok": true,
+"tris": 6268,
+"errors": []
+},
+"polyhaven/venice_sunset": {
+"ok": true,
+"files": 1,
+"errors": []
+},
+"polyhaven/volcanic_rock_tiles": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/water_manhole_cover": {
+"ok": true,
+"tris": 6301,
+"errors": []
+},
+"polyhaven/weathered_planks": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/weed_plant_02": {
+"ok": true,
+"tris": 11116,
+"errors": []
+},
+"polyhaven/white_plaster_02": {
+"ok": true,
+"files": 5,
+"errors": []
+},
+"polyhaven/wicker_basket_01": {
+"ok": true,
+"tris": 22276,
+"errors": []
+},
+"polyhaven/wooden_crate_01": {
+"ok": true,
+"tris": 6576,
+"errors": []
+},
+"polyhaven/wooden_crate_02": {
+"ok": true,
+"tris": 5176,
+"errors": []
+},
+"polyhaven/wooden_ladder": {
+"ok": true,
+"tris": 8492,
+"errors": []
+},
+"polyhaven/wooden_picnic_table": {
+"ok": true,
+"tris": 10210,
+"errors": []
+},
+"polyhaven/wooden_stool_01": {
+"ok": true,
+"tris": 10946,
+"errors": []
+},
+"polyhaven/wooden_stool_02": {
+"ok": true,
+"tris": 11146,
+"errors": []
+},
+"polyhaven/worn_mossy_plasterwall": {
+"ok": true,
+"files": 5,
+"errors": []
+}
+}

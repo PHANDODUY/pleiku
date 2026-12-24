@@ -3,21 +3,49 @@
 Game không cần thư mục này để chạy: mọi tệp game dùng đã nằm trong `web/`. Chỉ cần tới khi muốn thêm hoặc dựng lại tài nguyên.
 Dữ liệu gốc tải về nằm ở `tools/cache/` (không đưa lên Git).
 
-| Bước | Lệnh |
+## Chuẩn bị
+
+```bash
+bash tools/setup.sh
+```
+
+```bash
+tools/cache/venv/bin/python tools/download_assets.py
+```
+
+Lệnh thứ hai tải lại đúng các tài nguyên ghi trong `tools/lock.json` (nguồn, địa chỉ, mã băm).
+
+## Dựng lại từng phần
+
+| Phần | Lệnh, theo thứ tự |
 |---|---|
-| Cài công cụ (Python, Blender dạng module, gltf-transform, basisu) | `bash tools/setup.sh` |
-| Cây: từ bản quét sang lưới ba mức, thẻ lá, ảnh nhìn xa | `tools/cache/blender/bin/python tools/plants.py <mã cây> tools/cache/raw/polyhaven_models tools/cache/plants` |
-| Gộp cây, xuất GLB nén meshopt | `python tools/pack_plants.py`, `node tools/build_glb.mjs` |
-| Vật liệu mặt phẳng | `python tools/fetch_materials.py`, `python tools/pack_materials.py` |
-| Nén KTX2 | `bash tools/encode.sh ...` (cú pháp ở đầu tệp) |
-| Cập nhật danh mục sau khi đổi tệp trong `web/assets` | `python tools/generate_manifest.py` |
+| Tìm thêm tài nguyên trên Poly Haven, ambientCG | `search_assets.py` |
+| Vật liệu mặt phẳng (`materials.json`) | `pack_materials.py cache/raw/materials cache/pack/surface` → `compress_textures.py surface` |
+| Cây từ bản quét, cây tự dựng | chạy trong `tools/cache`: `blender/bin/python ../plants.py <mã> raw/polyhaven_models plants`, `blender/bin/python ../plants_gen.py <mã> plants` → `pack_plants.py` → `node build_glb.mjs` → `compress_textures.py leaf imp bark` |
+| Cỏ | `herbs.py` → `pack_herbs.py` → `compress_textures.py herb` |
+| Đạo cụ quét (`props.json`) | `node build_props.mjs` → `compress_textures.py street nature` |
+| Đồ vật Việt Nam tự dựng | `node build_vn.mjs` |
+| Lớp dán | `build_decals.py` → `compress_textures.py decal` |
+| Ảnh mặt tiền nhà cho cự ly xa | `node bake_facades.cjs` → `compress_textures.py facade` |
+| Xe | `node vehicles/check.mjs <mẫu>` → `node vehicles/build.mjs <mẫu>` |
+| Danh mục xe | `vehicle_registry.py` |
 
-Kiểm tra:
+`MESH_ONLY=1` trước lệnh dựng cây: chỉ dựng lại lưới, giữ ảnh đã chụp.
+
+## Sau mỗi lần thay đổi
 
 ```bash
-node tests/smoke.cjs --q=medium
+python3 tools/generate_manifest.py
 ```
 
 ```bash
-node tests/smoke.cjs --q=low --block=models/
+tools/cache/venv/bin/python tools/validate_assets.py
 ```
+
+```bash
+python3 tools/asset_report.py
+```
+
+Lệnh cuối viết lại `ASSET_LICENSES.md`, `ASSET_CREDITS.md`, `RESOURCE_REPORT.md`. Cột RENDER VERIFIED lấy từ `tools/render_check.json`, do `tests/thumbs.cjs` ghi.
+
+Tổng quan các công cụ còn lại: `optimize_models.py` và `generate_lod.py` gọi các bước giảm lưới và kiểm tra ba mức chi tiết; `web_findings.json` ghi những tài nguyên tìm thấy ngoài hai nguồn trên cùng lý do dùng hoặc không dùng.

@@ -15,7 +15,7 @@ export class GroundMap {
   constructor(r, H) {
     this.H = H;
     this.r = r; this.rt = new T.WebGLRenderTarget(1024, 1024, { type: T.HalfFloatType, format: T.RGBAFormat, minFilter: T.LinearMipmapLinearFilter, magFilter: T.LinearFilter, generateMipmaps: true }); this.cam = new T.OrthographicCamera(-SPAN / 2, SPAN / 2, SPAN / 2, -SPAN / 2, 0, 1200); this.cam.up.set(0, 0, -1); this.cam.layers.set(GML); this.at = new T.Vector3(1e9, 0, 0); this.dirty = 1; this.q = 0;
-    this.vol = [0, 1].map(() => { const t = new T.WebGL3DRenderTarget(CELLS, CELLS, SLICES, { type: T.UnsignedByteType, format: T.RGBAFormat, minFilter: T.LinearFilter, magFilter: T.LinearFilter, depthBuffer: false }); return t; }); this.slice = -1; this.cur = 0;
+    this.vol = [0, 1].map(() => { const t = new T.WebGL3DRenderTarget(CELLS, CELLS, SLICES, { type: T.UnsignedByteType, format: T.RGBAFormat, minFilter: T.LinearFilter, magFilter: T.LinearFilter, depthBuffer: false }), x = t.texture; x.minFilter = x.magFilter = T.LinearFilter; x.wrapS = x.wrapT = x.wrapR = T.ClampToEdgeWrapping; return t; });   // three r170 bỏ qua lựa chọn lọc của ảnh 3D nên phải đặt lại this.slice = -1; this.cur = 0;
     // Độ thoáng: 8 hướng, mỗi hướng tìm góc chân trời cao nhất rồi quy ra phần trời còn thấy.
     // R, B: hướng thoáng hơn (x, z); G: mặt đứng trung bình; A: mặt nằm ngang.
     const pre = `varying vec2 vUv; uniform sampler2D uM; uniform float uY; uniform highp sampler2D uHt; uniform vec4 uHg,uGmO; uniform vec2 uHs;

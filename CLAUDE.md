@@ -121,6 +121,13 @@ Giờ Việt Nam, ngày 24/12/2026. Phần trong ngoặc kép là nguyên văn.
     - Không mua, không vượt đăng nhập; thứ gì cần tài khoản thì ghi vào danh sách bổ sung sau.
     - Phải có: `ASSET_LICENSES.md`, `RESOURCE_REPORT.md` (phân biệt FOUND, DOWNLOADED, VALIDATED, OPTIMIZED, INTEGRATED, RENDER VERIFIED), `tools/`, `web/asset-viewer.html`.
     - Không commit tệp vượt giới hạn GitHub.
+16. 17:55: bổ sung **hệ thống phương tiện** (xe máy, ô tô, vật lý, âm thanh, biển số 81, showroom, gara độ xe, xe riêng của bốn nhân vật, giao thông), nguyên văn ở `docs/YEU_CAU_PHUONG_TIEN.md`. **Đọc tệp này trước khi làm bất cứ việc gì về xe.** Điểm chính:
+    - Không làm gián đoạn việc đang triển khai, không xóa chức năng hiện có.
+    - Trước tiên hoàn thiện một chiếc Air Blade và một chiếc CR-V lái được, đẹp, đúng tỷ lệ, có animation, vật lý, vật liệu; xong hai xe mẫu mới nhân rộng (12 xe ưu tiên ở mục 16 của yêu cầu).
+    - Không dùng một mẫu đổi màu để đại diện nhiều dòng xe. Không dùng mẫu hình hộp sơ sài.
+    - Thương hiệu, logo, thiết kế thực tế chỉ dùng khi có quyền; không có thì dựng xe nguyên bản cùng phân khúc. Không bịa thông số.
+    - Danh sách và trạng thái: `VEHICLE_ROADMAP.md`, dữ liệu ở `web/data/vehicles/`, công cụ `tools/vehicle_registry.py`.
+    - Thiết bị tối thiểu: iPhone 15 (A16 Bionic).
 
 ## 6. Nguyên văn yêu cầu gốc
 

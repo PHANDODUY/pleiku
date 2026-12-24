@@ -1,0 +1,51 @@
+// Một chiếc xe trong thế giới: mẫu 3D + vật lý + chuyển động từng bộ phận + đèn + âm thanh.
+import { T, G } from '../gfx/shader.js';
+import { surfaceAt, SURF } from '../world/roadnet.js';
+import { COVER } from '../world/data.js';
+import { VehicleModel, dashCanvas } from './model.js';
+import { Car, Bike } from './physics.js';
+import { SPECS } from './specs.js';
+
+const COV = { [COVER.RED]: 'dat_do', [COVER.COFFEE]: 'ruong', [COVER.CROP]: 'ruong', [COVER.PADDY]: 'ruong', [COVER.TEA]: 'dat_do', [COVER.URBAN]: 'duong_mon', [COVER.PLAZA]: 'via_he', [COVER.ROCK]: 'cat_da', [COVER.PINE]: 'duong_mon' };
+const TRUNK = { 0: .28, 1: .26, 2: .16, 4: .10, 5: .15, 6: .20, 10: .3, 15: .15 }, POLE = { pole: .17, poleT: .19, lamp: .11, lampT: .11, signal: .10 };
+
+// Mặt đường và vật cản lấy từ dữ liệu bản đồ đang nạp
+export class Ground {
+  constructor(V) { this.V = V; this.W = V.W; this.o = {}; this.wet = 0; this.rain = 0; this.cell = ''; this.L = []; }
+  tick() { const w = this.V.env.w; this.wet = w.wet; this.rain = w.rain; }
+  ground(x, z, g) { const s = surfaceAt(this.W, x, z, this.o); g.y = s.y; g.k = s.kind === SURF.ROAD ? 'nhua' : s.kind === SURF.WALK || s.kind === SURF.MEDIAN ? 'via_he' : s.kind === SURF.DIRT ? 'dat_do' : s.kind === SURF.PATH ? 'duong_mon' : COV[this.W.coverAt(x, z)] || 'co'; return g; }
+  // vật cản trong bán kính r: nhà là hộp xoay, cây và cột là vòng tròn. Gom lại mỗi khi xe đi hết 6 m
+  solids(x, z, r) {
+    const V = this.V, W = this.W, k = Math.round(x / 6) + ',' + Math.round(z / 6) + ',' + V.stream.map.size; if (k === this.cell) return this.L; this.cell = k; const L = this.L = [], R = r + 7, i0 = Math.floor((x - R - 24 - W.x0) / W.chunk), i1 = Math.floor((x + R + 24 - W.x0) / W.chunk), j0 = Math.floor((z - R - 24 - W.z0) / W.chunk), j1 = Math.floor((z + R + 24 - W.z0) / W.chunk);
+    for (let j = Math.max(0, j0); j <= Math.min(W.nz - 1, j1); j++) for (let i = Math.max(0, i0); i <= Math.min(W.nx - 1, i1); i++) { const c = j * W.nx + i; for (let b = W.bptr[c]; b < W.bptr[c + 1]; b++) { const dx = W.bx[b] - x, dz = W.bz[b] - z, h = Math.hypot(W.bw[b], W.bd[b]) / 2; if (dx * dx + dz * dz < (R + h) ** 2) L.push({ x: W.bx[b], z: W.bz[b], w: W.bw[b] / 2, d: W.bd[b] / 2, c: Math.cos(W.ba[b]), s: Math.sin(W.ba[b]) }); }
+      const h = V.stream.map.get(c); if (!h) continue; if (h.trees) for (let q = 0; q < h.trees.length; q += 6) { const t = TRUNK[h.trees[q + 5]]; if (t && Math.abs(h.trees[q] - x) < R && Math.abs(h.trees[q + 2] - z) < R) L.push({ x: h.trees[q], z: h.trees[q + 2], r: t * h.trees[q + 3] }); } for (const id in POLE) { const a = h.props && h.props[id]; if (a) for (let q = 0; q < a.length; q += 6) if (Math.abs(a[q] - x) < R && Math.abs(a[q + 2] - z) < R) L.push({ x: a[q], z: a[q + 2], r: POLE[id] }); } }
+    return L;
+  }
+}
+
+export class Vehicle {
+  // trả về null nếu không tải được mẫu
+  static async create(V, G0, id, o = {}) { const S = SPECS[id], M = S && await V.assets.model(S.file, { pri: 1 }); return M ? new Vehicle(V, G0, id, S, M, o) : null; }
+  constructor(V, G0, id, S, M, o) {
+    Object.assign(this, { V, id, S }); this.m = new VehicleModel(M, V.tx.noise, { paint: o.paint || S.paint, paint2: o.paint2 || S.paint2 }); this.root = this.m.root; this.root.rotation.order = 'YXZ'; V.scene.add(this.root); this.b = new (S.kind === 'bike' ? Bike : Car)(S, G0); this.dash = dashCanvas(); this.m.u.uDash.value = this.dash.t; this.dash.draw(0, 1, 0, 1); const p = o.plate || S.plate; this.m.plate(p[0], p[1], S.kind === 'car'); this.P = this.m.parts; this.x = this.m.x; this.ax = new T.Vector3(...(this.x.steerAxis || [0, 1, 0])); this.head = 0; this.sig = 0; this.t = 0; this.open = {}; this.goal = {}; this.wipe = 0; this.tDash = 0; for (const k in this.P) this.open[k] = this.goal[k] = 0; if (this.P.chong) this.open.chong = this.goal.chong = 1; this.active = false; this.brake = 0;
+  }
+  place(x, z, yaw) { this.b.place(x, z, yaw); this.pose(0); return this; }
+  toggle(k, v) { if (k in this.goal) this.goal[k] = v ?? (this.goal[k] ? 0 : 1); }
+  update(dt, inp, cam) {
+    const b = this.b, S = this.S; this.t += dt; b.update(dt, this.active ? inp : {}); this.brake = this.active ? inp.brake > .05 && !b.rev || inp.hand ? 1 : 0 : 0; if (this.P.chong) this.goal.chong = this.active ? 0 : 1; for (const k in this.goal) if (this.open[k] !== this.goal[k]) { const d = this.goal[k] - this.open[k]; this.open[k] = Math.abs(d) < .004 ? this.goal[k] : this.open[k] + Math.sign(d) * Math.min(Math.abs(d), dt * (k === 'chong' ? 3.2 : 1.7)); } this.pose(dt);
+    const d = cam ? cam.position.distanceTo(this.root.position) : 0, k = Math.max(1, cam ? Math.tan(cam.fov * Math.PI / 360) * 1.7 : 1); this.m.setLod(d * k < (S.kind === 'car' ? 16 : 10) ? 0 : d * k < 55 ? 1 : 2); const on = this.active, bl = this.sig && (this.t * 1.45 % 1) < .55 ? 1 : 0; this.m.lights({ head: this.head && on ? 1 : 0, drl: on ? 1 : 0, left: this.sig < 0 ? bl : 0, right: this.sig > 0 ? bl : 0, tail: on && this.head ? 1 : 0, brake: this.brake, reverse: b.rev && on ? 1 : 0, dash: on ? 1 : 0 }); this.m.u.uDirt.value = .04 + .96 * b.dirt;
+    if (on && (this.tDash -= dt) < 0 && d < 9) { this.tDash = .12; this.dash.draw(b.kmh, b.fuel, b.drive.rpm / S.drive.rpmP, 1); }
+  }
+  pose(dt) {
+    const b = this.b, S = this.S, P = this.P, r = this.root, h = S.h0, W = b.wheels; r.position.set(b.x, b.y - h, b.z); if (S.kind === 'bike') {
+      const park = this.open.chong || 0; r.rotation.set(b.pitch, b.yaw, -b.lean + park * .13); P.lai.quaternion.setFromAxisAngle(this.ax, b.bar + park * .42); P.phuoc.position.copy(P.phuoc.userData.home).addScaledVector(this.ax, Math.max(-.02, Math.min(.085, W[0].c + .018))); const arm = -(P.banh_sau.userData.rest.z - P.gap.userData.rest.z), a = Math.asin(Math.max(-.3, Math.min(.3, (W[1].c + .012) / arm))); P.gap.rotation.x = a; const s = P.giam_xoc; if (s) { const y0 = .295, y1 = y0 - Math.sin(a) * arm * .95; s.scale.y = Math.max(.6, y1 / y0); } P.banh_truoc.rotation.x = W[0].spin; P.banh_sau.rotation.x = W[1].spin; if (P.chong) P.chong.rotation.x = -(1 - park) * 1.55; if (P.yen) P.yen.rotation.x = -(this.open.yen || 0) * 1.0;
+    } else {
+      r.rotation.set(b.pitch, b.yaw, b.roll); const N = { 0: 'banh_tt', 1: 'banh_tp', 2: 'banh_st', 3: 'banh_sp' }; W.forEach((w, i) => { const p = P[N[i]]; if (!p) return; p.rotation.order = 'YXZ'; p.position.y = p.userData.home.y + Math.max(-S.travel, Math.min(S.travel, w.c)); p.rotation.set(w.spin, w.d || 0, 0); }); if (P.vo_lang) P.vo_lang.quaternion.setFromAxisAngle(WHEEL, b.steer * 13); for (const k of ['cua_tp', 'cua_tt', 'cua_sp', 'cua_st']) if (P[k]) P[k].rotation.y = (P[k].userData.hinge || 1) * ease(this.open[k]) * 1.15; if (P.cop) P.cop.rotation.x = -ease(this.open.cop) * 1.32;
+      const rain = this.V.env.w.rain; this.wipe += dt * (this.active && rain > .05 ? 1.6 + rain * 2.6 : 0); if (rain <= .05 && this.wipe % Math.PI > .05) this.wipe += dt * 2; const a = Math.sin(this.wipe % Math.PI) ** 1.2 * 1.45; for (const k of ['gat_1', 'gat_2']) if (P[k]) P[k].quaternion.setFromAxisAngle(GLASSN, a);
+    }
+  }
+  // đèn pha chiếu xuống đường: chỉ xe đang lái mới chiếu sáng thật
+  beam() { const b = this.b, u = G.uHlP.value, d = G.uHlD.value; if (!this.head || !this.active) { u.w = 0; return; } const c = this.S.kind === 'car', f = this.root.localToWorld(TMP.set(0, c ? .82 : .80, c ? 2.25 : .62)); u.set(f.x, f.y, f.z, c ? 95 : 52); const y = b.yaw - (c ? 0 : b.lean * .1), p = -b.pitch - .020; d.set(Math.sin(y), p, Math.cos(y), c ? .55 : .42); }
+  dispose() { this.m.dispose(); this.V.assets.release(this.S.file); }
+}
+const TMP = new T.Vector3(), WHEEL = new T.Vector3(0, .399, -.917).normalize(), GLASSN = new T.Vector3(0, -.82, -.57).normalize(), ease = t => t * t * (3 - 2 * t);

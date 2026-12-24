@@ -4,43 +4,77 @@
 
 ```text
 Overture/OpenStreetMap ─┐
-Copernicus DEM ─────────┤ 01, 02       03_build_world.py            04_export_web.py
-ESA WorldCover ─────────┼───► gis/raw/ ───► gis/out/world.npz, .json ───► web/data/world.bin (2,45 MB)
-Sentinel-2 ─────────────┘                          └─► gói cho Unreal (chưa có)
+Copernicus DEM ─────────┤ gis/01, 02   gis/03_build_world.py          gis/04_export_web.py
+ESA WorldCover ─────────┼───► gis/raw/ ───► gis/out/world.npz, .json ───► web/data/world.bin
+Sentinel-2 ─────────────┘
 
-Poly Haven, ambientCG ──► art/fetch_materials.py ─► art/pack_materials.py ─► art/encode.sh ─► web/tex/*.ktx2
-Cây quét Poly Haven ────► art/plants*.py (Blender) ─► web/tex, web/data (đang làm)
+Poly Haven, ambientCG ─► tools/download_assets.py ─► tools/cache/raw/
+  vật liệu ─► pack_materials.py ─┐
+  cây ─────► plants.py, plants_gen.py (Blender) ─► pack_plants.py ─► build_glb.mjs ─┐
+  cỏ ──────► herbs.py ─► pack_herbs.py ─┤                                           ├─► web/assets/
+  đạo cụ ──► build_props.mjs ───────────┤                                           │
+  lớp dán ─► build_decals.py ───────────┴─► compress_textures.py (KTX2) ────────────┘
+Tự dựng: build_vn.mjs (đồ vật Việt Nam), bake_facades.cjs (ảnh mặt tiền), vehicles/build.mjs (xe)
+Cuối cùng: generate_manifest.py ─► web/assets/manifests/assets.json (game chỉ nạp tệp có trong danh mục này)
 ```
+
+`tools/cache/` không đưa lên Git. Cách chạy từng bước: `tools/README.md`.
 
 ## Thư mục
 
 | Đường dẫn | Nội dung |
 |---|---|
-| `gis/` | Tải dữ liệu bản đồ thật và dựng thế giới. `gis/raw/` 142 MB không đưa lên Git, `gis/out/` là kết quả |
-| `art/materials.json` | Danh sách vật liệu PBR: nguồn, tên, cỡ thật của ô lặp |
-| `art/*.py`, `art/encode.sh` | Tải ảnh gốc, đóng gói, nén KTX2. Ảnh gốc không đưa vào repo |
-| `web/index.html`, `web/js/dev.js` | Trang chạy thử hiện tại (chưa phải giao diện game) |
-| `web/js/gfx/` | Lõi đồ họa HDR, xem mục dưới |
-| `web/js/world/` | Địa hình, đường, nhà, cây, hồ, nạp ô bản đồ |
-| `web/tex/`, `web/data/`, `web/lib/` | Texture nén, dữ liệu bản đồ, thư viện |
-| `docs/so_sanh/` | Ảnh trước và sau ở 8 vị trí cố định |
+| `gis/` | Tải dữ liệu bản đồ thật và dựng thế giới. `gis/raw/` không đưa lên Git, `gis/out/` là kết quả |
+| `tools/` | Tải, kiểm tra, tối ưu, đóng gói tài nguyên; `tools/vehicles/` dựng xe |
+| `web/index.html`, `web/js/dev.js` | Trang chạy thử (chưa phải giao diện game) |
+| `web/asset-viewer.html`, `web/js/viewer.js` | Trang xem tài nguyên, vẽ bằng đúng bộ dựng hình trong game |
+| `web/js/gfx/` | Lõi đồ họa HDR |
+| `web/js/assets/` | Nạp GLB, KTX2; đếm tham chiếu; bản thay thế khi tệp lỗi |
+| `web/js/world/` | Địa hình, đường, nhà, cây, cỏ, đạo cụ, lớp dán, hồ, nạp ô bản đồ |
+| `web/js/vehicles/` | Mẫu xe lúc chạy: bộ phận chuyển động, sơn, đèn, biển số |
+| `web/assets/` | Mô hình, texture, danh mục, ảnh nhỏ |
+| `web/data/vehicles/` | Danh mục phương tiện, mỗi hãng một tệp |
+| `tests/` | Kiểm tra khởi động, chụp ảnh so sánh, chụp từng tài nguyên |
+| `docs/so_sanh/` | Ảnh trước và sau ở các vị trí cố định |
 | `REFERENCES.md` | Mô tả địa điểm thật và nguồn |
 
 ## Lõi đồ họa `web/js/gfx/`
 
 | Tệp | Việc |
 |---|---|
-| `shader.js` | Phần chiếu sáng chung cho mọi `MeshStandardMaterial`/`MeshPhysicalMaterial`: nắng, bóng, trời, phản chiếu, đèn đường, phối cảnh khí quyển. `standard()`, `physical()`, `caster()` |
-| `atmos.js`, `sky.js` | Tán xạ Rayleigh và Mie, mặt trời theo vị trí thật của Pleiku, trăng, sao, 9 kiểu thời tiết, bản đồ môi trường |
+| `shader.js` | Phần chiếu sáng chung cho mọi `MeshStandardMaterial` và `MeshPhysicalMaterial`: nắng, bóng, trời, phản chiếu, đèn đường, phối cảnh khí quyển. `standard()`, `physical()`, `caster()`; chế độ soi lỗi `dbg` 1 đến 7 |
+| `atmos.js`, `sky.js` | Tán xạ Rayleigh và Mie, mặt trời theo vị trí thật của Pleiku, trăng, sao, 9 kiểu thời tiết, đo sáng, cân bằng trắng |
 | `clouds.js` | Mây khối dò tia, ghi dần vào ảnh toàn cảnh |
-| `shadows.js` | Bóng nắng 2–4 tầng trong một tấm độ sâu, lọc PCF hoặc PCSS |
+| `shadows.js` | Bóng nắng 2 đến 4 tầng trong một tấm độ sâu, lọc PCF hoặc PCSS |
 | `groundmap.js` | Ảnh nhìn từ trên quanh camera và độ thoáng bầu trời ở 12 độ cao: ánh sáng gián tiếp trong phố, bụi đất ven đường |
 | `lamps.js` | Tới 254 đèn đêm chia theo lưới ô 4 m |
-| `mats.js`, `matlist.js` | Mảng vật liệu quét thật, hàm lấy mẫu không lộ vết lặp, trộn theo độ cao |
+| `mats.js`, `matlist.js` | 42 vật liệu quét, lấy mẫu không lộ vết lặp, trộn theo độ cao |
 | `post.js` | AO (GTAO), bóng tiếp xúc, tia nắng, TAA, bloom, phơi sáng tự động, AgX, khử răng cưa, làm nét |
 | `quality.js` | Năm mức đồ họa, mỗi mức là thiết lập thật |
 
 Kênh alpha của ảnh HDR lưu tỷ lệ ánh sáng gián tiếp, nên AO chỉ làm tối phần đó. Trình duyệt không có ray tracing phần cứng và game không tự nhận là có.
+
+## Thế giới `web/js/world/`
+
+| Phần | Tệp | Cách làm |
+|---|---|---|
+| Nạp ô | `stream.js`, `worker.js`, `gen.js` | Ô 256 m; ô con 64 m dựng chi tiết khi lại gần (bán kính theo thiết lập `geo`, 34 đến 130 m) |
+| Nhà | `houses.js`, `kit.js`, `facade.js`, `materials.js` | 15 mẫu tầng trệt và 8 mẫu tầng trên. Gần thì là hình khối thật, xa thì dùng ảnh chụp từ chính mẫu đó |
+| Cây | `plants.js`, `plantlist.js` | 23 loài, ba mức lưới và ảnh nhìn xa 8 hướng, chuyển mức bằng tan dần |
+| Cỏ | `grass.js`, `ground.js`, `herblist.js` | Thẻ cong dùng ảnh cỏ quét, vẽ theo lô; loại đất quyết định loài và mật độ |
+| Mặt đất | `terrain.js` | Ba lớp vật liệu mỗi loại đất, đá chiếu ba mặt trên sườn dốc, viền đất ven đường |
+| Đạo cụ | `batch.js`, `proplist.js`, `vnlist.js` | Ba nhóm BatchedMesh: phố, thiên nhiên, đồ Việt Nam |
+| Lớp dán | `decals.js`, `decallist.js` | 16 kiểu: vá đường, ổ gà, vệt dầu, vệt phanh, lá rụng, chữ sơn |
+| Đường | `roadnet.js` | Giao lộ, `surfaceAt()` cho biết loại mặt và cao độ, `route()` tìm đường |
+
+## Xe `tools/vehicles/`, `web/js/vehicles/`
+
+Mẫu xe dựng bằng mã trong `tools/vehicles/<mẫu>.mjs`, đóng gói bằng `build.mjs` thành GLB. Quy ước trong GLB:
+
+- Mỗi bộ phận chuyển động là một nút; gốc nút là điểm quay; `extras.parent` là bộ phận cha, `extras.wheel` = 1 nếu là bánh.
+- Nút con `<bộ phận>@0`, `<bộ phận>@1` là hai mức chi tiết; nút `gop@2` là cả xe gộp một lưới cho cự ly xa.
+- Thuộc tính `_VM` của đỉnh: mã vật liệu, độ che khuất, cao độ điểm quay (cm), 1 nếu là bánh xe. Bảng vật liệu ở `web/js/vehicles/model.js`.
+- `check.mjs` phát hiện tấm vỏ bị lật mặt; phải đạt trước khi đóng gói.
 
 ## Dữ liệu thế giới
 
@@ -107,9 +141,8 @@ Link share.google người dùng gửi mở ra bản đồ Google của thành p
 | Copernicus DEM GLO-30 | Độ cao | © DLR e.V. 2010–2014 và © Airbus Defence and Space GmbH 2014–2018, cung cấp qua COPERNICUS bởi EU và ESA |
 | ESA WorldCover 2021 | Lớp phủ | CC BY 4.0 |
 | Sentinel-2 L2A, cảnh S2B_48PZA_20250131 | Phân loại đất, rừng | Có dữ liệu Copernicus Sentinel 2025 đã chỉnh sửa |
-| [Poly Haven](https://polyhaven.com/license), vật liệu: brown_mud_leaves_01, red_laterite_soil_stones, red_mud_stones, red_dirt_mud_01, forest_leaves_04, forest_leaves_03, farm_soil, rock_face_04, park_dirt, brown_mud_02, tarred_gravel, asphalt_04, asphalt_02, road_damaged, concrete_floor_02, concrete_pavers, terrazzo_tiles, patterned_concrete_pavers, granite_tile_03, volcanic_rock_tiles, painted_plaster_wall, white_plaster_02, worn_mossy_plasterwall, plastered_wall_03, red_brick, corrugated_iron_03, rusty_corrugated_iron, clay_roof_tiles_03, roof_07, painted_metal_shutter, weathered_planks, rock_wall_08, long_white_tiles, green_metal_rust, bamboo_wall_02, thatch_roof_angled, pine_bark, japanese_camphor_bark, sakura_bark, palm_tree_bark | Đất, đường, vỉa hè, tường, mái, vỏ cây | CC0 |
-| [ambientCG](https://docs.ambientcg.com/license/), vật liệu: Grass004, Ground037; bộ lá LeafSet, Foliage | Cỏ, lá cây | CC0 |
-| Poly Haven, mô hình cây: pine_tree_01, pine_sapling_medium, jacaranda_tree, island_tree_01/02/03, tree_small_02, searsia_lucida, pachira_aquatica_01 | Dáng cây, thẻ lá, ảnh cây ở xa (đang làm) | CC0 |
+| [Poly Haven](https://polyhaven.com/license) | Vật liệu, cây, cỏ, đạo cụ, đá, lớp dán. Danh sách từng mục: `ASSET_LICENSES.md` | CC0 |
+| [ambientCG](https://docs.ambientcg.com/license/) | Mặt cỏ, đất, bộ lá LeafSet và Foliage, lớp dán | CC0 |
 | MakeHuman (phần asset) | Người mẫu 3D, chưa dùng | CC0 1.0. Mã nguồn MakeHuman là AGPL, không chép vào dự án |
 
 ## Thư viện
@@ -118,8 +151,10 @@ Link share.google người dùng gửi mở ra bản đồ Google của thành p
 |---|---|---|
 | three.js r170 (`web/lib/three.module.min.js`, `web/lib/ktx2/`) | MIT | `KTX2Loader` chỉ sửa đường dẫn import |
 | Basis Universal transcoder (`web/lib/ktx2/basis_transcoder.*`) | Apache 2.0 | Giải nén texture trên máy người chơi |
+| GLTFLoader, BufferGeometryUtils (đi kèm three.js, `web/lib/gltf/`) | MIT | Chỉ sửa đường dẫn import |
+| meshoptimizer decoder (`web/lib/gltf/meshopt_decoder.module.js`) | MIT | Giải nén lưới |
 | ktx-parse, zstddec (đi kèm three.js) | MIT | |
 
-Python 3.13: numpy, scipy, duckdb, pyarrow, rasterio, shapely, pyproj, pillow. Blender 5.3.1 dạng module Python để dựng cây và đồ vật. `basisu` biên dịch từ mã nguồn GitHub để nén texture.
+Python 3.13: numpy, scipy, duckdb, pyarrow, rasterio, shapely, pyproj, pillow, OpenEXR. Blender 5.3.1 dạng module Python để dựng cây. gltf-transform, meshoptimizer, sharp cho Node. `basisu` biên dịch từ mã nguồn GitHub để nén texture.
 
 Container: Node 22.24, g++ 13.3, Playwright và Chromium (dựng hình bằng CPU). Không có GPU, không có Unreal Engine.

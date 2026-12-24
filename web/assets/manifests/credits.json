@@ -1,0 +1,1238 @@
+{
+"models/vegetation/pine_a": {
+"title": "Pine Tree 01",
+"author": "Rob Tuytel, Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/pine_tree_01"
+},
+"models/vegetation/pine_c": {
+"title": "Pine Tree 01",
+"author": "Rob Tuytel, Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/pine_tree_01"
+},
+"models/vegetation/pine_s": {
+"title": "Pine Sapling Medium",
+"author": "Rob Tuytel, Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/pine_sapling_medium"
+},
+"models/vegetation/broad": {
+"title": "Jacaranda Tree",
+"author": "Rob Tuytel, Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/jacaranda_tree"
+},
+"models/vegetation/ficus1": {
+"title": "Island Tree 01",
+"author": "Rob Tuytel, Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/island_tree_01"
+},
+"models/vegetation/ficus2": {
+"title": "Island Tree 02",
+"author": "Rob Tuytel, Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/island_tree_02"
+},
+"models/vegetation/ficus3": {
+"title": "Island Tree 03",
+"author": "Rob Tuytel, Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/island_tree_03"
+},
+"models/vegetation/small": {
+"title": "Tree Small 02",
+"author": "Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/tree_small_02"
+},
+"models/vegetation/bush_a": {
+"title": "Searsia Lucida",
+"author": "James Ray Cock, Jenelle van Heerden",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/searsia_lucida"
+},
+"models/vegetation/bush_b": {
+"title": "Searsia Lucida",
+"author": "James Ray Cock, Jenelle van Heerden",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/searsia_lucida"
+},
+"models/vegetation/tall": {
+"title": "Tự dựng từ: LeafSet022, Japanese Camphor Bark",
+"author": "Lennart Demes (ambientCG), Charlotte Baglioni",
+"license": "CC0 1.0",
+"url": "https://ambientcg.com/view?id=LeafSet022"
+},
+"models/vegetation/banglang": {
+"title": "Tự dựng từ: LeafSet018, Sakura Bark",
+"author": "Lennart Demes (ambientCG), Charlotte Baglioni",
+"license": "CC0 1.0",
+"url": "https://ambientcg.com/view?id=LeafSet018"
+},
+"models/vegetation/phuong": {
+"title": "Tự dựng từ: Jacaranda Tree, Sakura Bark",
+"author": "Rob Tuytel, Rico Cilliers, Charlotte Baglioni",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/jacaranda_tree"
+},
+"models/vegetation/xoai": {
+"title": "Tự dựng từ: LeafSet013, Japanese Camphor Bark",
+"author": "Lennart Demes (ambientCG), Charlotte Baglioni",
+"license": "CC0 1.0",
+"url": "https://ambientcg.com/view?id=LeafSet013"
+},
+"models/vegetation/bode": {
+"title": "Tự dựng từ: LeafSet004, Sakura Bark",
+"author": "Lennart Demes (ambientCG), Charlotte Baglioni",
+"license": "CC0 1.0",
+"url": "https://ambientcg.com/view?id=LeafSet004"
+},
+"models/vegetation/coffee": {
+"title": "Tự dựng từ: LeafSet018, Japanese Camphor Bark",
+"author": "Lennart Demes (ambientCG), Charlotte Baglioni",
+"license": "CC0 1.0",
+"url": "https://ambientcg.com/view?id=LeafSet018"
+},
+"models/vegetation/daquy": {
+"title": "Tự dựng từ: LeafSet029, Japanese Camphor Bark",
+"author": "Lennart Demes (ambientCG), Charlotte Baglioni",
+"license": "CC0 1.0",
+"url": "https://ambientcg.com/view?id=LeafSet029"
+},
+"models/vegetation/che": {
+"title": "Tự dựng từ: LeafSet014, Japanese Camphor Bark",
+"author": "Lennart Demes (ambientCG), Charlotte Baglioni",
+"license": "CC0 1.0",
+"url": "https://ambientcg.com/view?id=LeafSet014"
+},
+"models/vegetation/hedge": {
+"title": "Tự dựng từ: LeafSet024, Japanese Camphor Bark",
+"author": "Lennart Demes (ambientCG), Charlotte Baglioni",
+"license": "CC0 1.0",
+"url": "https://ambientcg.com/view?id=LeafSet024"
+},
+"models/vegetation/hoagiay": {
+"title": "Tự dựng từ: LeafSet014, LeafSet004, Japanese Camphor Bark",
+"author": "Lennart Demes (ambientCG), Charlotte Baglioni",
+"license": "CC0 1.0",
+"url": "https://ambientcg.com/view?id=LeafSet014"
+},
+"models/vegetation/bamboo": {
+"title": "Tự dựng từ: LeafSet013, Bamboo Wall 02",
+"author": "Lennart Demes (ambientCG), Amal Kumar",
+"license": "CC0 1.0",
+"url": "https://ambientcg.com/view?id=LeafSet013"
+},
+"models/vegetation/palm": {
+"title": "Tự dựng từ: LeafSet013, Palm Tree Bark",
+"author": "Lennart Demes (ambientCG), Dimitrios Savva, Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://ambientcg.com/view?id=LeafSet013"
+},
+"models/vegetation/banana": {
+"title": "Tự dựng từ: LeafSet018, Bamboo Wall 02",
+"author": "Lennart Demes (ambientCG), Amal Kumar",
+"license": "CC0 1.0",
+"url": "https://ambientcg.com/view?id=LeafSet018"
+},
+"models/props/ac": {
+"title": "Exterior Aircon Unit",
+"author": "Monsta3D",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/exterior_aircon_unit"
+},
+"models/props/ac_ri": {
+"title": "Exterior Aircon Unit",
+"author": "Monsta3D",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/exterior_aircon_unit"
+},
+"models/props/ghe_nhua": {
+"title": "Plastic Monobloc Chair 01",
+"author": "Kuutti Siitonen",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/plastic_monobloc_chair_01"
+},
+"models/props/ghe_dau": {
+"title": "Metal Stool 02",
+"author": "Ulan Cabanilla",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/metal_stool_02"
+},
+"models/props/ghe_quay": {
+"title": "Metal Stool 01",
+"author": "Ulan Cabanilla",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/metal_stool_01"
+},
+"models/props/ghe_go_1": {
+"title": "Wooden Stool 01",
+"author": "Kuutti Siitonen",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/wooden_stool_01"
+},
+"models/props/ghe_go_2": {
+"title": "Wooden Stool 02",
+"author": "Kuutti Siitonen",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/wooden_stool_02"
+},
+"models/props/ghe_xep": {
+"title": "Folding Wooden Stool",
+"author": "Ulan Cabanilla",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/folding_wooden_stool"
+},
+"models/props/ghe_cafe": {
+"title": "Outdoor Table Chair Set 01",
+"author": "James Ray Cock",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/outdoor_table_chair_set_01"
+},
+"models/props/ban_cafe": {
+"title": "Outdoor Table Chair Set 01",
+"author": "James Ray Cock",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/outdoor_table_chair_set_01"
+},
+"models/props/ban_nho": {
+"title": "Small Wooden Table 01",
+"author": "Ulan Cabanilla",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/small_wooden_table_01"
+},
+"models/props/ban_tron": {
+"title": "Round Wooden Table 01",
+"author": "Ulan Cabanilla",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/round_wooden_table_01"
+},
+"models/props/ban_canh": {
+"title": "Side Table 01",
+"author": "James Ray Cock",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/side_table_01"
+},
+"models/props/ban_da_ngoai": {
+"title": "Wooden Picnic Table",
+"author": "Ulan Cabanilla",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/wooden_picnic_table"
+},
+"models/props/bang_ghe": {
+"title": "Painted Wooden Bench",
+"author": "Kirill Sannikov",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/painted_wooden_bench"
+},
+"models/props/bang_cho": {
+"title": "Modular Street Seating",
+"author": "Stuart Attenborrow",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/modular_street_seating"
+},
+"models/props/binh_gas": {
+"title": "Small Lpg Tank",
+"author": "Ulan Cabanilla",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/small_lpg_tank"
+},
+"models/props/binh_ga_du_lich": {
+"title": "Propane Tank",
+"author": "Slinc",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/propane_tank"
+},
+"models/props/thung_1": {
+"title": "Plastic Crate 01",
+"author": "PierreB3D",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/plastic_crate_01"
+},
+"models/props/thung_2": {
+"title": "Plastic Crate 02",
+"author": "Fabi_G",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/plastic_crate_02"
+},
+"models/props/thung_3": {
+"title": "Plastic Crate 03",
+"author": "Pacific Penguin",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/plastic_crate_03"
+},
+"models/props/thung_nhua": {
+"title": "Industrial Plastic Container",
+"author": "Galo Benivegna",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/industrial_pastic_container"
+},
+"models/props/thung_go_1": {
+"title": "Wooden Crate 01",
+"author": "James Ray Cock",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/wooden_crate_01"
+},
+"models/props/thung_go_2": {
+"title": "Wooden Crate 02",
+"author": "James Ray Cock, Jurita Burger",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/wooden_crate_02"
+},
+"models/props/thung_giay": {
+"title": "Cardboard Box 01",
+"author": "Rahul Chaudhary",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/cardboard_box_01"
+},
+"models/props/thung_phuy_1": {
+"title": "Barrel_01",
+"author": "Jorge Camacho",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/Barrel_01"
+},
+"models/props/thung_phuy_2": {
+"title": "Barrel 03",
+"author": "Serhii Khromov",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/barrel_03"
+},
+"models/props/lop_xe": {
+"title": "Old Tyre",
+"author": "MP",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/old_tyre"
+},
+"models/props/mam_xe": {
+"title": "Rusted Wheel Rim 01",
+"author": "John Hutcheson",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/rusted_wheel_rim_01"
+},
+"models/props/bao_xi_mang": {
+"title": "Cement Bag",
+"author": "PierreB3D",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/cement_bag"
+},
+"models/props/bao_phan": {
+"title": "Compost Bags",
+"author": "James Ray Cock",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/compost_bags"
+},
+"models/props/bao_dung": {
+"title": "Compost Bags",
+"author": "James Ray Cock",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/compost_bags"
+},
+"models/props/bao_rac": {
+"title": "Trashbag",
+"author": "Benny Weimer",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/trashbag"
+},
+"models/props/thung_rac": {
+"title": "Metal Trash Can",
+"author": "GurJas Studios",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/metal_trash_can"
+},
+"models/props/thung_rac_ri": {
+"title": "Metal Trash Can",
+"author": "GurJas Studios",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/metal_trash_can"
+},
+"models/props/tu_dien_1": {
+"title": "Utility Box 01",
+"author": "James Ray Cock",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/utility_box_01"
+},
+"models/props/tu_dien_2": {
+"title": "Utility Box 02",
+"author": "James Ray Cock",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/utility_box_02"
+},
+"models/props/cong_to": {
+"title": "Power Box 01",
+"author": "Rico Cilliers, Yann Kervran",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/power_box_01"
+},
+"models/props/bang_phan": {
+"title": "Standing Chalkboard 01",
+"author": "ParzivalCG",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/standing_chalkboard_01"
+},
+"models/props/choi": {
+"title": "Plastic Broom",
+"author": "L",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/plastic_broom"
+},
+"models/props/thang_go": {
+"title": "Wooden Ladder",
+"author": "Miroslav Turura",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/wooden_ladder"
+},
+"models/props/thang_nhom": {
+"title": "Ladder Sectioned 01",
+"author": "MP",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/ladder_sectioned_01"
+},
+"models/props/voi_nuoc": {
+"title": "Garden Hose Wall Mounted 01",
+"author": "Kuutti Siitonen",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/garden_hose_wall_mounted_01"
+},
+"models/props/can_nuoc": {
+"title": "Plastic Bottle Gallon",
+"author": "Rahul Chaudhary",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/plastic_bottle_gallon"
+},
+"models/props/can_nhua": {
+"title": "Plastic Jerrycan",
+"author": "Ulan Cabanilla",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/plastic_jerrycan"
+},
+"models/props/can_sat": {
+"title": "Metal Jerrycan",
+"author": "Sean Buckley",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/metal_jerrycan"
+},
+"models/props/phich": {
+"title": "Plastic Thermos",
+"author": "PierreB3D",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/plastic_thermos"
+},
+"models/props/xe_day": {
+"title": "Hand Truck",
+"author": "Mutanzom3D",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/hand_truck"
+},
+"models/props/camera_1": {
+"title": "Security Camera 01",
+"author": "Alexander Otterbeck, Yann Kervran",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/security_camera_01"
+},
+"models/props/camera_2": {
+"title": "Security Camera 02",
+"author": "Garrison Gager, Yann Kervran",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/security_camera_02"
+},
+"models/props/den_tuong": {
+"title": "Industrial Wall Lamp",
+"author": "Kuutti Siitonen",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/industrial_wall_lamp"
+},
+"models/props/den_pha": {
+"title": "Security Light",
+"author": "Maximilian Schuster",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/security_light"
+},
+"models/props/bon_hoa_1": {
+"title": "Planter Box 01",
+"author": "James Ray Cock",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/planter_box_01"
+},
+"models/props/bon_hoa_2": {
+"title": "Planter Box 02",
+"author": "James Ray Cock",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/planter_box_02"
+},
+"models/props/bon_hoa_3": {
+"title": "Planter Box 03",
+"author": "James Ray Cock",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/planter_box_03"
+},
+"models/props/chau_dat": {
+"title": "Planter Pot Clay",
+"author": "Amal Kumar",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/planter_pot_clay"
+},
+"models/props/chau_cay_1": {
+"title": "Potted Plant 01",
+"author": "Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/potted_plant_01"
+},
+"models/props/chau_cay_2": {
+"title": "Potted Plant 02",
+"author": "Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/potted_plant_02"
+},
+"models/props/chau_cay_3": {
+"title": "Potted Plant 04",
+"author": "James Ray Cock",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/potted_plant_04"
+},
+"models/props/gio_may": {
+"title": "Wicker Basket 01",
+"author": "Kuutti Siitonen",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/wicker_basket_01"
+},
+"models/props/nai_chuoi": {
+"title": "Bananas",
+"author": "Alexander Shulha",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/bananas"
+},
+"models/props/xe_ca_phe": {
+"title": "Coffee Cart 01",
+"author": "Joe Seabuhr",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/CoffeeCart_01"
+},
+"models/props/dai_phan_cach": {
+"title": "Concrete Road Barrier",
+"author": "Amal Kumar",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/concrete_road_barrier"
+},
+"models/props/o_to_phu_bat": {
+"title": "Covered Car",
+"author": "MP",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/covered_car"
+},
+"models/props/tru_cuu_hoa": {
+"title": "Fire Hydrant",
+"author": "Gonçalo Felício",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/fire_hydrant"
+},
+"models/props/bien_san_uot": {
+"title": "Wet Floor Sign 01",
+"author": "Fran Calvente",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/WetFloorSign_01"
+},
+"models/props/bong_da": {
+"title": "Football",
+"author": "Amal Kumar",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/football"
+},
+"models/props/tivi": {
+"title": "Television 01",
+"author": "Gabriel Radić",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/Television_01"
+},
+"models/props/nap_cong": {
+"title": "Water Manhole Cover",
+"author": "Raunox",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/water_manhole_cover"
+},
+"models/props/den_vuon_1": {
+"title": "Street Lamp 01",
+"author": "Josh Dean",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/street_lamp_01"
+},
+"models/props/den_vuon_2": {
+"title": "Street Lamp 02",
+"author": "Josh Dean",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/street_lamp_02"
+},
+"models/props/cua_cong": {
+"title": "Large Iron Gate",
+"author": "Josh Dean",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/large_iron_gate"
+},
+"models/nature/da_1": {
+"title": "Boulder 01",
+"author": "Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/boulder_01"
+},
+"models/nature/da_2": {
+"title": "Namaqualand Boulder 02",
+"author": "Greg Zaal, Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/namaqualand_boulder_02"
+},
+"models/nature/da_3": {
+"title": "Namaqualand Boulder 03",
+"author": "Jenelle van Heerden, Dario Barresi",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/namaqualand_boulder_03"
+},
+"models/nature/da_4": {
+"title": "Namaqualand Boulder 04",
+"author": "Jenelle van Heerden",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/namaqualand_boulder_04"
+},
+"models/nature/da_5": {
+"title": "Namaqualand Boulder 05",
+"author": "Jenelle van Heerden, Dario Barresi",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/namaqualand_boulder_05"
+},
+"models/nature/da_6": {
+"title": "Namaqualand Boulder 06",
+"author": "Greg Zaal, Jenelle van Heerden",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/namaqualand_boulder_06"
+},
+"models/nature/vach_da_1": {
+"title": "Rock Face 01",
+"author": "Dario Barresi",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/rock_face_01"
+},
+"models/nature/vach_da_2": {
+"title": "Rock Face 02",
+"author": "Dario Barresi, Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/rock_face_02"
+},
+"models/nature/da_reu_1": {
+"title": "Rock Moss Set 01",
+"author": "Kless Gyzen",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/rock_moss_set_01"
+},
+"models/nature/da_reu_2": {
+"title": "Rock Moss Set 01",
+"author": "Kless Gyzen",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/rock_moss_set_01"
+},
+"models/nature/da_reu_3": {
+"title": "Rock Moss Set 01",
+"author": "Kless Gyzen",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/rock_moss_set_01"
+},
+"models/nature/da_reu_4": {
+"title": "Rock Moss Set 01",
+"author": "Kless Gyzen",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/rock_moss_set_01"
+},
+"models/nature/da_reu_5": {
+"title": "Rock Moss Set 01",
+"author": "Kless Gyzen",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/rock_moss_set_01"
+},
+"models/nature/da_reu_6": {
+"title": "Rock Moss Set 01",
+"author": "Kless Gyzen",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/rock_moss_set_01"
+},
+"models/nature/da_nho_1": {
+"title": "Rock 07",
+"author": "Jenelle van Heerden",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/rock_07"
+},
+"models/nature/da_nho_2": {
+"title": "Rock 09",
+"author": "Jenelle van Heerden",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/rock_09"
+},
+"models/nature/da_nho_3": {
+"title": "Stone 01",
+"author": "Dario Barresi, Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/stone_01"
+},
+"models/nature/than_cay_kho": {
+"title": "Dead Tree Trunk",
+"author": "Rob Tuytel",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/dead_tree_trunk"
+},
+"models/nature/goc_cay_1": {
+"title": "Tree Stump 01",
+"author": "Rob Tuytel",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/tree_stump_01"
+},
+"models/nature/goc_cay_2": {
+"title": "Tree Stump 02",
+"author": "Rob Tuytel",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/tree_stump_02"
+},
+"models/nature/re_cay": {
+"title": "Root Cluster 01",
+"author": "Jenelle van Heerden, Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/root_cluster_01"
+},
+"models/nature/canh_kho_1": {
+"title": "Dry Branches Medium 01",
+"author": "Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/dry_branches_medium_01"
+},
+"models/nature/canh_kho_2": {
+"title": "Dry Branches Medium 01",
+"author": "Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/dry_branches_medium_01"
+},
+"models/nature/canh_kho_3": {
+"title": "Dry Branches Medium 01",
+"author": "Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/dry_branches_medium_01"
+},
+"models/nature/vo_cay_1": {
+"title": "Bark Debris 01",
+"author": "Greg Zaal, Jenelle van Heerden",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/bark_debris_01"
+},
+"models/nature/vo_cay_2": {
+"title": "Bark Debris 01",
+"author": "Greg Zaal, Jenelle van Heerden",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/bark_debris_01"
+},
+"models/nature/bui_la_1": {
+"title": "Shrub 02",
+"author": "Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/shrub_02"
+},
+"models/nature/bui_la_2": {
+"title": "Shrub 02",
+"author": "Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/shrub_02"
+},
+"models/nature/bui_la_3": {
+"title": "Shrub 02",
+"author": "Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/shrub_02"
+},
+"models/nature/bui_la_4": {
+"title": "Shrub 02",
+"author": "Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/shrub_02"
+},
+"models/nature/duong_xi_1": {
+"title": "Fern 02",
+"author": "Rob Tuytel, Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/fern_02"
+},
+"models/nature/duong_xi_2": {
+"title": "Fern 02",
+"author": "Rob Tuytel, Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/fern_02"
+},
+"models/nature/duong_xi_3": {
+"title": "Fern 02",
+"author": "Rob Tuytel, Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/fern_02"
+},
+"models/nature/hoa_cuc": {
+"title": "Flower Gazania",
+"author": "James Ray Cock, Jenelle van Heerden",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/flower_gazania"
+},
+"models/nature/hoa_trang": {
+"title": "Flower Heliophila",
+"author": "Jenelle van Heerden",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/flower_heliophila"
+},
+"models/nature/hoa_tim": {
+"title": "Periwinkle Plant",
+"author": "Amal Kumar",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/periwinkle_plant"
+},
+"models/nature/co_dai": {
+"title": "Weed Plant 02",
+"author": "Rob Tuytel, Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/weed_plant_02"
+},
+"models/nature/tam_ma": {
+"title": "Nettle Plant",
+"author": "Rob Tuytel, Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/nettle_plant"
+},
+"models/props/hong_mon": {
+"title": "Anthurium Botany 01",
+"author": "Rob Tuytel, Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/anthurium_botany_01"
+},
+"models/props/trau_ba": {
+"title": "Calathea Orbifolia 01",
+"author": "Rob Tuytel, Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/calathea_orbifolia_01"
+},
+"models/props/tran_bi": {
+"title": "Calathea Orbifolia 01",
+"author": "Rob Tuytel, Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/calathea_orbifolia_01"
+},
+"mat/GRASS": {
+"title": "Grass004",
+"author": "Lennart Demes (ambientCG)",
+"license": "CC0 1.0",
+"url": "https://ambientcg.com/view?id=Grass004"
+},
+"mat/PATCHY": {
+"title": "Brown Mud Leaves 01",
+"author": "Rob Tuytel",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/brown_mud_leaves_01"
+},
+"mat/DRYGRASS": {
+"title": "Ground037",
+"author": "Lennart Demes (ambientCG)",
+"license": "CC0 1.0",
+"url": "https://ambientcg.com/view?id=Ground037"
+},
+"mat/RED": {
+"title": "Red Laterite Soil Stones",
+"author": "Amal Kumar",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/red_laterite_soil_stones"
+},
+"mat/REDMUD": {
+"title": "Red Mud Stones",
+"author": "Rob Tuytel",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/red_mud_stones"
+},
+"mat/REDGRAVEL": {
+"title": "Red Dirt Mud 01",
+"author": "Rob Tuytel",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/red_dirt_mud_01"
+},
+"mat/NEEDLE": {
+"title": "Forest Leaves 04",
+"author": "Rob Tuytel",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/forest_leaves_04"
+},
+"mat/LITTER": {
+"title": "Forest Leaves 03",
+"author": "Rob Tuytel, Dimitrios Savva",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/forest_leaves_03"
+},
+"mat/FARM": {
+"title": "Farm Soil",
+"author": "Amal Kumar",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/farm_soil"
+},
+"mat/ROCK": {
+"title": "Rock Face 04",
+"author": "Dimitrios Savva",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/rock_face_04"
+},
+"mat/DIRT": {
+"title": "Park Dirt",
+"author": "Christopher Melani",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/park_dirt"
+},
+"mat/SHORE": {
+"title": "Brown Mud 02",
+"author": "Rob Tuytel",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/brown_mud_02"
+},
+"mat/ASPHALT": {
+"title": "Tarred Gravel",
+"author": "Dimitrios Savva",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/tarred_gravel"
+},
+"mat/ASPHOLD": {
+"title": "Asphalt 04",
+"author": "Jenelle van Heerden, Sergej Majboroda",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/asphalt_04"
+},
+"mat/ASPHCRACK": {
+"title": "Asphalt 02",
+"author": "Rob Tuytel",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/asphalt_02"
+},
+"mat/ASPHBAD": {
+"title": "Road Damaged",
+"author": "Dimitrios Savva",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/road_damaged"
+},
+"mat/CONCRETE": {
+"title": "Concrete Floor 02",
+"author": "Rob Tuytel",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/concrete_floor_02"
+},
+"mat/PAVEI": {
+"title": "Concrete Pavers",
+"author": "Amal Kumar",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/concrete_pavers"
+},
+"mat/TERRAZZO": {
+"title": "Terrazzo Tiles",
+"author": "Amal Kumar",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/terrazzo_tiles"
+},
+"mat/PAVESQ": {
+"title": "Patterned Concrete Pavers",
+"author": "Amal Kumar",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/patterned_concrete_pavers"
+},
+"mat/GRANITE": {
+"title": "Granite Tile 03",
+"author": "Charlotte Baglioni",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/granite_tile_03"
+},
+"mat/BASALT": {
+"title": "Volcanic Rock Tiles",
+"author": "Charlotte Baglioni",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/volcanic_rock_tiles"
+},
+"mat/PLASTER": {
+"title": "Painted Plaster Wall",
+"author": "Amal Kumar",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/painted_plaster_wall"
+},
+"mat/PLASTER2": {
+"title": "White Plaster 02",
+"author": "Rob Tuytel",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/white_plaster_02"
+},
+"mat/MOSSWALL": {
+"title": "Worn Mossy Plasterwall",
+"author": "Amal Kumar",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/worn_mossy_plasterwall"
+},
+"mat/CEMENT": {
+"title": "Plastered Wall 03",
+"author": "Rob Tuytel",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/plastered_wall_03"
+},
+"mat/BRICK": {
+"title": "Red Brick",
+"author": "Rob Tuytel",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/red_brick"
+},
+"mat/TIN": {
+"title": "Corrugated Iron 03",
+"author": "Charlotte Baglioni",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/corrugated_iron_03"
+},
+"mat/TINRUST": {
+"title": "Rusty Corrugated Iron",
+"author": "Charlotte Baglioni",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/rusty_corrugated_iron"
+},
+"mat/ROOFTILE": {
+"title": "Clay Roof Tiles 03",
+"author": "Amal Kumar",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/clay_roof_tiles_03"
+},
+"mat/ROOFOLD": {
+"title": "Roof 07",
+"author": "Rob Tuytel",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/roof_07"
+},
+"mat/SHUTTER": {
+"title": "Painted Metal Shutter",
+"author": "Dario Barresi, Rico Cilliers, Charlotte Baglioni",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/painted_metal_shutter"
+},
+"mat/WOOD": {
+"title": "Weathered Planks",
+"author": "Dario Barresi, Dimitrios Savva",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/weathered_planks"
+},
+"mat/STONEWALL": {
+"title": "Rock Wall 08",
+"author": "Amal Kumar",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/rock_wall_08"
+},
+"mat/WALLTILE": {
+"title": "Long White Tiles",
+"author": "Jenelle van Heerden, Sergej Majboroda",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/long_white_tiles"
+},
+"mat/METAL": {
+"title": "Green Metal Rust",
+"author": "Rob Tuytel",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/green_metal_rust"
+},
+"mat/BAMBOO": {
+"title": "Bamboo Wall 02",
+"author": "Amal Kumar",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/bamboo_wall_02"
+},
+"mat/THATCH": {
+"title": "Thatch Roof Angled",
+"author": "Rob Tuytel, Dimitrios Savva",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/thatch_roof_angled"
+},
+"mat/GRAVEL": {
+"title": "Ground110",
+"author": "Lennart Demes (ambientCG)",
+"license": "CC0 1.0",
+"url": "https://ambientcg.com/view?id=Ground110"
+},
+"mat/MOSS": {
+"title": "Ground068",
+"author": "Lennart Demes (ambientCG)",
+"license": "CC0 1.0",
+"url": "https://ambientcg.com/view?id=Ground068"
+},
+"mat/ROADSIDE": {
+"title": "Ground112",
+"author": "Lennart Demes (ambientCG)",
+"license": "CC0 1.0",
+"url": "https://ambientcg.com/view?id=Ground112"
+},
+"mat/STONY": {
+"title": "Ground108",
+"author": "Lennart Demes (ambientCG)",
+"license": "CC0 1.0",
+"url": "https://ambientcg.com/view?id=Ground108"
+},
+"herb/lawn_a": {
+"title": "Grass Bermuda 01, Grass Medium 01",
+"author": "Rico Cilliers, Rob Tuytel, Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/grass_bermuda_01"
+},
+"herb/lawn_b": {
+"title": "Grass Bermuda 01, Grass Medium 02",
+"author": "Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/grass_bermuda_01"
+},
+"herb/mid_a": {
+"title": "Grass Medium 01",
+"author": "Rob Tuytel, Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/grass_medium_01"
+},
+"herb/mid_b": {
+"title": "Grass Medium 01, Grass Medium 02",
+"author": "Rob Tuytel, Rico Cilliers, Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/grass_medium_01"
+},
+"herb/mid_dry": {
+"title": "Grass Medium 01",
+"author": "Rob Tuytel, Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/grass_medium_01"
+},
+"herb/tall_a": {
+"title": "Grass Medium 01, Grass Medium 02",
+"author": "Rob Tuytel, Rico Cilliers, Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/grass_medium_01"
+},
+"herb/tall_dry": {
+"title": "Grass Medium 01, Grass Medium 02",
+"author": "Rob Tuytel, Rico Cilliers, Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/grass_medium_01"
+},
+"herb/weeds": {
+"title": "Dandelion 01, Grass Medium 01, Nettle Plant, Weed Plant 02",
+"author": "Rob Tuytel, Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/dandelion_01"
+},
+"herb/flowers": {
+"title": "Celandine 01, Flower Heliophila, Grass Medium 01",
+"author": "Rob Tuytel, Rico Cilliers, Jenelle van Heerden",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/celandine_01"
+},
+"herb/fern": {
+"title": "Fern 02",
+"author": "Rob Tuytel, Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/fern_02"
+},
+"herb/shrub": {
+"title": "Grass Medium 01, Shrub 03",
+"author": "Rob Tuytel, Rico Cilliers, Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/grass_medium_01"
+},
+"herb/reed": {
+"title": "Grass Medium 01",
+"author": "Rob Tuytel, Rico Cilliers",
+"license": "CC0 1.0",
+"url": "https://polyhaven.com/a/grass_medium_01"
+},
+"models/vietnam/ban_inox": {
+"title": "Tự dựng cho dự án",
+"author": "Dự án Pleiku – Phố Núi Stories",
+"license": "Thuộc dự án",
+"url": ""
+},
+"models/vietnam/bien_cam_dau": {
+"title": "Tự dựng cho dự án",
+"author": "Dự án Pleiku – Phố Núi Stories",
+"license": "Thuộc dự án",
+"url": ""
+},
+"models/vietnam/binh_nuoc": {
+"title": "Tự dựng cho dự án",
+"author": "Dự án Pleiku – Phố Núi Stories",
+"license": "Thuộc dự án",
+"url": ""
+},
+"models/vietnam/du": {
+"title": "Tự dựng cho dự án",
+"author": "Dự án Pleiku – Phố Núi Stories",
+"license": "Thuộc dự án",
+"url": ""
+},
+"models/vietnam/ghe_dau": {
+"title": "Tự dựng cho dự án",
+"author": "Dự án Pleiku – Phố Núi Stories",
+"license": "Thuộc dự án",
+"url": ""
+},
+"models/vietnam/lamp": {
+"title": "Tự dựng cho dự án",
+"author": "Dự án Pleiku – Phố Núi Stories",
+"license": "Thuộc dự án",
+"url": ""
+},
+"models/vietnam/lamp2": {
+"title": "Tự dựng cho dự án",
+"author": "Dự án Pleiku – Phố Núi Stories",
+"license": "Thuộc dự án",
+"url": ""
+},
+"models/vietnam/pole": {
+"title": "Tự dựng cho dự án",
+"author": "Dự án Pleiku – Phố Núi Stories",
+"license": "Thuộc dự án",
+"url": ""
+},
+"models/vietnam/poleT": {
+"title": "Tự dựng cho dự án",
+"author": "Dự án Pleiku – Phố Núi Stories",
+"license": "Thuộc dự án",
+"url": ""
+},
+"models/vietnam/signal": {
+"title": "Tự dựng cho dự án",
+"author": "Dự án Pleiku – Phố Núi Stories",
+"license": "Thuộc dự án",
+"url": ""
+},
+"models/vietnam/thung_rac_xanh": {
+"title": "Tự dựng cho dự án",
+"author": "Dự án Pleiku – Phố Núi Stories",
+"license": "Thuộc dự án",
+"url": ""
+},
+"models/vietnam/thung_xop": {
+"title": "Tự dựng cho dự án",
+"author": "Dự án Pleiku – Phố Núi Stories",
+"license": "Thuộc dự án",
+"url": ""
+},
+"models/vietnam/xe_banh_mi": {
+"title": "Tự dựng cho dự án",
+"author": "Dự án Pleiku – Phố Núi Stories",
+"license": "Thuộc dự án",
+"url": ""
+},
+"models/vietnam/xe_dap": {
+"title": "Tự dựng cho dự án",
+"author": "Dự án Pleiku – Phố Núi Stories",
+"license": "Thuộc dự án",
+"url": ""
+},
+"models/vietnam/xe_ga": {
+"title": "Tự dựng cho dự án",
+"author": "Dự án Pleiku – Phố Núi Stories",
+"license": "Thuộc dự án",
+"url": ""
+},
+"models/vietnam/xe_so": {
+"title": "Tự dựng cho dự án",
+"author": "Dự án Pleiku – Phố Núi Stories",
+"license": "Thuộc dự án",
+"url": ""
+}
+}

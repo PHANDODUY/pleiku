@@ -1,14 +1,2935 @@
 {
  "version": 2,
  "files": {
+  "models/nature/bui_la_1": {
+   "url": "models/nature/bui_la_1.glb",
+   "bytes": 55440,
+   "hash": "8abbb84103",
+   "tris": {
+    "LOD0": 3008,
+    "LOD1": 938,
+    "LOD2": 233
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "bui_la_1",
+    "src": "shrub_02",
+    "group": "nature",
+    "size": [
+     1.312,
+     1.689,
+     1.641
+    ],
+    "wall": 0
+   }
+  },
+  "models/nature/bui_la_2": {
+   "url": "models/nature/bui_la_2.glb",
+   "bytes": 47080,
+   "hash": "0e2474e681",
+   "tris": {
+    "LOD0": 2444,
+    "LOD1": 845,
+    "LOD2": 208
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "bui_la_2",
+    "src": "shrub_02",
+    "group": "nature",
+    "size": [
+     1.11,
+     1.506,
+     1.28
+    ],
+    "wall": 0
+   }
+  },
+  "models/nature/bui_la_3": {
+   "url": "models/nature/bui_la_3.glb",
+   "bytes": 62808,
+   "hash": "d899318c9a",
+   "tris": {
+    "LOD0": 3384,
+    "LOD1": 1032,
+    "LOD2": 255
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "bui_la_3",
+    "src": "shrub_02",
+    "group": "nature",
+    "size": [
+     1.767,
+     1.315,
+     2.285
+    ],
+    "wall": 0
+   }
+  },
+  "models/nature/bui_la_4": {
+   "url": "models/nature/bui_la_4.glb",
+   "bytes": 46076,
+   "hash": "7e89a755ae",
+   "tris": {
+    "LOD0": 2444,
+    "LOD1": 845,
+    "LOD2": 213
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "bui_la_4",
+    "src": "shrub_02",
+    "group": "nature",
+    "size": [
+     1.08,
+     1.229,
+     1.098
+    ],
+    "wall": 0
+   }
+  },
+  "models/nature/canh_kho_1": {
+   "url": "models/nature/canh_kho_1.glb",
+   "bytes": 19004,
+   "hash": "96c9f75027",
+   "tris": {
+    "LOD0": 981,
+    "LOD1": 259,
+    "LOD2": 47
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "canh_kho_1",
+    "src": "dry_branches_medium_01",
+    "group": "nature",
+    "size": [
+     0.323,
+     0.341,
+     1.299
+    ],
+    "wall": 0
+   }
+  },
+  "models/nature/canh_kho_2": {
+   "url": "models/nature/canh_kho_2.glb",
+   "bytes": 17600,
+   "hash": "4fccbe130d",
+   "tris": {
+    "LOD0": 798,
+    "LOD1": 239,
+    "LOD2": 47
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "canh_kho_2",
+    "src": "dry_branches_medium_01",
+    "group": "nature",
+    "size": [
+     0.151,
+     0.142,
+     1.039
+    ],
+    "wall": 0
+   }
+  },
+  "models/nature/canh_kho_3": {
+   "url": "models/nature/canh_kho_3.glb",
+   "bytes": 17408,
+   "hash": "a162e7843c",
+   "tris": {
+    "LOD0": 795,
+    "LOD1": 240,
+    "LOD2": 41
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "canh_kho_3",
+    "src": "dry_branches_medium_01",
+    "group": "nature",
+    "size": [
+     0.131,
+     0.143,
+     0.777
+    ],
+    "wall": 0
+   }
+  },
+  "models/nature/co_dai": {
+   "url": "models/nature/co_dai.glb",
+   "bytes": 28776,
+   "hash": "680fee85e0",
+   "tris": {
+    "LOD0": 1692,
+    "LOD1": 564,
+    "LOD2": 140
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "co_dai",
+    "src": "weed_plant_02",
+    "group": "nature",
+    "size": [
+     0.698,
+     0.075,
+     0.291
+    ],
+    "wall": 0
+   }
+  },
+  "models/nature/da_1": {
+   "url": "models/nature/da_1.glb",
+   "bytes": 40852,
+   "hash": "30173348d6",
+   "tris": {
+    "LOD0": 2621,
+    "LOD1": 715,
+    "LOD2": 105
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "da_1",
+    "src": "boulder_01",
+    "group": "nature",
+    "size": [
+     1.272,
+     1.004,
+     1.83
+    ],
+    "wall": 0
+   }
+  },
+  "models/nature/da_2": {
+   "url": "models/nature/da_2.glb",
+   "bytes": 41412,
+   "hash": "b406978335",
+   "tris": {
+    "LOD0": 2398,
+    "LOD1": 599,
+    "LOD2": 85
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "da_2",
+    "src": "namaqualand_boulder_02",
+    "group": "nature",
+    "size": [
+     2.532,
+     0.883,
+     1.234
+    ],
+    "wall": 0
+   }
+  },
+  "models/nature/da_3": {
+   "url": "models/nature/da_3.glb",
+   "bytes": 31288,
+   "hash": "06ac42e7d6",
+   "tris": {
+    "LOD0": 2399,
+    "LOD1": 599,
+    "LOD2": 89
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "da_3",
+    "src": "namaqualand_boulder_03",
+    "group": "nature",
+    "size": [
+     2.407,
+     1.473,
+     3.065
+    ],
+    "wall": 0
+   }
+  },
+  "models/nature/da_4": {
+   "url": "models/nature/da_4.glb",
+   "bytes": 31140,
+   "hash": "a5dcdbc239",
+   "tris": {
+    "LOD0": 2400,
+    "LOD1": 704,
+    "LOD2": 90
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "da_4",
+    "src": "namaqualand_boulder_04",
+    "group": "nature",
+    "size": [
+     2.522,
+     1.9,
+     2.496
+    ],
+    "wall": 0
+   }
+  },
+  "models/nature/da_5": {
+   "url": "models/nature/da_5.glb",
+   "bytes": 29168,
+   "hash": "05969a3969",
+   "tris": {
+    "LOD0": 2000,
+    "LOD1": 544,
+    "LOD2": 94
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "da_5",
+    "src": "namaqualand_boulder_05",
+    "group": "nature",
+    "size": [
+     1.364,
+     0.538,
+     0.748
+    ],
+    "wall": 0
+   }
+  },
+  "models/nature/da_6": {
+   "url": "models/nature/da_6.glb",
+   "bytes": 29592,
+   "hash": "95df8eb339",
+   "tris": {
+    "LOD0": 1999,
+    "LOD1": 498,
+    "LOD2": 95
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "da_6",
+    "src": "namaqualand_boulder_06",
+    "group": "nature",
+    "size": [
+     0.675,
+     0.652,
+     1.212
+    ],
+    "wall": 0
+   }
+  },
+  "models/nature/da_nho_1": {
+   "url": "models/nature/da_nho_1.glb",
+   "bytes": 15872,
+   "hash": "14512b358f",
+   "tris": {
+    "LOD0": 699,
+    "LOD1": 199,
+    "LOD2": 40
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "da_nho_1",
+    "src": "rock_07",
+    "group": "nature",
+    "size": [
+     0.169,
+     0.144,
+     0.32
+    ],
+    "wall": 0
+   }
+  },
+  "models/nature/da_nho_2": {
+   "url": "models/nature/da_nho_2.glb",
+   "bytes": 13488,
+   "hash": "5e681e7202",
+   "tris": {
+    "LOD0": 500,
+    "LOD1": 160,
+    "LOD2": 30
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "da_nho_2",
+    "src": "rock_09",
+    "group": "nature",
+    "size": [
+     0.074,
+     0.033,
+     0.145
+    ],
+    "wall": 0
+   }
+  },
+  "models/nature/da_nho_3": {
+   "url": "models/nature/da_nho_3.glb",
+   "bytes": 14180,
+   "hash": "49ce8c3b8e",
+   "tris": {
+    "LOD0": 500,
+    "LOD1": 160,
+    "LOD2": 30
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "da_nho_3",
+    "src": "stone_01",
+    "group": "nature",
+    "size": [
+     0.147,
+     0.072,
+     0.089
+    ],
+    "wall": 0
+   }
+  },
+  "models/nature/da_reu_1": {
+   "url": "models/nature/da_reu_1.glb",
+   "bytes": 31576,
+   "hash": "9283d79991",
+   "tris": {
+    "LOD0": 2199,
+    "LOD1": 559,
+    "LOD2": 93
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "da_reu_1",
+    "src": "rock_moss_set_01",
+    "group": "nature",
+    "size": [
+     2.238,
+     1.473,
+     3.369
+    ],
+    "wall": 0
+   }
+  },
+  "models/nature/da_reu_2": {
+   "url": "models/nature/da_reu_2.glb",
+   "bytes": 32304,
+   "hash": "33ef69fa97",
+   "tris": {
+    "LOD0": 2195,
+    "LOD1": 560,
+    "LOD2": 105
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "da_reu_2",
+    "src": "rock_moss_set_01",
+    "group": "nature",
+    "size": [
+     2.655,
+     1.262,
+     3.264
+    ],
+    "wall": 0
+   }
+  },
+  "models/nature/da_reu_3": {
+   "url": "models/nature/da_reu_3.glb",
+   "bytes": 26880,
+   "hash": "aa0ae21c55",
+   "tris": {
+    "LOD0": 1800,
+    "LOD1": 460,
+    "LOD2": 94
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "da_reu_3",
+    "src": "rock_moss_set_01",
+    "group": "nature",
+    "size": [
+     2.109,
+     1.1,
+     2.08
+    ],
+    "wall": 0
+   }
+  },
+  "models/nature/da_reu_4": {
+   "url": "models/nature/da_reu_4.glb",
+   "bytes": 29588,
+   "hash": "552136fd21",
+   "tris": {
+    "LOD0": 2200,
+    "LOD1": 564,
+    "LOD2": 90
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "da_reu_4",
+    "src": "rock_moss_set_01",
+    "group": "nature",
+    "size": [
+     2.128,
+     1.768,
+     1.965
+    ],
+    "wall": 0
+   }
+  },
+  "models/nature/da_reu_5": {
+   "url": "models/nature/da_reu_5.glb",
+   "bytes": 27688,
+   "hash": "cb229c98f0",
+   "tris": {
+    "LOD0": 2222,
+    "LOD1": 560,
+    "LOD2": 90
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "da_reu_5",
+    "src": "rock_moss_set_01",
+    "group": "nature",
+    "size": [
+     1.817,
+     1.205,
+     2.999
+    ],
+    "wall": 0
+   }
+  },
+  "models/nature/da_reu_6": {
+   "url": "models/nature/da_reu_6.glb",
+   "bytes": 31952,
+   "hash": "70c0f57df5",
+   "tris": {
+    "LOD0": 2650,
+    "LOD1": 560,
+    "LOD2": 90
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "da_reu_6",
+    "src": "rock_moss_set_01",
+    "group": "nature",
+    "size": [
+     2.126,
+     1.262,
+     2.757
+    ],
+    "wall": 0
+   }
+  },
+  "models/nature/duong_xi_1": {
+   "url": "models/nature/duong_xi_1.glb",
+   "bytes": 29840,
+   "hash": "a5b730cf52",
+   "tris": {
+    "LOD0": 1503,
+    "LOD1": 525,
+    "LOD2": 140
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "duong_xi_1",
+    "src": "fern_02",
+    "group": "nature",
+    "size": [
+     0.99,
+     0.428,
+     0.894
+    ],
+    "wall": 0
+   }
+  },
+  "models/nature/duong_xi_2": {
+   "url": "models/nature/duong_xi_2.glb",
+   "bytes": 28480,
+   "hash": "50aad1b4a3",
+   "tris": {
+    "LOD0": 1410,
+    "LOD1": 488,
+    "LOD2": 132
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "duong_xi_2",
+    "src": "fern_02",
+    "group": "nature",
+    "size": [
+     0.874,
+     0.349,
+     0.765
+    ],
+    "wall": 0
+   }
+  },
+  "models/nature/duong_xi_3": {
+   "url": "models/nature/duong_xi_3.glb",
+   "bytes": 18628,
+   "hash": "afea0dbe7d",
+   "tris": {
+    "LOD0": 784,
+    "LOD1": 300,
+    "LOD2": 102
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "duong_xi_3",
+    "src": "fern_02",
+    "group": "nature",
+    "size": [
+     0.552,
+     0.287,
+     0.613
+    ],
+    "wall": 0
+   }
+  },
+  "models/nature/goc_cay_1": {
+   "url": "models/nature/goc_cay_1.glb",
+   "bytes": 36336,
+   "hash": "fd8ca39f54",
+   "tris": {
+    "LOD0": 2199,
+    "LOD1": 679,
+    "LOD2": 95
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "goc_cay_1",
+    "src": "tree_stump_01",
+    "group": "nature",
+    "size": [
+     1.426,
+     0.573,
+     1.59
+    ],
+    "wall": 0
+   }
+  },
+  "models/nature/goc_cay_2": {
+   "url": "models/nature/goc_cay_2.glb",
+   "bytes": 33972,
+   "hash": "5e3f28c382",
+   "tris": {
+    "LOD0": 2200,
+    "LOD1": 559,
+    "LOD2": 103
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "goc_cay_2",
+    "src": "tree_stump_02",
+    "group": "nature",
+    "size": [
+     1.522,
+     0.522,
+     1.393
+    ],
+    "wall": 0
+   }
+  },
+  "models/nature/hoa_cuc": {
+   "url": "models/nature/hoa_cuc.glb",
+   "bytes": 53088,
+   "hash": "6965def6d7",
+   "tris": {
+    "LOD0": 2443,
+    "LOD1": 845,
+    "LOD2": 258
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "hoa_cuc",
+    "src": "flower_gazania",
+    "group": "nature",
+    "size": [
+     0.686,
+     0.166,
+     0.326
+    ],
+    "wall": 0
+   }
+  },
+  "models/nature/hoa_tim": {
+   "url": "models/nature/hoa_tim.glb",
+   "bytes": 52376,
+   "hash": "4bd1a53645",
+   "tris": {
+    "LOD0": 2627,
+    "LOD1": 823,
+    "LOD2": 247
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "hoa_tim",
+    "src": "periwinkle_plant",
+    "group": "nature",
+    "size": [
+     0.533,
+     0.411,
+     0.321
+    ],
+    "wall": 0
+   }
+  },
+  "models/nature/hoa_trang": {
+   "url": "models/nature/hoa_trang.glb",
+   "bytes": 49208,
+   "hash": "af5a7a06e9",
+   "tris": {
+    "LOD0": 2671,
+    "LOD1": 822,
+    "LOD2": 206
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "hoa_trang",
+    "src": "flower_heliophila",
+    "group": "nature",
+    "size": [
+     0.674,
+     0.375,
+     0.602
+    ],
+    "wall": 0
+   }
+  },
+  "models/nature/re_cay": {
+   "url": "models/nature/re_cay.glb",
+   "bytes": 60240,
+   "hash": "82b85e1890",
+   "tris": {
+    "LOD0": 4189,
+    "LOD1": 1346,
+    "LOD2": 185
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "re_cay",
+    "src": "root_cluster_01",
+    "group": "nature",
+    "size": [
+     4.123,
+     1.509,
+     2.683
+    ],
+    "wall": 0
+   }
+  },
+  "models/nature/tam_ma": {
+   "url": "models/nature/tam_ma.glb",
+   "bytes": 40492,
+   "hash": "feb37aa577",
+   "tris": {
+    "LOD0": 1691,
+    "LOD1": 563,
+    "LOD2": 141
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "tam_ma",
+    "src": "nettle_plant",
+    "group": "nature",
+    "size": [
+     0.294,
+     0.218,
+     0.095
+    ],
+    "wall": 0
+   }
+  },
+  "models/nature/than_cay_kho": {
+   "url": "models/nature/than_cay_kho.glb",
+   "bytes": 28460,
+   "hash": "f365ded908",
+   "tris": {
+    "LOD0": 2102,
+    "LOD1": 460,
+    "LOD2": 92
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "than_cay_kho",
+    "src": "dead_tree_trunk",
+    "group": "nature",
+    "size": [
+     3.051,
+     0.29,
+     0.278
+    ],
+    "wall": 0
+   }
+  },
+  "models/nature/vach_da_1": {
+   "url": "models/nature/vach_da_1.glb",
+   "bytes": 43540,
+   "hash": "aae82ea1e6",
+   "tris": {
+    "LOD0": 3600,
+    "LOD1": 900,
+    "LOD2": 139
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "vach_da_1",
+    "src": "rock_face_01",
+    "group": "nature",
+    "size": [
+     4.954,
+     3.564,
+     3.827
+    ],
+    "wall": 0
+   }
+  },
+  "models/nature/vach_da_2": {
+   "url": "models/nature/vach_da_2.glb",
+   "bytes": 44776,
+   "hash": "2c9437998b",
+   "tris": {
+    "LOD0": 3199,
+    "LOD1": 852,
+    "LOD2": 162
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "vach_da_2",
+    "src": "rock_face_02",
+    "group": "nature",
+    "size": [
+     2.711,
+     2.472,
+     2.127
+    ],
+    "wall": 0
+   }
+  },
+  "models/nature/vo_cay_1": {
+   "url": "models/nature/vo_cay_1.glb",
+   "bytes": 11888,
+   "hash": "b8266aa2cd",
+   "tris": {
+    "LOD0": 596,
+    "LOD1": 185,
+    "LOD2": 35
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "vo_cay_1",
+    "src": "bark_debris_01",
+    "group": "nature",
+    "size": [
+     0.187,
+     0.066,
+     0.399
+    ],
+    "wall": 0
+   }
+  },
+  "models/nature/vo_cay_2": {
+   "url": "models/nature/vo_cay_2.glb",
+   "bytes": 14112,
+   "hash": "81012de2ae",
+   "tris": {
+    "LOD0": 572,
+    "LOD1": 565,
+    "LOD2": 565
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "vo_cay_2",
+    "src": "bark_debris_01",
+    "group": "nature",
+    "size": [
+     0.147,
+     0.098,
+     0.572
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/ac": {
+   "url": "models/props/ac.glb",
+   "bytes": 30740,
+   "hash": "fc808d7abf",
+   "tris": {
+    "LOD0": 1620,
+    "LOD1": 486,
+    "LOD2": 50
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "ac",
+    "src": "exterior_aircon_unit",
+    "group": "street",
+    "size": [
+     0.8,
+     0.928,
+     0.374
+    ],
+    "wall": 1
+   }
+  },
+  "models/props/ac_ri": {
+   "url": "models/props/ac_ri.glb",
+   "bytes": 31704,
+   "hash": "23a0291ce5",
+   "tris": {
+    "LOD0": 1629,
+    "LOD1": 502,
+    "LOD2": 52
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "ac_ri",
+    "src": "exterior_aircon_unit",
+    "group": "street",
+    "size": [
+     0.8,
+     0.928,
+     0.374
+    ],
+    "wall": 1
+   }
+  },
+  "models/props/ban_cafe": {
+   "url": "models/props/ban_cafe.glb",
+   "bytes": 21208,
+   "hash": "e21b50e028",
+   "tris": {
+    "LOD0": 574,
+    "LOD1": 309,
+    "LOD2": 72
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "ban_cafe",
+    "src": "outdoor_table_chair_set_01",
+    "group": "street",
+    "size": [
+     0.692,
+     0.726,
+     0.692
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/ban_canh": {
+   "url": "models/props/ban_canh.glb",
+   "bytes": 24528,
+   "hash": "64899c38ec",
+   "tris": {
+    "LOD0": 949,
+    "LOD1": 264,
+    "LOD2": 32
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "ban_canh",
+    "src": "side_table_01",
+    "group": "street",
+    "size": [
+     0.55,
+     0.551,
+     0.45
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/ban_da_ngoai": {
+   "url": "models/props/ban_da_ngoai.glb",
+   "bytes": 33608,
+   "hash": "bb37285aca",
+   "tris": {
+    "LOD0": 1799,
+    "LOD1": 556,
+    "LOD2": 131
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "ban_da_ngoai",
+    "src": "wooden_picnic_table",
+    "group": "street",
+    "size": [
+     2.241,
+     0.746,
+     3.022
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/ban_nho": {
+   "url": "models/props/ban_nho.glb",
+   "bytes": 18536,
+   "hash": "dc25c2a9aa",
+   "tris": {
+    "LOD0": 899,
+    "LOD1": 266,
+    "LOD2": 50
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "ban_nho",
+    "src": "small_wooden_table_01",
+    "group": "street",
+    "size": [
+     0.916,
+     0.533,
+     0.44
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/ban_tron": {
+   "url": "models/props/ban_tron.glb",
+   "bytes": 30324,
+   "hash": "ed642544b8",
+   "tris": {
+    "LOD0": 1399,
+    "LOD1": 442,
+    "LOD2": 89
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "ban_tron",
+    "src": "round_wooden_table_01",
+    "group": "street",
+    "size": [
+     1.399,
+     1.005,
+     1.399
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/bang_cho": {
+   "url": "models/props/bang_cho.glb",
+   "bytes": 35900,
+   "hash": "2540fcb9cc",
+   "tris": {
+    "LOD0": 2199,
+    "LOD1": 417,
+    "LOD2": 135
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "bang_cho",
+    "src": "modular_street_seating",
+    "group": "street",
+    "size": [
+     4.072,
+     0.45,
+     0.6
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/bang_ghe": {
+   "url": "models/props/bang_ghe.glb",
+   "bytes": 17320,
+   "hash": "9efd7b2db5",
+   "tris": {
+    "LOD0": 630,
+    "LOD1": 260,
+    "LOD2": 68
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "bang_ghe",
+    "src": "painted_wooden_bench",
+    "group": "street",
+    "size": [
+     1.165,
+     0.889,
+     0.497
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/bang_phan": {
+   "url": "models/props/bang_phan.glb",
+   "bytes": 19856,
+   "hash": "3b89d0aa1a",
+   "tris": {
+    "LOD0": 900,
+    "LOD1": 206,
+    "LOD2": 45
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "bang_phan",
+    "src": "standing_chalkboard_01",
+    "group": "street",
+    "size": [
+     0.92,
+     1.509,
+     0.759
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/bao_dung": {
+   "url": "models/props/bao_dung.glb",
+   "bytes": 17484,
+   "hash": "6786ca65c9",
+   "tris": {
+    "LOD0": 900,
+    "LOD1": 260,
+    "LOD2": 57
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "bao_dung",
+    "src": "compost_bags",
+    "group": "street",
+    "size": [
+     0.691,
+     0.707,
+     0.388
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/bao_phan": {
+   "url": "models/props/bao_phan.glb",
+   "bytes": 19964,
+   "hash": "f8066c12e3",
+   "tris": {
+    "LOD0": 1200,
+    "LOD1": 320,
+    "LOD2": 56
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "bao_phan",
+    "src": "compost_bags",
+    "group": "street",
+    "size": [
+     0.684,
+     0.179,
+     0.887
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/bao_rac": {
+   "url": "models/props/bao_rac.glb",
+   "bytes": 19432,
+   "hash": "a3aecc33b6",
+   "tris": {
+    "LOD0": 1099,
+    "LOD1": 299,
+    "LOD2": 59
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "bao_rac",
+    "src": "trashbag",
+    "group": "street",
+    "size": [
+     0.528,
+     0.575,
+     0.463
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/bao_xi_mang": {
+   "url": "models/props/bao_xi_mang.glb",
+   "bytes": 14388,
+   "hash": "a308bd7c21",
+   "tris": {
+    "LOD0": 600,
+    "LOD1": 199,
+    "LOD2": 39
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "bao_xi_mang",
+    "src": "cement_bag",
+    "group": "street",
+    "size": [
+     0.462,
+     0.18,
+     0.7
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/bien_san_uot": {
+   "url": "models/props/bien_san_uot.glb",
+   "bytes": 11224,
+   "hash": "18ca22ed92",
+   "tris": {
+    "LOD0": 228,
+    "LOD1": 120,
+    "LOD2": 18
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "bien_san_uot",
+    "src": "WetFloorSign_01",
+    "group": "street",
+    "size": [
+     0.3,
+     0.63,
+     0.359
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/binh_ga_du_lich": {
+   "url": "models/props/binh_ga_du_lich.glb",
+   "bytes": 24392,
+   "hash": "8fbb36b2ae",
+   "tris": {
+    "LOD0": 1097,
+    "LOD1": 360,
+    "LOD2": 44
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "binh_ga_du_lich",
+    "src": "propane_tank",
+    "group": "street",
+    "size": [
+     0.337,
+     0.554,
+     0.337
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/binh_gas": {
+   "url": "models/props/binh_gas.glb",
+   "bytes": 26840,
+   "hash": "be50535160",
+   "tris": {
+    "LOD0": 1300,
+    "LOD1": 417,
+    "LOD2": 83
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "binh_gas",
+    "src": "small_lpg_tank",
+    "group": "street",
+    "size": [
+     0.41,
+     0.642,
+     0.409
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/bon_hoa_1": {
+   "url": "models/props/bon_hoa_1.glb",
+   "bytes": 28892,
+   "hash": "32b3a637b5",
+   "tris": {
+    "LOD0": 1000,
+    "LOD1": 348,
+    "LOD2": 20
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "bon_hoa_1",
+    "src": "planter_box_01",
+    "group": "street",
+    "size": [
+     0.913,
+     0.425,
+     0.414
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/bon_hoa_2": {
+   "url": "models/props/bon_hoa_2.glb",
+   "bytes": 26072,
+   "hash": "ab5a563659",
+   "tris": {
+    "LOD0": 1117,
+    "LOD1": 322,
+    "LOD2": 21
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "bon_hoa_2",
+    "src": "planter_box_02",
+    "group": "street",
+    "size": [
+     1.252,
+     0.453,
+     0.467
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/bon_hoa_3": {
+   "url": "models/props/bon_hoa_3.glb",
+   "bytes": 29932,
+   "hash": "60850f5471",
+   "tris": {
+    "LOD0": 1391,
+    "LOD1": 377,
+    "LOD2": 38
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "bon_hoa_3",
+    "src": "planter_box_03",
+    "group": "street",
+    "size": [
+     0.914,
+     0.855,
+     0.656
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/bong_da": {
+   "url": "models/props/bong_da.glb",
+   "bytes": 13840,
+   "hash": "70073fefd9",
+   "tris": {
+    "LOD0": 500,
+    "LOD1": 180,
+    "LOD2": 40
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "bong_da",
+    "src": "football",
+    "group": "street",
+    "size": [
+     0.22,
+     0.222,
+     0.221
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/camera_1": {
+   "url": "models/props/camera_1.glb",
+   "bytes": 26520,
+   "hash": "6349f0b42c",
+   "tris": {
+    "LOD0": 1300,
+    "LOD1": 378,
+    "LOD2": 35
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "camera_1",
+    "src": "security_camera_01",
+    "group": "street",
+    "size": [
+     0.17,
+     0.286,
+     0.554
+    ],
+    "wall": 1
+   }
+  },
+  "models/props/camera_2": {
+   "url": "models/props/camera_2.glb",
+   "bytes": 28508,
+   "hash": "7964a03697",
+   "tris": {
+    "LOD0": 1198,
+    "LOD1": 356,
+    "LOD2": 30
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "camera_2",
+    "src": "security_camera_02",
+    "group": "street",
+    "size": [
+     0.141,
+     0.209,
+     0.394
+    ],
+    "wall": 1
+   }
+  },
+  "models/props/can_nhua": {
+   "url": "models/props/can_nhua.glb",
+   "bytes": 24980,
+   "hash": "34431689d9",
+   "tris": {
+    "LOD0": 999,
+    "LOD1": 299,
+    "LOD2": 52
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "can_nhua",
+    "src": "plastic_jerrycan",
+    "group": "street",
+    "size": [
+     0.268,
+     0.318,
+     0.341
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/can_nuoc": {
+   "url": "models/props/can_nuoc.glb",
+   "bytes": 18036,
+   "hash": "b1db411c62",
+   "tris": {
+    "LOD0": 1124,
+    "LOD1": 272,
+    "LOD2": 49
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "can_nuoc",
+    "src": "plastic_bottle_gallon",
+    "group": "street",
+    "size": [
+     0.166,
+     0.274,
+     0.126
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/can_sat": {
+   "url": "models/props/can_sat.glb",
+   "bytes": 20316,
+   "hash": "b5499d5dbe",
+   "tris": {
+    "LOD0": 1000,
+    "LOD1": 260,
+    "LOD2": 46
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "can_sat",
+    "src": "metal_jerrycan",
+    "group": "street",
+    "size": [
+     0.35,
+     0.455,
+     0.172
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/chau_cay_1": {
+   "url": "models/props/chau_cay_1.glb",
+   "bytes": 101340,
+   "hash": "98610d945b",
+   "tris": {
+    "LOD0": 4196,
+    "LOD1": 1401,
+    "LOD2": 137
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "chau_cay_1",
+    "src": "potted_plant_01",
+    "group": "street",
+    "size": [
+     0.587,
+     1.35,
+     0.634
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/chau_cay_2": {
+   "url": "models/props/chau_cay_2.glb",
+   "bytes": 83064,
+   "hash": "cba88986f9",
+   "tris": {
+    "LOD0": 3600,
+    "LOD1": 1024,
+    "LOD2": 240
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "chau_cay_2",
+    "src": "potted_plant_02",
+    "group": "street",
+    "size": [
+     0.701,
+     0.841,
+     0.657
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/chau_cay_3": {
+   "url": "models/props/chau_cay_3.glb",
+   "bytes": 35240,
+   "hash": "6ffa47afea",
+   "tris": {
+    "LOD0": 2199,
+    "LOD1": 560,
+    "LOD2": 71
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "chau_cay_3",
+    "src": "potted_plant_04",
+    "group": "street",
+    "size": [
+     0.168,
+     0.267,
+     0.185
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/chau_dat": {
+   "url": "models/props/chau_dat.glb",
+   "bytes": 16272,
+   "hash": "70b9ff5ff1",
+   "tris": {
+    "LOD0": 700,
+    "LOD1": 220,
+    "LOD2": 50
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "chau_dat",
+    "src": "planter_pot_clay",
+    "group": "street",
+    "size": [
+     0.266,
+     0.222,
+     0.263
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/choi": {
+   "url": "models/props/choi.glb",
+   "bytes": 33828,
+   "hash": "b233b8a879",
+   "tris": {
+    "LOD0": 1100,
+    "LOD1": 275,
+    "LOD2": 34
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "choi",
+    "src": "plastic_broom",
+    "group": "street",
+    "size": [
+     0.416,
+     1.198,
+     0.567
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/cong_to": {
+   "url": "models/props/cong_to.glb",
+   "bytes": 30768,
+   "hash": "dc5bdbd73b",
+   "tris": {
+    "LOD0": 1436,
+    "LOD1": 358,
+    "LOD2": 22
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "cong_to",
+    "src": "power_box_01",
+    "group": "street",
+    "size": [
+     0.461,
+     0.503,
+     0.399
+    ],
+    "wall": 1
+   }
+  },
+  "models/props/cua_cong": {
+   "url": "models/props/cua_cong.glb",
+   "bytes": 62256,
+   "hash": "845b3b1940",
+   "tris": {
+    "LOD0": 4199,
+    "LOD1": 1165,
+    "LOD2": 49
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "cua_cong",
+    "src": "large_iron_gate",
+    "group": "street",
+    "size": [
+     2.95,
+     2.929,
+     0.097
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/dai_phan_cach": {
+   "url": "models/props/dai_phan_cach.glb",
+   "bytes": 17944,
+   "hash": "c4ef51a50e",
+   "tris": {
+    "LOD0": 899,
+    "LOD1": 259,
+    "LOD2": 49
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "dai_phan_cach",
+    "src": "concrete_road_barrier",
+    "group": "street",
+    "size": [
+     1.545,
+     0.831,
+     0.639
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/den_pha": {
+   "url": "models/props/den_pha.glb",
+   "bytes": 27952,
+   "hash": "220f684497",
+   "tris": {
+    "LOD0": 1200,
+    "LOD1": 389,
+    "LOD2": 36
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "den_pha",
+    "src": "security_light",
+    "group": "street",
+    "size": [
+     0.323,
+     0.531,
+     0.417
+    ],
+    "wall": 1
+   }
+  },
+  "models/props/den_tuong": {
+   "url": "models/props/den_tuong.glb",
+   "bytes": 29268,
+   "hash": "1fa199374d",
+   "tris": {
+    "LOD0": 1299,
+    "LOD1": 394,
+    "LOD2": 58
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "den_tuong",
+    "src": "industrial_wall_lamp",
+    "group": "street",
+    "size": [
+     0.273,
+     0.43,
+     0.14
+    ],
+    "wall": 1
+   }
+  },
+  "models/props/den_vuon_1": {
+   "url": "models/props/den_vuon_1.glb",
+   "bytes": 39116,
+   "hash": "9e39174ee4",
+   "tris": {
+    "LOD0": 2599,
+    "LOD1": 680,
+    "LOD2": 73
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "den_vuon_1",
+    "src": "street_lamp_01",
+    "group": "street",
+    "size": [
+     0.704,
+     3.871,
+     0.386
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/den_vuon_2": {
+   "url": "models/props/den_vuon_2.glb",
+   "bytes": 41092,
+   "hash": "42caf2a0a7",
+   "tris": {
+    "LOD0": 2600,
+    "LOD1": 600,
+    "LOD2": 119
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "den_vuon_2",
+    "src": "street_lamp_02",
+    "group": "street",
+    "size": [
+     0.386,
+     1.675,
+     0.807
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/ghe_cafe": {
+   "url": "models/props/ghe_cafe.glb",
+   "bytes": 43760,
+   "hash": "e9130afa44",
+   "tris": {
+    "LOD0": 1702,
+    "LOD1": 444,
+    "LOD2": 97
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "ghe_cafe",
+    "src": "outdoor_table_chair_set_01",
+    "group": "street",
+    "size": [
+     0.574,
+     0.859,
+     0.661
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/ghe_dau": {
+   "url": "models/props/ghe_dau.glb",
+   "bytes": 25744,
+   "hash": "9c446023a5",
+   "tris": {
+    "LOD0": 1100,
+    "LOD1": 362,
+    "LOD2": 73
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "ghe_dau",
+    "src": "metal_stool_02",
+    "group": "street",
+    "size": [
+     0.448,
+     0.458,
+     0.473
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/ghe_go_1": {
+   "url": "models/props/ghe_go_1.glb",
+   "bytes": 23584,
+   "hash": "d72d36f386",
+   "tris": {
+    "LOD0": 999,
+    "LOD1": 289,
+    "LOD2": 68
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "ghe_go_1",
+    "src": "wooden_stool_01",
+    "group": "street",
+    "size": [
+     0.425,
+     0.437,
+     0.442
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/ghe_go_2": {
+   "url": "models/props/ghe_go_2.glb",
+   "bytes": 19192,
+   "hash": "5fc1012699",
+   "tris": {
+    "LOD0": 899,
+    "LOD1": 239,
+    "LOD2": 65
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "ghe_go_2",
+    "src": "wooden_stool_02",
+    "group": "street",
+    "size": [
+     0.265,
+     0.182,
+     0.183
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/ghe_nhua": {
+   "url": "models/props/ghe_nhua.glb",
+   "bytes": 34804,
+   "hash": "ace052cec6",
+   "tris": {
+    "LOD0": 1500,
+    "LOD1": 478,
+    "LOD2": 84
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "ghe_nhua",
+    "src": "plastic_monobloc_chair_01",
+    "group": "street",
+    "size": [
+     0.642,
+     0.88,
+     0.628
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/ghe_quay": {
+   "url": "models/props/ghe_quay.glb",
+   "bytes": 23052,
+   "hash": "88448e48d0",
+   "tris": {
+    "LOD0": 1199,
+    "LOD1": 316,
+    "LOD2": 73
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "ghe_quay",
+    "src": "metal_stool_01",
+    "group": "street",
+    "size": [
+     0.352,
+     0.883,
+     0.355
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/ghe_xep": {
+   "url": "models/props/ghe_xep.glb",
+   "bytes": 27540,
+   "hash": "8ca6bb9fbe",
+   "tris": {
+    "LOD0": 1100,
+    "LOD1": 381,
+    "LOD2": 69
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "ghe_xep",
+    "src": "folding_wooden_stool",
+    "group": "street",
+    "size": [
+     0.528,
+     0.442,
+     0.547
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/gio_may": {
+   "url": "models/props/gio_may.glb",
+   "bytes": 15060,
+   "hash": "144d2288e3",
+   "tris": {
+    "LOD0": 351,
+    "LOD1": 351,
+    "LOD2": 27
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "gio_may",
+    "src": "wicker_basket_01",
+    "group": "street",
+    "size": [
+     0.383,
+     0.117,
+     0.295
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/hong_mon": {
+   "url": "models/props/hong_mon.glb",
+   "bytes": 29704,
+   "hash": "f72afe7424",
+   "tris": {
+    "LOD0": 2068,
+    "LOD1": 657,
+    "LOD2": 168
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "hong_mon",
+    "src": "anthurium_botany_01",
+    "group": "street",
+    "size": [
+     0.601,
+     0.359,
+     0.657
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/lop_xe": {
+   "url": "models/props/lop_xe.glb",
+   "bytes": 21476,
+   "hash": "2b1d14d0ab",
+   "tris": {
+    "LOD0": 1118,
+    "LOD1": 260,
+    "LOD2": 71
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "lop_xe",
+    "src": "old_tyre",
+    "group": "street",
+    "size": [
+     0.6,
+     0.6,
+     0.165
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/mam_xe": {
+   "url": "models/props/mam_xe.glb",
+   "bytes": 22760,
+   "hash": "f19e69d824",
+   "tris": {
+    "LOD0": 1307,
+    "LOD1": 342,
+    "LOD2": 49
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "mam_xe",
+    "src": "rusted_wheel_rim_01",
+    "group": "street",
+    "size": [
+     0.405,
+     0.405,
+     0.15
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/nai_chuoi": {
+   "url": "models/props/nai_chuoi.glb",
+   "bytes": 23092,
+   "hash": "b19efaf3ac",
+   "tris": {
+    "LOD0": 1299,
+    "LOD1": 320,
+    "LOD2": 49
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "nai_chuoi",
+    "src": "bananas",
+    "group": "street",
+    "size": [
+     0.134,
+     0.179,
+     0.223
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/nap_cong": {
+   "url": "models/props/nap_cong.glb",
+   "bytes": 26144,
+   "hash": "f0dda4cfff",
+   "tris": {
+    "LOD0": 980,
+    "LOD1": 276,
+    "LOD2": 24
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "nap_cong",
+    "src": "water_manhole_cover",
+    "group": "street",
+    "size": [
+     0.691,
+     0.068,
+     0.691
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/o_to_phu_bat": {
+   "url": "models/props/o_to_phu_bat.glb",
+   "bytes": 71868,
+   "hash": "6d022887e3",
+   "tris": {
+    "LOD0": 4198,
+    "LOD1": 1112,
+    "LOD2": 177
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "o_to_phu_bat",
+    "src": "covered_car",
+    "group": "street",
+    "size": [
+     1.789,
+     1.411,
+     4.38
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/phich": {
+   "url": "models/props/phich.glb",
+   "bytes": 20100,
+   "hash": "fad1e3ccb7",
+   "tris": {
+    "LOD0": 900,
+    "LOD1": 288,
+    "LOD2": 57
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "phich",
+    "src": "plastic_thermos",
+    "group": "street",
+    "size": [
+     0.141,
+     0.32,
+     0.109
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/thang_go": {
+   "url": "models/props/thang_go.glb",
+   "bytes": 23600,
+   "hash": "f00405cd6f",
+   "tris": {
+    "LOD0": 1191,
+    "LOD1": 185,
+    "LOD2": 64
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "thang_go",
+    "src": "wooden_ladder",
+    "group": "street",
+    "size": [
+     0.959,
+     1.335,
+     0.5
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/thang_nhom": {
+   "url": "models/props/thang_nhom.glb",
+   "bytes": 23964,
+   "hash": "598f8752dd",
+   "tris": {
+    "LOD0": 1001,
+    "LOD1": 548,
+    "LOD2": 84
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "thang_nhom",
+    "src": "ladder_sectioned_01",
+    "group": "street",
+    "size": [
+     0.662,
+     2.135,
+     0.178
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/thung_1": {
+   "url": "models/props/thung_1.glb",
+   "bytes": 23312,
+   "hash": "4ff13f8a49",
+   "tris": {
+    "LOD0": 1094,
+    "LOD1": 400,
+    "LOD2": 43
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "thung_1",
+    "src": "plastic_crate_01",
+    "group": "street",
+    "size": [
+     0.298,
+     0.264,
+     0.408
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/thung_2": {
+   "url": "models/props/thung_2.glb",
+   "bytes": 26300,
+   "hash": "111ff05860",
+   "tris": {
+    "LOD0": 1324,
+    "LOD1": 333,
+    "LOD2": 5
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "thung_2",
+    "src": "plastic_crate_02",
+    "group": "street",
+    "size": [
+     0.506,
+     0.254,
+     0.406
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/thung_3": {
+   "url": "models/props/thung_3.glb",
+   "bytes": 24880,
+   "hash": "95e3dc34d8",
+   "tris": {
+    "LOD0": 1623,
+    "LOD1": 391,
+    "LOD2": 43
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "thung_3",
+    "src": "plastic_crate_03",
+    "group": "street",
+    "size": [
+     0.481,
+     0.266,
+     0.265
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/thung_giay": {
+   "url": "models/props/thung_giay.glb",
+   "bytes": 16540,
+   "hash": "f2ac4e0516",
+   "tris": {
+    "LOD0": 900,
+    "LOD1": 288,
+    "LOD2": 31
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "thung_giay",
+    "src": "cardboard_box_01",
+    "group": "street",
+    "size": [
+     0.387,
+     0.342,
+     0.516
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/thung_go_1": {
+   "url": "models/props/thung_go_1.glb",
+   "bytes": 24068,
+   "hash": "ec10d69061",
+   "tris": {
+    "LOD0": 1100,
+    "LOD1": 360,
+    "LOD2": 45
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "thung_go_1",
+    "src": "wooden_crate_01",
+    "group": "street",
+    "size": [
+     0.825,
+     0.35,
+     0.409
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/thung_go_2": {
+   "url": "models/props/thung_go_2.glb",
+   "bytes": 27004,
+   "hash": "26e10240b2",
+   "tris": {
+    "LOD0": 1100,
+    "LOD1": 335,
+    "LOD2": 44
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "thung_go_2",
+    "src": "wooden_crate_02",
+    "group": "street",
+    "size": [
+     0.529,
+     0.464,
+     1.166
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/thung_nhua": {
+   "url": "models/props/thung_nhua.glb",
+   "bytes": 31028,
+   "hash": "ecaa996c3b",
+   "tris": {
+    "LOD0": 1402,
+    "LOD1": 402,
+    "LOD2": 36
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "thung_nhua",
+    "src": "industrial_pastic_container",
+    "group": "street",
+    "size": [
+     0.457,
+     0.419,
+     0.631
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/thung_phuy_1": {
+   "url": "models/props/thung_phuy_1.glb",
+   "bytes": 21900,
+   "hash": "a11d4bb7e1",
+   "tris": {
+    "LOD0": 899,
+    "LOD1": 314,
+    "LOD2": 57
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "thung_phuy_1",
+    "src": "Barrel_01",
+    "group": "street",
+    "size": [
+     0.563,
+     0.88,
+     0.563
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/thung_phuy_2": {
+   "url": "models/props/thung_phuy_2.glb",
+   "bytes": 20484,
+   "hash": "085198a3c5",
+   "tris": {
+    "LOD0": 1090,
+    "LOD1": 259,
+    "LOD2": 72
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "thung_phuy_2",
+    "src": "barrel_03",
+    "group": "street",
+    "size": [
+     0.634,
+     0.93,
+     0.639
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/thung_rac": {
+   "url": "models/props/thung_rac.glb",
+   "bytes": 27512,
+   "hash": "741c4ae11c",
+   "tris": {
+    "LOD0": 1499,
+    "LOD1": 400,
+    "LOD2": 91
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "thung_rac",
+    "src": "metal_trash_can",
+    "group": "street",
+    "size": [
+     0.778,
+     0.906,
+     0.556
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/thung_rac_ri": {
+   "url": "models/props/thung_rac_ri.glb",
+   "bytes": 27804,
+   "hash": "c1b02aa2c3",
+   "tris": {
+    "LOD0": 1499,
+    "LOD1": 400,
+    "LOD2": 87
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "thung_rac_ri",
+    "src": "metal_trash_can",
+    "group": "street",
+    "size": [
+     0.773,
+     0.906,
+     0.549
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/tivi": {
+   "url": "models/props/tivi.glb",
+   "bytes": 23540,
+   "hash": "acd442854c",
+   "tris": {
+    "LOD0": 899,
+    "LOD1": 324,
+    "LOD2": 43
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "tivi",
+    "src": "Television_01",
+    "group": "street",
+    "size": [
+     0.6,
+     0.457,
+     0.471
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/tran_bi": {
+   "url": "models/props/tran_bi.glb",
+   "bytes": 27276,
+   "hash": "4c19a7d960",
+   "tris": {
+    "LOD0": 1691,
+    "LOD1": 564,
+    "LOD2": 141
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "tran_bi",
+    "src": "calathea_orbifolia_01",
+    "group": "street",
+    "size": [
+     0.375,
+     0.284,
+     0.384
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/trau_ba": {
+   "url": "models/props/trau_ba.glb",
+   "bytes": 34824,
+   "hash": "385c48180c",
+   "tris": {
+    "LOD0": 2256,
+    "LOD1": 714,
+    "LOD2": 169
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "trau_ba",
+    "src": "calathea_orbifolia_01",
+    "group": "street",
+    "size": [
+     0.601,
+     0.424,
+     0.526
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/tru_cuu_hoa": {
+   "url": "models/props/tru_cuu_hoa.glb",
+   "bytes": 35052,
+   "hash": "8b4845aac1",
+   "tris": {
+    "LOD0": 2068,
+    "LOD1": 428,
+    "LOD2": 105
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "tru_cuu_hoa",
+    "src": "fire_hydrant",
+    "group": "street",
+    "size": [
+     0.275,
+     0.799,
+     0.318
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/tu_dien_1": {
+   "url": "models/props/tu_dien_1.glb",
+   "bytes": 25636,
+   "hash": "313dc7ba86",
+   "tris": {
+    "LOD0": 1099,
+    "LOD1": 387,
+    "LOD2": 41
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "tu_dien_1",
+    "src": "utility_box_01",
+    "group": "street",
+    "size": [
+     0.52,
+     1.12,
+     0.432
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/tu_dien_2": {
+   "url": "models/props/tu_dien_2.glb",
+   "bytes": 26028,
+   "hash": "8f31bc3b96",
+   "tris": {
+    "LOD0": 1300,
+    "LOD1": 396,
+    "LOD2": 36
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "tu_dien_2",
+    "src": "utility_box_02",
+    "group": "street",
+    "size": [
+     0.92,
+     1.12,
+     0.432
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/voi_nuoc": {
+   "url": "models/props/voi_nuoc.glb",
+   "bytes": 28444,
+   "hash": "1729da6435",
+   "tris": {
+    "LOD0": 1498,
+    "LOD1": 460,
+    "LOD2": 57
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "voi_nuoc",
+    "src": "garden_hose_wall_mounted_01",
+    "group": "street",
+    "size": [
+     0.467,
+     0.557,
+     0.25
+    ],
+    "wall": 1
+   }
+  },
+  "models/props/xe_ca_phe": {
+   "url": "models/props/xe_ca_phe.glb",
+   "bytes": 48716,
+   "hash": "15c6b9e5da",
+   "tris": {
+    "LOD0": 2600,
+    "LOD1": 683,
+    "LOD2": 112
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "xe_ca_phe",
+    "src": "CoffeeCart_01",
+    "group": "street",
+    "size": [
+     1.441,
+     1.052,
+     0.717
+    ],
+    "wall": 0
+   }
+  },
+  "models/props/xe_day": {
+   "url": "models/props/xe_day.glb",
+   "bytes": 34660,
+   "hash": "aeb47c8183",
+   "tris": {
+    "LOD0": 1820,
+    "LOD1": 470,
+    "LOD2": 68
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "xe_day",
+    "src": "hand_truck",
+    "group": "street",
+    "size": [
+     0.593,
+     1.403,
+     0.693
+    ],
+    "wall": 0
+   }
+  },
+  "models/vegetation/bamboo": {
+   "url": "models/vegetation/bamboo.glb",
+   "bytes": 152476,
+   "hash": "8496c6e496",
+   "tris": {
+    "LOD0": 5598,
+    "LOD1": 1260,
+    "LOD2": 276
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "bamboo",
+    "H": 7.436,
+    "R": 3.048,
+    "leaf": 100,
+    "imp": 160,
+    "bark": [
+     13
+    ]
+   }
+  },
+  "models/vegetation/banana": {
+   "url": "models/vegetation/banana.glb",
+   "bytes": 27428,
+   "hash": "2bec559cc0",
+   "tris": {
+    "LOD0": 920,
+    "LOD1": 560,
+    "LOD2": 110
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "banana",
+    "H": 3.792,
+    "R": 2.053,
+    "leaf": 110,
+    "imp": 176,
+    "bark": [
+     13
+    ]
+   }
+  },
+  "models/vegetation/banglang": {
+   "url": "models/vegetation/banglang.glb",
+   "bytes": 273444,
+   "hash": "cc1a09e0b3",
+   "tris": {
+    "LOD0": 9396,
+    "LOD1": 2013,
+    "LOD2": 394
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "banglang",
+    "H": 8.308,
+    "R": 2.823,
+    "leaf": 46,
+    "imp": 88,
+    "bark": [
+     12
+    ]
+   }
+  },
+  "models/vegetation/bode": {
+   "url": "models/vegetation/bode.glb",
+   "bytes": 311808,
+   "hash": "5bdb40e0ed",
+   "tris": {
+    "LOD0": 10720,
+    "LOD1": 2298,
+    "LOD2": 438
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "bode",
+    "H": 9.802,
+    "R": 3.607,
+    "leaf": 64,
+    "imp": 112,
+    "bark": [
+     12
+    ]
+   }
+  },
   "models/vegetation/broad": {
    "url": "models/vegetation/broad.glb",
-   "bytes": 447884,
-   "hash": "f1ac8d8d83",
+   "bytes": 448020,
+   "hash": "ee21e1ecea",
    "tris": {
     "LOD0": 13916,
-    "LOD1": 2819,
-    "LOD2": 460
+    "LOD1": 2999,
+    "LOD2": 550
    },
    "ext": [
     "EXT_meshopt_compression",
@@ -18,7 +2939,7 @@
     "id": "broad",
     "H": 11.887,
     "R": 7.647,
-    "leaf": 6,
+    "leaf": 8,
     "imp": 24,
     "bark": [
      3
@@ -27,12 +2948,12 @@
   },
   "models/vegetation/bush_a": {
    "url": "models/vegetation/bush_a.glb",
-   "bytes": 96612,
-   "hash": "e4edd5547d",
+   "bytes": 95848,
+   "hash": "27464e5975",
    "tris": {
     "LOD0": 2700,
     "LOD1": 620,
-    "LOD2": 112
+    "LOD2": 122
    },
    "ext": [
     "EXT_meshopt_compression",
@@ -42,7 +2963,7 @@
     "id": "bush_a",
     "H": 1.895,
     "R": 0.847,
-    "leaf": 24,
+    "leaf": 32,
     "imp": 64,
     "bark": [
      10
@@ -51,8 +2972,8 @@
   },
   "models/vegetation/bush_b": {
    "url": "models/vegetation/bush_b.glb",
-   "bytes": 48668,
-   "hash": "b253753316",
+   "bytes": 48652,
+   "hash": "303aa8b6e9",
    "tris": {
     "LOD0": 1236,
     "LOD1": 300,
@@ -66,21 +2987,93 @@
     "id": "bush_b",
     "H": 0.925,
     "R": 0.578,
-    "leaf": 24,
+    "leaf": 32,
     "imp": 72,
     "bark": [
      10
     ]
    }
   },
+  "models/vegetation/che": {
+   "url": "models/vegetation/che.glb",
+   "bytes": 47020,
+   "hash": "b2e572fab8",
+   "tris": {
+    "LOD0": 1520,
+    "LOD1": 324,
+    "LOD2": 56
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "che",
+    "H": 0.823,
+    "R": 0.685,
+    "leaf": 82,
+    "imp": 136,
+    "bark": [
+     11
+    ]
+   }
+  },
+  "models/vegetation/coffee": {
+   "url": "models/vegetation/coffee.glb",
+   "bytes": 93012,
+   "hash": "feab8ae9e3",
+   "tris": {
+    "LOD0": 2739,
+    "LOD1": 620,
+    "LOD2": 120
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "coffee",
+    "H": 1.872,
+    "R": 0.816,
+    "leaf": 70,
+    "imp": 120,
+    "bark": [
+     11
+    ]
+   }
+  },
+  "models/vegetation/daquy": {
+   "url": "models/vegetation/daquy.glb",
+   "bytes": 74536,
+   "hash": "66b93f00ca",
+   "tris": {
+    "LOD0": 2096,
+    "LOD1": 554,
+    "LOD2": 112
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "daquy",
+    "H": 1.991,
+    "R": 0.935,
+    "leaf": 76,
+    "imp": 128,
+    "bark": [
+     11
+    ]
+   }
+  },
   "models/vegetation/ficus1": {
    "url": "models/vegetation/ficus1.glb",
-   "bytes": 432772,
-   "hash": "2c3b851331",
+   "bytes": 433820,
+   "hash": "539153febb",
    "tris": {
     "LOD0": 13639,
-    "LOD1": 2660,
-    "LOD2": 440
+    "LOD1": 2840,
+    "LOD2": 528
    },
    "ext": [
     "EXT_meshopt_compression",
@@ -90,7 +3083,7 @@
     "id": "ficus1",
     "H": 4.927,
     "R": 2.51,
-    "leaf": 12,
+    "leaf": 16,
     "imp": 32,
     "bark": [
      4,
@@ -100,12 +3093,12 @@
   },
   "models/vegetation/ficus2": {
    "url": "models/vegetation/ficus2.glb",
-   "bytes": 414280,
-   "hash": "7f39cf5db6",
+   "bytes": 415296,
+   "hash": "07e88b2ad1",
    "tris": {
     "LOD0": 12919,
-    "LOD1": 2540,
-    "LOD2": 415
+    "LOD1": 2720,
+    "LOD2": 506
    },
    "ext": [
     "EXT_meshopt_compression",
@@ -115,7 +3108,7 @@
     "id": "ficus2",
     "H": 3.309,
     "R": 3.122,
-    "leaf": 12,
+    "leaf": 16,
     "imp": 40,
     "bark": [
      5,
@@ -125,12 +3118,12 @@
   },
   "models/vegetation/ficus3": {
    "url": "models/vegetation/ficus3.glb",
-   "bytes": 399304,
-   "hash": "0b4f8dd7f8",
+   "bytes": 400520,
+   "hash": "42d8622b50",
    "tris": {
     "LOD0": 12428,
-    "LOD1": 2420,
-    "LOD2": 399
+    "LOD1": 2600,
+    "LOD2": 490
    },
    "ext": [
     "EXT_meshopt_compression",
@@ -140,7 +3133,7 @@
     "id": "ficus3",
     "H": 2.516,
     "R": 1.92,
-    "leaf": 12,
+    "leaf": 16,
     "imp": 48,
     "bark": [
      5,
@@ -148,14 +3141,110 @@
     ]
    }
   },
+  "models/vegetation/hedge": {
+   "url": "models/vegetation/hedge.glb",
+   "bytes": 55920,
+   "hash": "e23f8f6282",
+   "tris": {
+    "LOD0": 1896,
+    "LOD1": 375,
+    "LOD2": 64
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "hedge",
+    "H": 0.88,
+    "R": 0.675,
+    "leaf": 88,
+    "imp": 144,
+    "bark": [
+     11
+    ]
+   }
+  },
+  "models/vegetation/hoagiay": {
+   "url": "models/vegetation/hoagiay.glb",
+   "bytes": 65688,
+   "hash": "bf8ef645f1",
+   "tris": {
+    "LOD0": 2088,
+    "LOD1": 449,
+    "LOD2": 72
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "hoagiay",
+    "H": 1.341,
+    "R": 1.162,
+    "leaf": 94,
+    "imp": 152,
+    "bark": [
+     11
+    ]
+   }
+  },
+  "models/vegetation/palm": {
+   "url": "models/vegetation/palm.glb",
+   "bytes": 15868,
+   "hash": "2551279ae5",
+   "tris": {
+    "LOD0": 444,
+    "LOD1": 272,
+    "LOD2": 56
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "palm",
+    "H": 8.936,
+    "R": 2.053,
+    "leaf": 106,
+    "imp": 168,
+    "bark": [
+     14
+    ]
+   }
+  },
+  "models/vegetation/phuong": {
+   "url": "models/vegetation/phuong.glb",
+   "bytes": 280052,
+   "hash": "d77d4d0f3d",
+   "tris": {
+    "LOD0": 9840,
+    "LOD1": 2110,
+    "LOD2": 420
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "phuong",
+    "H": 7.787,
+    "R": 5.273,
+    "leaf": 52,
+    "imp": 96,
+    "bark": [
+     12
+    ]
+   }
+  },
   "models/vegetation/pine_a": {
    "url": "models/vegetation/pine_a.glb",
-   "bytes": 390120,
-   "hash": "95aab24887",
+   "bytes": 391724,
+   "hash": "5581e1251c",
    "tris": {
-    "LOD0": 12636,
-    "LOD1": 2411,
-    "LOD2": 360
+    "LOD0": 12607,
+    "LOD1": 2583,
+    "LOD2": 450
    },
    "ext": [
     "EXT_meshopt_compression",
@@ -175,12 +3264,12 @@
   },
   "models/vegetation/pine_c": {
    "url": "models/vegetation/pine_c.glb",
-   "bytes": 346236,
-   "hash": "6f6fb7958f",
+   "bytes": 345260,
+   "hash": "f8590080df",
    "tris": {
-    "LOD0": 11312,
-    "LOD1": 1999,
-    "LOD2": 340
+    "LOD0": 11250,
+    "LOD1": 2149,
+    "LOD2": 416
    },
    "ext": [
     "EXT_meshopt_compression",
@@ -200,12 +3289,12 @@
   },
   "models/vegetation/pine_s": {
    "url": "models/vegetation/pine_s.glb",
-   "bytes": 213856,
-   "hash": "7b98cfff27",
+   "bytes": 215612,
+   "hash": "1cc177cd39",
    "tris": {
-    "LOD0": 7533,
-    "LOD1": 1400,
-    "LOD2": 248
+    "LOD0": 7529,
+    "LOD1": 1520,
+    "LOD2": 314
    },
    "ext": [
     "EXT_meshopt_compression",
@@ -224,12 +3313,12 @@
   },
   "models/vegetation/small": {
    "url": "models/vegetation/small.glb",
-   "bytes": 260248,
-   "hash": "3b22723dce",
+   "bytes": 263084,
+   "hash": "15ba91daab",
    "tris": {
     "LOD0": 8948,
-    "LOD1": 1779,
-    "LOD2": 301
+    "LOD1": 1959,
+    "LOD2": 376
    },
    "ext": [
     "EXT_meshopt_compression",
@@ -239,13 +3328,481 @@
     "id": "small",
     "H": 4.464,
     "R": 2.83,
-    "leaf": 18,
+    "leaf": 24,
     "imp": 56,
     "bark": [
      8,
      9
     ]
    }
+  },
+  "models/vegetation/tall": {
+   "url": "models/vegetation/tall.glb",
+   "bytes": 296504,
+   "hash": "d87211e33f",
+   "tris": {
+    "LOD0": 10303,
+    "LOD1": 2318,
+    "LOD2": 418
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "tall",
+    "H": 13.741,
+    "R": 2.5,
+    "leaf": 40,
+    "imp": 80,
+    "bark": [
+     11
+    ]
+   }
+  },
+  "models/vegetation/xoai": {
+   "url": "models/vegetation/xoai.glb",
+   "bytes": 255484,
+   "hash": "8365ddd575",
+   "tris": {
+    "LOD0": 8504,
+    "LOD1": 1891,
+    "LOD2": 368
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "xoai",
+    "H": 6.295,
+    "R": 2.557,
+    "leaf": 58,
+    "imp": 104,
+    "bark": [
+     11
+    ]
+   }
+  },
+  "models/vietnam/ban_inox": {
+   "url": "models/vietnam/ban_inox.glb",
+   "bytes": 22912,
+   "hash": "050b62cb5a",
+   "tris": {
+    "LOD0": 848,
+    "LOD1": 288,
+    "LOD2": 101
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "ban_inox",
+    "group": "vn",
+    "size": [
+     0.6,
+     0.8,
+     0.9
+    ],
+    "src": "tự dựng"
+   }
+  },
+  "models/vietnam/bien_cam_dau": {
+   "url": "models/vietnam/bien_cam_dau.glb",
+   "bytes": 13000,
+   "hash": "098caa7170",
+   "tris": {
+    "LOD0": 308,
+    "LOD1": 105,
+    "LOD2": 58
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "bien_cam_dau",
+    "group": "vn",
+    "size": [
+     0.7,
+     2.8,
+     0.1
+    ],
+    "src": "tự dựng"
+   }
+  },
+  "models/vietnam/binh_nuoc": {
+   "url": "models/vietnam/binh_nuoc.glb",
+   "bytes": 18168,
+   "hash": "74eddcf847",
+   "tris": {
+    "LOD0": 552,
+    "LOD1": 187,
+    "LOD2": 130
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "binh_nuoc",
+    "group": "vn",
+    "size": [
+     0.27,
+     0.5,
+     0.27
+    ],
+    "src": "tự dựng"
+   }
+  },
+  "models/vietnam/du": {
+   "url": "models/vietnam/du.glb",
+   "bytes": 18160,
+   "hash": "78bcd7c0f5",
+   "tris": {
+    "LOD0": 420,
+    "LOD1": 142,
+    "LOD2": 75
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "du",
+    "group": "vn",
+    "size": [
+     2.5,
+     2.7,
+     2.5
+    ],
+    "src": "tự dựng"
+   }
+  },
+  "models/vietnam/ghe_dau": {
+   "url": "models/vietnam/ghe_dau.glb",
+   "bytes": 15572,
+   "hash": "c3e4028970",
+   "tris": {
+    "LOD0": 384,
+    "LOD1": 146,
+    "LOD2": 114
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "ghe_dau",
+    "group": "vn",
+    "size": [
+     0.32,
+     0.3,
+     0.32
+    ],
+    "src": "tự dựng"
+   }
+  },
+  "models/vietnam/lamp": {
+   "url": "models/vietnam/lamp.glb",
+   "bytes": 16796,
+   "hash": "86e6530fed",
+   "tris": {
+    "LOD0": 644,
+    "LOD1": 239,
+    "LOD2": 89
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "lamp",
+    "group": "vn",
+    "size": [
+     0.4,
+     8.5,
+     2.6
+    ],
+    "src": "tự dựng"
+   }
+  },
+  "models/vietnam/lamp2": {
+   "url": "models/vietnam/lamp2.glb",
+   "bytes": 23072,
+   "hash": "87e6632b59",
+   "tris": {
+    "LOD0": 1108,
+    "LOD1": 359,
+    "LOD2": 130
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "lamp2",
+    "group": "vn",
+    "size": [
+     5.2,
+     9.4,
+     0.5
+    ],
+    "src": "tự dựng"
+   }
+  },
+  "models/vietnam/pole": {
+   "url": "models/vietnam/pole.glb",
+   "bytes": 51228,
+   "hash": "6ae1586c72",
+   "tris": {
+    "LOD0": 3600,
+    "LOD1": 760,
+    "LOD2": 370
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "pole",
+    "group": "vn",
+    "size": [
+     2,
+     8.2,
+     2
+    ],
+    "src": "tự dựng"
+   }
+  },
+  "models/vietnam/poleT": {
+   "url": "models/vietnam/poleT.glb",
+   "bytes": 74600,
+   "hash": "f3a4949e64",
+   "tris": {
+    "LOD0": 4600,
+    "LOD1": 1100,
+    "LOD2": 704
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "poleT",
+    "group": "vn",
+    "size": [
+     2,
+     8.2,
+     2.4
+    ],
+    "src": "tự dựng"
+   }
+  },
+  "models/vietnam/signal": {
+   "url": "models/vietnam/signal.glb",
+   "bytes": 22196,
+   "hash": "a0c250028c",
+   "tris": {
+    "LOD0": 916,
+    "LOD1": 420,
+    "LOD2": 129
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "signal",
+    "group": "vn",
+    "size": [
+     4.6,
+     6,
+     0.8
+    ],
+    "src": "tự dựng"
+   }
+  },
+  "models/vietnam/thung_rac_xanh": {
+   "url": "models/vietnam/thung_rac_xanh.glb",
+   "bytes": 15732,
+   "hash": "34d82cb021",
+   "tris": {
+    "LOD0": 498,
+    "LOD1": 192,
+    "LOD2": 64
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "thung_rac_xanh",
+    "group": "vn",
+    "size": [
+     0.58,
+     1,
+     0.65
+    ],
+    "src": "tự dựng"
+   }
+  },
+  "models/vietnam/thung_xop": {
+   "url": "models/vietnam/thung_xop.glb",
+   "bytes": 12720,
+   "hash": "8b85c29673",
+   "tris": {
+    "LOD0": 386,
+    "LOD1": 130,
+    "LOD2": 46
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "thung_xop",
+    "group": "vn",
+    "size": [
+     0.6,
+     0.33,
+     0.42
+    ],
+    "src": "tự dựng"
+   }
+  },
+  "models/vietnam/xe_banh_mi": {
+   "url": "models/vietnam/xe_banh_mi.glb",
+   "bytes": 41556,
+   "hash": "63cfa053e4",
+   "tris": {
+    "LOD0": 2258,
+    "LOD1": 767,
+    "LOD2": 270
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "xe_banh_mi",
+    "group": "vn",
+    "size": [
+     1.5,
+     2,
+     0.9
+    ],
+    "src": "tự dựng"
+   }
+  },
+  "models/vietnam/xe_dap": {
+   "url": "models/vietnam/xe_dap.glb",
+   "bytes": 54208,
+   "hash": "07ce47b8c7",
+   "tris": {
+    "LOD0": 2976,
+    "LOD1": 800,
+    "LOD2": 339
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "xe_dap",
+    "group": "vn",
+    "size": [
+     0.55,
+     1.05,
+     1.75
+    ],
+    "src": "tự dựng"
+   }
+  },
+  "models/vietnam/xe_ga": {
+   "url": "models/vietnam/xe_ga.glb",
+   "bytes": 87052,
+   "hash": "3b35d0b179",
+   "tris": {
+    "LOD0": 6400,
+    "LOD1": 1600,
+    "LOD2": 320
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "xe_ga",
+    "group": "vn",
+    "size": [
+     0.78,
+     1.26,
+     1.9
+    ],
+    "src": "tự dựng"
+   }
+  },
+  "models/vietnam/xe_so": {
+   "url": "models/vietnam/xe_so.glb",
+   "bytes": 97012,
+   "hash": "b1e3294f83",
+   "tris": {
+    "LOD0": 6799,
+    "LOD1": 1699,
+    "LOD2": 356
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "xe_so",
+    "group": "vn",
+    "size": [
+     0.75,
+     1.25,
+     1.95
+    ],
+    "src": "tự dựng"
+   }
+  },
+  "textures/building/decal_a_256": {
+   "url": "textures/building/decal_a_256.ktx2",
+   "bytes": 203432,
+   "hash": "7b284d1b19",
+   "w": 256,
+   "h": 256,
+   "layers": 16,
+   "levels": 9
+  },
+  "textures/building/decal_a_512": {
+   "url": "textures/building/decal_a_512.ktx2",
+   "bytes": 620826,
+   "hash": "c284b0eb02",
+   "w": 512,
+   "h": 512,
+   "layers": 16,
+   "levels": 10
+  },
+  "textures/building/decal_n_256": {
+   "url": "textures/building/decal_n_256.ktx2",
+   "bytes": 245863,
+   "hash": "061d80e80b",
+   "w": 256,
+   "h": 256,
+   "layers": 16,
+   "levels": 9
+  },
+  "textures/building/decal_n_512": {
+   "url": "textures/building/decal_n_512.ktx2",
+   "bytes": 814605,
+   "hash": "85a8e8d954",
+   "w": 512,
+   "h": 512,
+   "layers": 16,
+   "levels": 10
   },
   "textures/building/facade_a_256": {
    "url": "textures/building/facade_a_256.ktx2",
@@ -301,10 +3858,82 @@
    "layers": 23,
    "levels": 10
   },
+  "textures/props/nature_a_256": {
+   "url": "textures/props/nature_a_256.ktx2",
+   "bytes": 589041,
+   "hash": "ab0d063951",
+   "w": 256,
+   "h": 256,
+   "layers": 25,
+   "levels": 9
+  },
+  "textures/props/nature_a_512": {
+   "url": "textures/props/nature_a_512.ktx2",
+   "bytes": 2136120,
+   "hash": "484fbd2164",
+   "w": 512,
+   "h": 512,
+   "layers": 25,
+   "levels": 10
+  },
+  "textures/props/nature_n_256": {
+   "url": "textures/props/nature_n_256.ktx2",
+   "bytes": 641322,
+   "hash": "828444771f",
+   "w": 256,
+   "h": 256,
+   "layers": 25,
+   "levels": 9
+  },
+  "textures/props/nature_n_512": {
+   "url": "textures/props/nature_n_512.ktx2",
+   "bytes": 2390666,
+   "hash": "f49d747fd9",
+   "w": 512,
+   "h": 512,
+   "layers": 25,
+   "levels": 10
+  },
+  "textures/props/street_a_256": {
+   "url": "textures/props/street_a_256.ktx2",
+   "bytes": 1953757,
+   "hash": "3f56a7e731",
+   "w": 256,
+   "h": 256,
+   "layers": 82,
+   "levels": 9
+  },
+  "textures/props/street_a_512": {
+   "url": "textures/props/street_a_512.ktx2",
+   "bytes": 7238865,
+   "hash": "d81f6e527e",
+   "w": 512,
+   "h": 512,
+   "layers": 82,
+   "levels": 10
+  },
+  "textures/props/street_n_256": {
+   "url": "textures/props/street_n_256.ktx2",
+   "bytes": 1431372,
+   "hash": "fa6b0dbb65",
+   "w": 256,
+   "h": 256,
+   "layers": 82,
+   "levels": 9
+  },
+  "textures/props/street_n_512": {
+   "url": "textures/props/street_n_512.ktx2",
+   "bytes": 5475059,
+   "hash": "5df4bd6915",
+   "w": 512,
+   "h": 512,
+   "layers": 82,
+   "levels": 10
+  },
   "textures/terrain/surface_a_1k": {
    "url": "textures/terrain/surface_a_1k.ktx2",
-   "bytes": 17467673,
-   "hash": "21477c3adf",
+   "bytes": 17449350,
+   "hash": "ce8294f85b",
    "w": 1024,
    "h": 1024,
    "layers": 42,
@@ -312,8 +3941,8 @@
   },
   "textures/terrain/surface_a_512": {
    "url": "textures/terrain/surface_a_512.ktx2",
-   "bytes": 4433443,
-   "hash": "8076cc2092",
+   "bytes": 4436119,
+   "hash": "e1a6af6e34",
    "w": 512,
    "h": 512,
    "layers": 42,
@@ -330,8 +3959,8 @@
   },
   "textures/terrain/surface_n_512": {
    "url": "textures/terrain/surface_n_512.ktx2",
-   "bytes": 3631532,
-   "hash": "bde4f658f6",
+   "bytes": 3663844,
+   "hash": "d5a4bfd698",
    "w": 512,
    "h": 512,
    "layers": 42,
@@ -339,111 +3968,279 @@
   },
   "textures/vegetation/bark_a_1k": {
    "url": "textures/vegetation/bark_a_1k.ktx2",
-   "bytes": 2268444,
-   "hash": "808a13c4a9",
+   "bytes": 3101101,
+   "hash": "da7bcd93fd",
    "w": 1024,
    "h": 1024,
-   "layers": 11,
+   "layers": 15,
    "levels": 11
   },
   "textures/vegetation/bark_a_512": {
    "url": "textures/vegetation/bark_a_512.ktx2",
-   "bytes": 606206,
-   "hash": "abe596e083",
+   "bytes": 808362,
+   "hash": "1839fb0e7b",
    "w": 512,
    "h": 512,
-   "layers": 11,
+   "layers": 15,
    "levels": 10
   },
   "textures/vegetation/bark_n_1k": {
    "url": "textures/vegetation/bark_n_1k.ktx2",
-   "bytes": 4435636,
-   "hash": "a87d4a58b3",
+   "bytes": 5946609,
+   "hash": "7410d5ff6a",
    "w": 1024,
    "h": 1024,
-   "layers": 11,
+   "layers": 15,
    "levels": 11
   },
   "textures/vegetation/bark_n_512": {
    "url": "textures/vegetation/bark_n_512.ktx2",
-   "bytes": 1160236,
-   "hash": "afab9ea71b",
+   "bytes": 1527824,
+   "hash": "1c7b44a54c",
    "w": 512,
    "h": 512,
-   "layers": 11,
+   "layers": 15,
+   "levels": 10
+  },
+  "textures/vegetation/herb_a_256": {
+   "url": "textures/vegetation/herb_a_256.ktx2",
+   "bytes": 147693,
+   "hash": "f44b08af14",
+   "w": 256,
+   "h": 128,
+   "layers": 12,
+   "levels": 9
+  },
+  "textures/vegetation/herb_a_512": {
+   "url": "textures/vegetation/herb_a_512.ktx2",
+   "bytes": 432854,
+   "hash": "cd7457d9fc",
+   "w": 512,
+   "h": 256,
+   "layers": 12,
+   "levels": 10
+  },
+  "textures/vegetation/herb_n_256": {
+   "url": "textures/vegetation/herb_n_256.ktx2",
+   "bytes": 165060,
+   "hash": "5dc94da6bd",
+   "w": 256,
+   "h": 128,
+   "layers": 12,
+   "levels": 9
+  },
+  "textures/vegetation/herb_n_512": {
+   "url": "textures/vegetation/herb_n_512.ktx2",
+   "bytes": 456730,
+   "hash": "5bc06b236e",
+   "w": 512,
+   "h": 256,
+   "layers": 12,
    "levels": 10
   },
   "textures/vegetation/imp_a_128": {
    "url": "textures/vegetation/imp_a_128.ktx2",
-   "bytes": 382357,
-   "hash": "3868aa308a",
+   "bytes": 879076,
+   "hash": "810e1fb852",
    "w": 128,
    "h": 128,
-   "layers": 80,
+   "layers": 184,
    "levels": 8
   },
   "textures/vegetation/imp_a_256": {
    "url": "textures/vegetation/imp_a_256.ktx2",
-   "bytes": 1213797,
-   "hash": "ec130b240a",
+   "bytes": 2823427,
+   "hash": "36f9cfe6dc",
    "w": 256,
    "h": 256,
-   "layers": 80,
+   "layers": 184,
    "levels": 9
   },
   "textures/vegetation/imp_n_128": {
    "url": "textures/vegetation/imp_n_128.ktx2",
-   "bytes": 409713,
-   "hash": "f7a618201d",
+   "bytes": 931996,
+   "hash": "d394378874",
    "w": 128,
    "h": 128,
-   "layers": 80,
+   "layers": 184,
    "levels": 8
   },
   "textures/vegetation/imp_n_256": {
    "url": "textures/vegetation/imp_n_256.ktx2",
-   "bytes": 1282670,
-   "hash": "41cc27f5fa",
+   "bytes": 3113289,
+   "hash": "837691d366",
    "w": 256,
    "h": 256,
-   "layers": 80,
+   "layers": 184,
    "levels": 9
   },
   "textures/vegetation/leaf_a_256": {
    "url": "textures/vegetation/leaf_a_256.ktx2",
-   "bytes": 543699,
-   "hash": "53f1577cc3",
+   "bytes": 1719106,
+   "hash": "6329f2f486",
    "w": 256,
    "h": 256,
-   "layers": 30,
+   "layers": 114,
    "levels": 9
   },
   "textures/vegetation/leaf_a_512": {
    "url": "textures/vegetation/leaf_a_512.ktx2",
-   "bytes": 1696253,
-   "hash": "f472d91ebf",
+   "bytes": 5375340,
+   "hash": "e81d4c8fd8",
    "w": 512,
    "h": 512,
-   "layers": 30,
+   "layers": 114,
    "levels": 10
   },
   "textures/vegetation/leaf_n_256": {
    "url": "textures/vegetation/leaf_n_256.ktx2",
-   "bytes": 623189,
-   "hash": "8f600edfa6",
+   "bytes": 2075722,
+   "hash": "877d6d7fd5",
    "w": 256,
    "h": 256,
-   "layers": 30,
+   "layers": 114,
    "levels": 9
   },
   "textures/vegetation/leaf_n_512": {
    "url": "textures/vegetation/leaf_n_512.ktx2",
-   "bytes": 2049207,
-   "hash": "b7cb5da48c",
+   "bytes": 6975272,
+   "hash": "7dc16fa954",
    "w": 512,
    "h": 512,
-   "layers": 30,
+   "layers": 114,
    "levels": 10
+  },
+  "thumbs/sheet": {
+   "url": "thumbs/sheet.webp",
+   "bytes": 433122,
+   "hash": "d22e97f1a0"
+  },
+  "vehicles/cars/suv_c": {
+   "url": "vehicles/cars/suv_c.glb",
+   "bytes": 1527032,
+   "hash": "e559898007",
+   "tris": {
+    "than@0": 58730,
+    "than@1": 15062,
+    "cua_tp@0": 3004,
+    "cua_tp@1": 695,
+    "cua_tt@0": 3004,
+    "cua_tt@1": 695,
+    "cua_sp@0": 2690,
+    "cua_sp@1": 682,
+    "cua_st@0": 2691,
+    "cua_st@1": 693,
+    "cop@0": 6294,
+    "cop@1": 1888,
+    "vo_lang@0": 1358,
+    "vo_lang@1": 320,
+    "gat_1@0": 308,
+    "gat_1@1": 72,
+    "gat_2@0": 308,
+    "gat_2@1": 72,
+    "banh_tp@0": 4153,
+    "banh_tp@1": 962,
+    "banh_tt@0": 4152,
+    "banh_tt@1": 962,
+    "banh_sp@0": 4153,
+    "banh_sp@1": 962,
+    "banh_st@0": 4153,
+    "banh_st@1": 962,
+    "gop@2": 4787
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "suv_c",
+    "kind": "car",
+    "length": 4.691,
+    "width": 1.866,
+    "height": 1.681,
+    "wheelbase": 2.7,
+    "wheelR": [
+     0.369,
+     0.369
+    ],
+    "track": 1.6,
+    "seats": 5,
+    "eye": [
+     0.36,
+     1.22,
+     -0.02
+    ],
+    "tris": [
+     94998,
+     24027,
+     4787
+    ]
+   }
+  },
+  "vehicles/motorcycles/xe_ga_160": {
+   "url": "vehicles/motorcycles/xe_ga_160.glb",
+   "bytes": 890024,
+   "hash": "b56736e39e",
+   "tris": {
+    "than@0": 22673,
+    "than@1": 7163,
+    "lai@0": 6172,
+    "lai@1": 1534,
+    "phuoc@0": 3771,
+    "phuoc@1": 1044,
+    "banh_truoc@0": 3674,
+    "banh_truoc@1": 807,
+    "gap@0": 6891,
+    "gap@1": 1497,
+    "banh_sau@0": 3273,
+    "banh_sau@1": 720,
+    "giam_xoc@0": 1690,
+    "giam_xoc@1": 372,
+    "chong@0": 272,
+    "chong@1": 60,
+    "yen@0": 1656,
+    "yen@1": 364,
+    "gop@2": 2685
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "xe_ga_160",
+    "kind": "moto",
+    "length": 1.89,
+    "width": 0.686,
+    "height": 1.116,
+    "wheelbase": 1.286,
+    "seat": 0.775,
+    "wheelR": [
+     0.25,
+     0.258
+    ],
+    "steerAxis": [
+     0,
+     0.8949343616020251,
+     -0.44619781310980877
+    ],
+    "steerPivot": [
+     0,
+     0.8764540531214176,
+     0.3306615308231339
+    ],
+    "swingPivot": [
+     0,
+     0.315,
+     -0.02
+    ],
+    "forkTravel": 0.09,
+    "lean": 42,
+    "tris": [
+     50072,
+     13561,
+     2685
+    ]
+   }
   }
  }
 }

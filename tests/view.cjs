@@ -1,0 +1,8 @@
+#!/usr/bin/env node
+// Chụp nhanh một hoặc nhiều góc tự chọn. node tests/view.cjs --out=<tệp hoặc tiền tố> --at="x,z,h,yaw,pitch,fov[,giờ[,thời tiết]];..." [--q=medium] [--w=960] [--h=540] [--x='&aa=fxaa'] [--js='mã chạy trước khi chụp']
+const { open, arg } = require('./lib.cjs');
+(async () => {
+  const L = String(arg('at')).split(';').map(s => s.split(',')), out = arg('out', 'view.jpg'); const g = await open({ root: arg('root'), url: `/index.html?dev&q=${arg('q', 'medium')}${arg('x', '&aa=fxaa')}`, w: +arg('w', 960), h: +arg('h', 540) }); if (!g.ready) { console.log(JSON.stringify(g.log).slice(0, 2500)); process.exit(1); }
+  for (let i = 0; i < L.length; i++) { const c = L[i].map((v, k) => k < 7 ? +v : v), t = Date.now(); const r = await g.p.evaluate(async ([c, js]) => { const e = V.env; e.auto = false; e.rate = 0; e.hour = c[6] || 16.75; e.setWeather(c[7] || 'nang_nhe', true); look(c[0], c[1], c[2], c[3], c[4], c[5] || 60); await settle(); await step(1); if (js) await (0, eval)(`(async()=>{${js}})()`); for (let i = 0; i < 150 && V.assets.stats().load; i++) await new Promise(r => setTimeout(r, 40)); await settle(); V.cut = true; V.post.reset(); await step(V.q.aa === 'taa' ? 10 : 2); return { calls: V.post.stats.calls, tris: V.post.stats.tris, trees: V.trees.stat, geo: V.stream.sub.size, r0: +V.stream.want0.toFixed(1) }; }, [c, arg('js', '')]); const f = L.length > 1 ? out.replace(/\.jpg$/, '') + '_' + i + '.jpg' : out; await g.p.screenshot({ path: f, type: 'jpeg', quality: 90 }); console.log(f, ((Date.now() - t) / 1000).toFixed(1) + ' giây', JSON.stringify(r)); }
+  for (const k in g.log) if (g.log[k].length) console.log(k, [...new Set(g.log[k])].slice(0, 4).join('\n').slice(0, 1500)); await g.close();
+})();

@@ -1,105 +1,75 @@
 # Bàn giao
 
-Cập nhật 24/12/2026, 15:10 giờ Việt Nam.
+Cập nhật 24/12/2026, buổi tối, giờ Việt Nam. Đọc sau `CLAUDE.md`.
 
 ## 1. Đang ở đâu
 
-- Dữ liệu bản đồ Pleiku tỷ lệ 1:1 đã dựng trong `gis/out/`, tái lập được từ đầu.
-- Chưa có game, chưa có mô hình 3D, chưa xuất bản gì.
-- Dự án nằm trong repo `PHANDODUY/pleiku` (đang công khai), nhánh `claude/pho-nui-stories`.
-- Không có tiến trình nào của dự án đang chạy.
+- Repo `PHANDODUY/pleiku` (công khai), nhánh `claude/pho-nui-stories`. Engine: three.js r170, WebGL2; người dùng đã chốt giữ engine này.
+- Đã có thế giới 3D của Pleiku chạy trên trình duyệt. Trang hiện tại (`web/index.html`) là trang thử, **chưa phải game**: chưa có giao diện, nhân vật, nhiệm vụ.
+- Lượt 1 của GRAPHICS OVERHAUL V2 đã xong; bảng từng phase ở `GRAPHICS_ROADMAP.md`.
+- Đang làm: phương tiện bước 1, hai xe mẫu lái được (`VEHICLE_ROADMAP.md`, mục 5 bên dưới).
 
-## 2. Tệp đã tạo
+## 2. Chạy và kiểm tra
 
-`CLAUDE.md`, `PROGRESS.md`, `ARCHITECTURE.md`, `HANDOFF.md`, `.gitignore`, và thư mục `gis/` (mô tả trong `ARCHITECTURE.md`).
+Mở trang trên máy có trình duyệt:
 
-## 3. Lỗi còn tồn tại
+```bash
+cd web && python3 -m http.server 8080
+```
 
-| # | Lỗi | Cách sửa đề xuất |
+Rồi vào `http://localhost:8080/` (thế giới) hoặc `http://localhost:8080/asset-viewer.html` (xem từng tài nguyên).
+
+| Việc | Lệnh |
+|---|---|
+| Kiểm tra cú pháp module (`node --check` bỏ sót lỗi ESM) | `tests/syntax.sh` |
+| Game khởi động và vẽ được | `node tests/smoke.cjs --q=medium` |
+| Vẫn khởi động khi thiếu một nhóm tệp | `node tests/smoke.cjs --q=medium --block=textures/terrain` |
+| Chụp bộ ảnh so sánh | `node tests/shots.cjs --out=docs/so_sanh/v2_sau --q=high` |
+| Chụp góc tự chọn | `node tests/view.cjs --out=a.jpg --at="x,z,cao,yaw,pitch,fov,giờ,thời tiết"` |
+| Chụp một tài nguyên | `node tests/viewer.cjs --out=a --ids="xe:suv_c@0"` |
+| Kiểm tra dựng hình mọi tài nguyên | `node tests/thumbs.cjs --part=1/3` (chạy đủ ba phần), rồi `node tests/thumbs.cjs --join` |
+| Tấm vỏ xe bị lật mặt | `node tools/vehicles/check.mjs suv_c` |
+
+Container không có GPU, mỗi ảnh mất 8 đến 35 giây. **Không có con số FPS nào** cho tới khi đo trên máy thật.
+
+## 3. Lỗi và chỗ còn yếu
+
+| # | Vấn đề | Ghi chú |
 |---|---|---|
-| 1 | Quảng trường bị tô thành cỏ: `build_cover` tô công viên đè lên quảng trường. Theo ảnh vệ tinh, 34% đa giác là mặt lát, x −67…103, z −107…63 | Trong đa giác quảng trường, ô có NDVI dưới 0,45 là lát đá, còn lại là cỏ |
-| 2 | Chè bị tô ép trong bán kính 330 m quanh mốc Biển Hồ Chè. Vườn chè thật là hai vùng OSM, tâm (758, −9230) và (−725, −9966) | Chỉ tô theo đa giác OSM |
-| 3 | Số tầng nhà là ước lượng: nguồn chỉ có 24 nhà ghi số tầng | Giữ, ghi rõ là ước lượng |
-| 4 | Khoảng 3.270 cửa hàng trên trục đường được điền ngẫu nhiên, 3.469 cửa hàng theo dữ liệu thật | Giữ, ghi rõ |
-| 5 | OSM chỉ có đèn giao thông ở 3 giao lộ | Đặt thêm ở ngã tư lớn, ghi là ước đoán |
-| 6 | Lớp phủ ngoại ô có phần suy đoán: WorldCover chỉ ghi "cây", mã nguồn gán thành cà phê | Ghi rõ là suy đoán |
-| 7 | Độ cao là mô hình bề mặt 30 m đã làm mượt: đường chưa có mặt bằng riêng, 80 cầu chưa có cao độ, Núi Đá chưa có chi tiết đá | Xử lý khi dựng 3D |
-| 8 | Nhà là hình hộp chữ nhật; khối lớn có thể gồm nhiều nhà liền nhau | Chia thành ô nhà phố khi dựng 3D |
+| 1 | Dải màu nằm ngang ở mặt đất sát chân trời khi nhìn từ trên cao | `terrain.js`, phần nhìn xa |
+| 2 | Mức Ultra chưa có thêm tia nắng so với High | `quality.js` |
+| 3 | Bốn thiết lập `refl`, `water`, `motionBlur`, `dof` và giới hạn FPS chưa có tác dụng | Phase 8, 9, 10; không đưa vào menu trước khi làm xong |
+| 4 | Mặt hồ còn tạm; địa danh chưa dựng | Phase 9, 11 |
+| 5 | Bụi cây, cây ở cự ly dưới 1 m còn thấy thẻ lá | Chấp nhận ở lượt 1 |
+| 6 | Số tầng nhà, một phần loại cửa hàng, đèn giao thông, cây cà phê ngoại ô là ước đoán | Nguồn không có; phải ghi rõ khi nói về dữ liệu |
 
-Ba địa danh cần người dùng xác minh:
+Ba nơi cần người dùng xác minh vị trí: **Núi Đá**, **Đồi Thông** (đang chọn Diên Phú), **Đồi cỏ hồng Glar**.
 
-- **Núi Đá.** Báo chí mâu thuẫn: có nguồn ghi đi 3 km về phía tây theo đường Nguyễn Văn Cừ, có nguồn ghi xã Ia Dêr, huyện Ia Grai ([MIA](https://mia.vn/cam-nang-du-lich/nui-da-pleiku-doi-37-phao-binh-dia-diem-ngam-canh-cuc-chat-tai-gia-lai-8035)).
-- **Đồi Thông.** Có ít nhất ba đồi thông; đang chọn Diên Phú, đường Trường Sa ([MIA](https://mia.vn/cam-nang-du-lich/doi-thong-dien-phu-diem-den-quoc-dan-cho-team-dam-me-song-ao-7963)).
-- **Đồi cỏ hồng Glar.** Không có nguồn nào ghi toạ độ; vị trí suy từ ảnh vệ tinh.
+## 4. Quyết định kỹ thuật cần giữ
 
-## 4. Lệnh bị thất bại
+- Mỗi tệp game nạp phải nằm trong `web/assets/manifests/assets.json`; chạy `python3 tools/generate_manifest.py` sau mọi thay đổi trong `web/assets`.
+- Tài nguyên hỏng thì bỏ phần đó, game vẫn khởi động (`View.guard`, `Assets.fail`).
+- `WebGL3DRenderTarget` của r170 bỏ qua thiết lập lọc truyền vào; phải đặt trên `.texture`.
+- Alpha của ảnh HDR là tỷ lệ ánh sáng gián tiếp, không dùng việc khác.
+- Mức chi tiết của lưới luôn sinh từ mức trước để khi chuyển mức không giật hình.
+- `tools/cache/` là vùng tạm. Mất thì chạy `bash tools/setup.sh`, rồi `python tools/download_assets.py` theo `tools/lock.json`.
+- Tệp nào quá 45 MB thì công cụ báo; GitHub chặn từ 100 MB.
 
-| Việc | Lỗi | Xử lý |
-|---|---|---|
-| Tải OpenStreetMap trực tiếp (overpass-api.de, geofabrik.de, api.openstreetmap.org) | Mạng của phiên chặn | Dùng Overture trên AWS, cùng dữ liệu OSM |
-| Lấy Unreal Engine (unrealengine.com, GitHub EpicGames) | Chặn, 403 | Chưa có Unreal |
-| Mở link share.google của người dùng | Chặn, 403 | **Chưa biết link chỉ tới đâu** |
-| Đọc bài báo (mia.vn, nhandan.vn, baophapluat.vn, vnexpress) | Chặn | Chỉ có tóm tắt từ kết quả tìm kiếm |
-| Tải `makehuman-assets` (tóc, quần áo, da) | 404, đòi đăng nhập | Tự dựng tóc và quần áo |
-| Chọn cảnh Sentinel-2 lần đầu | Quá thời gian | Đọc song song, đã xong |
-| Truy vấn DuckDB | Không có cột `categories`; bản 2.0 bỏ `fetchone()` | Dùng `basic_category`, `fetchall()` |
+## 5. Phương tiện, bước 1
 
-## 5. Quyết định kỹ thuật
+Yêu cầu: hoàn thiện một xe ga cỡ Air Blade và một SUV cỡ CR-V, lái được, đẹp, đúng tỷ lệ, có chuyển động, vật lý, vật liệu. Xong hai xe này mới nhân rộng.
 
-Người dùng đã quyết: chơi chính trên điện thoại, nút gọn và rõ; ảnh nào là nhân vật nào; bản đồ giống trên Maps; lưu từng phần lên GitHub.
-
-Claude chọn, người dùng chưa xác nhận (xem thêm `CLAUDE.md` mục 3):
-
-- Bản chơi được làm bằng web, vì container không có Unreal.
-- Tỷ lệ 1:1. Từ Quảng trường tới Biển Hồ là 6,3 km đường chim bay, nên cần GPS tự lái hoặc đi nhanh.
-- Cửa hàng mang tên hư cấu, dữ liệu thật chỉ dùng cho loại hình.
-- Âm thanh tự tổng hợp, không dùng tệp ngoài.
+- Không tìm được mẫu có giấy phép phù hợp, nên hai xe là **thiết kế nguyên bản** cùng phân khúc, không mang logo hãng. Kích thước lấy theo thông số công khai, nguồn ghi ở `web/data/vehicles/honda.json`.
+- Mã dựng: `tools/vehicles/scooter160.mjs`, `tools/vehicles/suv_c.mjs`. Đóng gói: `node tools/vehicles/build.mjs`.
+- Bộ phận chuyển động đã tách sẵn: bánh, tay lái, phuộc, gắp, giảm xóc, chân chống, yên (xe ga); bốn cửa, cửa cốp, vô lăng, hai cần gạt mưa, bốn bánh (SUV).
 
 ## 6. Bước tiếp theo
 
-1. Sửa lỗi 1 và 2 ở mục 3, dựng lại bản đồ.
-2. Viết `gis/04_export_web.py`. Đo thử: độ cao 1,07 MB, lớp phủ 0,24 MB, nhà 0,93 MB, đường 0,32 MB sau nén.
-3. Làm game web trong `web/`: Quảng trường, Tienno, xe máy, nút cảm ứng, ngày đêm.
-4. Kiểm thử bằng Chromium giả lập điện thoại, dọc và ngang.
-5. Làm tiếp các mục 2–8 trong `PROGRESS.md`.
+1. Vật lý và điều khiển cho hai xe mẫu; nút cảm ứng gọn; ghế lái cần nhân vật (việc #2) hoặc người lái tạm.
+2. Quảng trường Đại Đoàn Kết (phase 11), rồi phản chiếu và nước (phase 8, 9).
+3. Bốn nhân vật từ bộ người mẫu MakeHuman (CC0).
+4. Giao diện game, nhiệm vụ 1.
 
-## 7. Dành cho phiên mới
+## 7. Những thứ người dùng chưa xác nhận
 
-Chuẩn bị môi trường (đã thử, 5 giây):
-
-```bash
-python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q numpy==2.5.5 scipy==1.18.1 duckdb==2.0.1 pyarrow==27.0.0 rasterio==1.5.2 shapely==2.2.0 pyproj==3.8.0 pillow==13.0.0
-```
-
-Chỉ cần tải lại dữ liệu gốc nếu muốn dựng lại bản đồ (đã thử, khoảng 40 giây khi chạy song song):
-
-```bash
-/tmp/venv/bin/python gis/01_fetch_overture.py
-```
-
-```bash
-/tmp/venv/bin/python gis/02_fetch_raster.py dem worldcover s2
-```
-
-```bash
-/tmp/venv/bin/python gis/03_build_world.py
-```
-
-Overture có thể gỡ bản phát hành cũ; khi đó đổi `RELEASE` trong `gis/01_fetch_overture.py`.
-
-## 8. Thông tin cần giữ
-
-Ngoại hình nhân vật (ảnh gốc không nằm trong repo):
-
-- **Tienno:** tóc ngắn, mái ngắn thẳng, hai bên gọn, lông mày rậm; đồng hồ đen; áo thun đen, quần cargo, sneaker.
-- **Duyno:** kính gọng đen dày, tóc đen rẽ lệch, hai bên ngắn; áo khoác racing xanh dương ngoài sơ mi hồng, quần jeans.
-- **Duccong:** cao, gầy; kính tròn gọng đen mảnh, tóc đen ngắn, khuyên tai nhỏ; sơ mi trắng trong áo khoác, quần tối; bộ khác là hoodie tối màu.
-- **Rom:** tóc đen mái dày phủ trán, kính gọng xám trong; áo thun be, áo khoác rộng, balo, giày trekking, vòng gỗ ở cổ tay.
-
-Số liệu địa danh, lấy từ tóm tắt tìm kiếm:
-
-- Tượng đài Bác Hồ bằng đồng, cao 10,8 m trên bệ 4,5 m ([VOV](https://vov.vn/chinh-tri/khanh-thanh-tuong-dai-bac-ho-voi-cac-dan-toc-tay-nguyen-238971.vov)). Quảng trường hơn 12 ha, có bộ cồng chiêng và phù điêu đá hình hoa sen ([Nhân Dân](https://nhandan.vn/noi-the-hien-tinh-than-dai-doan-ket-cac-dan-toc-tay-nguyen-post743363.html)).
-- Chùa Minh Thành: bảo tháp chín tầng, 70 hoặc 72 m tùy nguồn; ảnh hưởng kiến trúc Nhật Bản; tượng Quan Thế Âm ở sân trước ([Việt Nam News](https://vietnamnews.vn/travel/971287/minh-thanh-a-peaceful-and-unique-pagoda-in-a-mountainous-city.html), [VietnamPlus](https://www.vietnamplus.vn/kham-pha-ngoi-chua-phong-cach-xu-phu-tang-giua-long-pho-nui-gia-lai-post1114259.vnp)).
-- Biển Hồ: cách trung tâm khoảng 7 km, đường xanh dẫn vào, tượng Quan Thế Âm bên hồ khánh thành ngày 30/11/2018 ([Báo Pháp Luật](https://baophapluat.vn/bien-ho-vien-ngoc-bich-tren-cao-nguyen-post421839.html)).
-- Núi Đá: còn gọi đồi 37 pháo binh, mỏ đá cũ có hồ trên đỉnh, dã quỳ nở khoảng tháng 11, nhìn được toàn cảnh thành phố ([MIA](https://mia.vn/cam-nang-du-lich/nui-da-pleiku-doi-37-phao-binh-dia-diem-ngam-canh-cuc-chat-tai-gia-lai-8035)).
-- Đồi thông Diên Phú: khoảng 80 ha, nhìn xuống thung lũng lúa và thành phố, là nơi cắm trại.
+Xem `CLAUDE.md` mục 3: tỷ lệ 1:1, vị trí minimap trên điện thoại, bản Windows, mức texture.

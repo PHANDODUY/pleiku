@@ -17,13 +17,13 @@ export const G = {
   uBeta: u(new T.Vector3(1e-5, 2e-5, 4e-5)), uMist: u(new T.Vector4(0, .02, 60, .6)), uMistC: u(new T.Vector3()),
   uCsm: u(Array.from({ length: 4 }, () => new T.Matrix4())), uCsmR: u(Array.from({ length: 4 }, () => new T.Vector4(0, 0, 1, 1))), uCsmB: u(Array.from({ length: 4 }, () => new T.Vector4(.01, 10, 100, 0))), uShadow: u(null),
   uCloudW: u(black), uCloudP: u(new T.Vector4(0, 0, .3, 0)),
-  uLampG: u(black), uLampD: u(black), uLampO: u(new T.Vector4(0, 0, .25, 0)), uLampOn: u(0),
+  uLampG: u(black), uLampD: u(black), uLampO: u(new T.Vector4(0, 0, .25, 0)), uLampOn: u(0), uHlP: u(new T.Vector4(0, 0, 0, 0)), uHlD: u(new T.Vector4(0, 0, 1, .42)),   // uHl*: đèn pha của xe đang lái, vị trí + cường độ, hướng + độ xoè
   uPrb: u(null), uPrbO: u(new T.Vector4(0, 0, 0, 0)), uHt: u(black), uHg: u(new T.Vector4(0, 0, 1, 0)), uHs: u(new T.Vector2(1, 1)),
 };
 
 // Mức chất lượng quyết định các #define khi biên dịch shader (xem quality.js)
-export const Q = { csm: 3, hw: 1, taps: 9, noise: 0, lamps: 4, probes: 0, cloudShadow: 1, detail: 1 };
-const defs = () => `#define CSM ${Q.csm}\n#define SHADOW_HW ${Q.hw}\n#define SHADOW_TAPS ${Q.taps}\n#define SHADOW_NOISE ${Q.noise}\n#define LAMPS ${Q.lamps}\n#define PROBES ${Q.probes}\n#define CLOUD_SHADOW ${Q.cloudShadow}\n#define DETAIL ${Q.detail}\n`;
+export const Q = { csm: 3, hw: 1, taps: 9, noise: 0, lamps: 4, probes: 0, cloudShadow: 1, detail: 1, dbg: 0 };   // dbg: 1 bóng nắng, 2 che khuất, 3 pháp tuyến, 4 độ thoáng, 5 màu gốc, 6 độ nhám, 7 kim loại
+const defs = () => `#define CSM ${Q.csm}\n#define SHADOW_HW ${Q.hw}\n#define SHADOW_TAPS ${Q.taps}\n#define SHADOW_NOISE ${Q.noise}\n#define LAMPS ${Q.lamps}\n#define PROBES ${Q.probes}\n#define CLOUD_SHADOW ${Q.cloudShadow}\n#define DETAIL ${Q.detail}\n#define DBG ${Q.dbg}\n`;
 
 export const SKY_FN = /* glsl */`
 uniform sampler2D uSkyLut; uniform vec3 uSunDir,uNightZ,uNightH; uniform float uE0; uniform vec4 uGrey;
@@ -111,7 +111,7 @@ uniform highp sampler3D uPrb; uniform vec4 uPrbO; // tâm x, z; w: đã sẵn s�
 float skyVis(vec3 wp,vec3 n){ vec3 q=wp+n*1.5; vec2 u=(q.xz-uPrbO.xy)/256.+.5; float h=max(vGH+n.y*1.5,0.); vec4 t=textureLod(uPrb,vec3(u,((h-.9)/2.5+.5)/12.),0.); float sd=clamp(t.g+2.*dot(t.rb-.5,n.xz),0.,1.), v=n.y>0.?mix(sd,t.a,n.y*n.y):sd; vec2 e=abs(u-.5); return mix(1.,max(v,.02),smoothstep(.5,.43,max(e.x,e.y))*uPrbO.w); }
 #endif
 #if LAMPS > 0
-uniform sampler2D uLampG; uniform highp sampler2D uLampD; uniform vec4 uLampO;
+uniform sampler2D uLampG; uniform highp sampler2D uLampD; uniform vec4 uLampO,uHlP,uHlD;
 #endif
 `;
 
@@ -145,6 +145,8 @@ if(uLampOn>.004){ vec2 lc=(vW.xz-uLampO.xy)*uLampO.z; if(lc.x>=0.&&lc.y>=0.&&lc.
     reflectedLight.directDiffuse+=gTrans*gL.color*.3*RECIPROCAL_PI;
 #endif
   } } } }
+if(uHlP.w>0.){ vec3 L=uHlP.xyz-vW; float d2=dot(L,L); if(d2<6400.){ vec3 l=L/sqrt(d2); float fz=dot(-l,uHlD.xyz); if(fz>.05){ float ax=dot(-l,normalize(vec3(uHlD.z,0.,-uHlD.x)))/fz, ay=(-l.y-uHlD.y)/fz, w=1.-d2/6400.; // chùm cốt: bè ngang, có đường cắt phía trên
+    float at=uHlP.w*w*w/(1.2+d2)*exp(-ax*ax/(uHlD.w*uHlD.w))*(smoothstep(.030,-.010,ay)*exp(ay*3.4)+.035); gL.direction=normalize((viewMatrix*vec4(l,0.)).xyz); gL.color=vec3(1.,.96,.88)*at; RE_Direct(gL,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight); } } }
 #endif
 vec3 gE=shE(gNw); float gV=1.;
 #if PROBES == 1
@@ -175,8 +177,23 @@ RE_IndirectSpecular(radiance,gE,clearcoatRadiance,geometryPosition,geometryNorma
 // Đầu ra: rgb là ánh sáng tuyến tính HDR; a là tỷ lệ ánh sáng gián tiếp, để hậu kỳ chỉ làm tối phần đó khi tính AO
 const OUT_MAIN = kind => /* glsl */`
 vec3 gTr,gIn; airTI(vW,cameraPosition,uKeyE,uKeyDir,gTr,gIn); vec3 gCol=outgoingLight*gTr+gIn;
-${kind === 'blend' ? 'gl_FragColor=vec4(gCol,diffuseColor.a);' : kind === 'a2c' ? 'gl_FragColor=vec4(gCol,diffuseColor.a);' : '\n#ifdef PLK_A2C\ngl_FragColor=vec4(gCol,diffuseColor.a);\n#else\nfloat gInd=dot((reflectedLight.indirectDiffuse+reflectedLight.indirectSpecular)*gTr,vec3(.3,.6,.1))/max(dot(gCol,vec3(.3,.6,.1)),1e-5); gl_FragColor=vec4(gCol,clamp(gInd,0.,1.));\n#endif\n'}
+${kind === 'glass' ? 'vec3 gSp=reflectedLight.directSpecular+reflectedLight.indirectSpecular; float gA=clamp(diffuseColor.a+max(gSp.r,max(gSp.g,gSp.b))*.0,0.,1.); gl_FragColor=vec4((gSp+totalEmissiveRadiance+(outgoingLight-gSp-totalEmissiveRadiance)*gA)*gTr+gIn*gA,gA);' : kind === 'blend' ? 'gl_FragColor=vec4(gCol,diffuseColor.a);' : kind === 'a2c' ? 'gl_FragColor=vec4(gCol,diffuseColor.a);' : '\n#ifdef PLK_A2C\ngl_FragColor=vec4(gCol,diffuseColor.a);\n#else\nfloat gInd=dot((reflectedLight.indirectDiffuse+reflectedLight.indirectSpecular)*gTr,vec3(.3,.6,.1))/max(dot(gCol,vec3(.3,.6,.1)),1e-5); gl_FragColor=vec4(gCol,clamp(gInd,0.,1.));\n#endif\n'}
 gl_FragColor.rgb=clamp(gl_FragColor.rgb,vec3(0.),vec3(600.));
+#if DBG == 1
+gl_FragColor=vec4(vec3(gSun*.3),1.);
+#elif DBG == 2
+gl_FragColor=vec4(vec3(gAO*.3),1.);
+#elif DBG == 3
+gl_FragColor=vec4((gNw*.5+.5)*.3,1.);
+#elif DBG == 4
+gl_FragColor=vec4(vec3(gV*.3),1.);
+#elif DBG == 5
+gl_FragColor=vec4(diffuseColor.rgb,1.);
+#elif DBG == 6
+gl_FragColor=vec4(vec3(roughnessFactor*.3),1.);
+#elif DBG == 7
+gl_FragColor=vec4(vec3(metalnessFactor*.3),1.);
+#endif
 #ifdef PLK_BAKE
 gl_FragColor=gBk;
 #endif
@@ -191,6 +208,9 @@ const V_WORLD = /* glsl */`
 { vec4 wp4_=vec4(transformed,1.);
 #ifdef USE_INSTANCING
 wp4_=instanceMatrix*wp4_;
+#endif
+#ifdef USE_BATCHING
+wp4_=batchingMatrix*wp4_;
 #endif
 vW=(modelMatrix*wp4_).xyz;
 #if PROBES == 1
@@ -231,6 +251,8 @@ export function patch(mat, o = {}) {
   };
   mat.customProgramCacheKey = () => id + '|' + Object.values(Q).join();
   if (kind === 'blend') { mat.blending = T.CustomBlending; mat.blendSrc = T.SrcAlphaFactor; mat.blendDst = T.OneMinusSrcAlphaFactor; mat.blendSrcAlpha = T.ZeroFactor; mat.blendDstAlpha = T.OneFactor; }
+  // kính: phần phản chiếu giữ nguyên độ sáng, chỉ phần màu của kính mới mờ theo alpha
+  if (kind === 'glass') { mat.blending = T.CustomBlending; mat.blendSrc = T.OneFactor; mat.blendDst = T.OneMinusSrcAlphaFactor; mat.blendSrcAlpha = T.ZeroFactor; mat.blendDstAlpha = T.OneFactor; }
   mat.userData.plk = o; all.add(mat); return mat;
 }
 export const standard = (p, o) => patch(new T.MeshStandardMaterial(p), o);
@@ -241,7 +263,7 @@ export function setQ(q) { let ch = false; for (const k in q) if (k in Q && Q[k] 
 // Vật liệu ghi độ sâu cho bản đồ bóng, dùng lại phần biến dạng đỉnh của vật liệu gốc
 export function caster(o = {}, side = T.DoubleSide) {
   const m = new T.ShaderMaterial({ side, colorWrite: false, uniforms: { ...G, ...(o.uniforms || {}) }, polygonOffset: true, polygonOffsetFactor: 1.6, polygonOffsetUnits: 3,
-    vertexShader: `#include <common>\n#define PROBES 0\n#define SHADOW_PASS\n${o.defines || ''}${V_PARS}${o.vPars || ''}\n#include <skinning_pars_vertex>\nvarying vec2 vCastUv;\nvoid main(){\n vec3 objectNormal=normal;\n vCastUv=uv;\n${o.vNormal || ''}\n#include <skinbase_vertex>\n#include <begin_vertex>\n${o.vBegin || ''}\n#include <skinning_vertex>\n#include <project_vertex>\n vW=vec3(0.); vGH=0.;\n${o.vCast || ''}\n}`,
+    vertexShader: `#include <common>\n#define PROBES 0\n#define SHADOW_PASS\n${o.defines || ''}${V_PARS}${o.vPars || ''}\n#include <batching_pars_vertex>\n#include <skinning_pars_vertex>\nvarying vec2 vCastUv;\nvoid main(){\n#include <batching_vertex>\n vec3 objectNormal=normal;\n vCastUv=uv;\n${o.vNormal || ''}\n#include <skinbase_vertex>\n#include <begin_vertex>\n${o.vBegin || ''}\n#include <skinning_vertex>\n#include <project_vertex>\n vW=vec3(0.); vGH=0.;\n${o.vCast || ''}\n}`,
     fragmentShader: `uniform float uTime; varying vec2 vCastUv; varying vec3 vW; varying float vGH;\n${o.castPars || ''}\nvoid main(){\n${o.castDiscard || ''}\ngl_FragColor=vec4(1.); }` });
   return m;
 }

@@ -89,8 +89,8 @@ export class Gen {
   frontDist(c, x, z, nx, nz) { const g = this.roadGrid(c); for (let q = .2; q < 13; q += .4) { const X = x + nx * q, Z = z + nz * q, i = Math.floor(X / 8), j = Math.floor(Z / 8); for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const l = g.get((i + a) + ',' + (j + b)); if (l) for (let k = 0; k < l.length; k += 3) if ((l[k] - X) ** 2 + (l[k + 1] - Z) ** 2 < l[k + 2] ** 2) return q; } } return 99; }
   // đồ vật gắn với nhà. lod 1: đồ dưới đất thấy từ xa (xe đậu, bàn ghế); lod 0: đồ chỉ hiện khi tới gần
   propsFor(out, ox, oz, lod) {
-    const W = this.W, put = (f, k, s, q, h, a, sc, gr) => { const x = f.x + f.rx * s + f.nx * q + ox, z = f.z + f.rz * s + f.nz * q + oz; (out[k] ||= []).push(x, gr ? W.H(x, z) + .17 : f.y + h, z, Math.atan2(f.nx, f.nz) + a, sc, hash(x * 10 | 0, z * 10 | 0, 3)); }, no = () => {};
-    return lod ? { shop: 1, d0: 0, at: (f, k, s, q, h, a, sc) => put(f, k, s, q, h, a, sc, 1), at0: no } : { shop: 1, d0: 1, at: no, at0: (f, k, s, q, h, a, sc) => put(f, k, s, q, h, a, sc, h < .3 && q > .3) };
+    const W = this.W, put = (f, k, s, q, h, a, sc, gr) => { const x = f.x + f.rx * s + f.nx * q + ox, z = f.z + f.rz * s + f.nz * q + oz; (out[k] ||= []).push(x, (gr ? W.H(x, z) + .17 : f.y) + h, z, Math.atan2(f.nx, f.nz) + a, sc, hash(x * 10 | 0, z * 10 | 0, 3)); }, no = () => {};
+    return lod ? { shop: 1, d0: 0, at: (f, k, s, q, h, a, sc) => put(f, k, s, q, h, a, sc, 1), at0: no } : { shop: 1, d0: 1, at: no, at0: (f, k, s, q, h, a, sc) => put(f, k, s, q, h, a, sc, h < 1.9 && q > .3) };
   }
   // only: hàm lọc theo tâm nhà, dùng khi dựng chi tiết cho một góc nhỏ của ô
   buildings(c, B, P, only) {
@@ -125,7 +125,7 @@ export class Gen {
   }
 
   // cột điện, dây, đèn đường, cây phố, dải phân cách, đèn tín hiệu
-  street(c, B, P, wires, trees) {
+  street(c, B, P, wires, trees, props = {}) {
     const W = this.W, ox = W.x0 + (c % W.nx) * W.chunk, oz = W.z0 + (c / W.nx | 0) * W.chunk, q = [0, 0, 0, 0], q2 = [0, 0, 0, 0], inC = (x, z) => W.chunkOf(x, z) === c;
     for (const e of W.edgesIn(c)) {
       const cl = W.ec[e]; if (cl > 6) continue; const w = W.ew[e] / 2, sw = W.es[e], L = W.elen[e], t0 = W.trim[e * 2] + 2, t1 = L - W.trim[e * 2 + 1] - 2, med = W.em[e], sd = W.en[e] || e, side = hash(sd, 21) < .5 ? 1 : -1, urban = sw > .3 || (W.at(e, L / 2, q), W.coverAt(q[0], q[1]) === COVER.URBAN), P0 = (s, u, out) => { W.at(e, s, q2); out[0] = q2[0] - q2[3] * u; out[1] = q2[1] + q2[2] * u; out[2] = q2[2]; out[3] = q2[3]; return out; };
@@ -136,9 +136,19 @@ export class Gen {
       const a = [0, 0, 0, 0]; if (cl <= 3 || (cl === 4 && urban && hash(sd, 31) < .55)) { // đèn đường
         const step = cl <= 3 ? 30 : 38; for (let s = t0 + 6, i = 0; s < t1; s += step, i++) { if (med > 0) { P0(s, -(w + med / 2), a); if ((a[2] > .02 || (Math.abs(a[2]) <= .02 && a[3] > 0)) && inC(a[0], a[1])) P('lamp2', a[0], a[1], Math.atan2(a[2], a[3]), 1, hash(e, i, 2)); } else { const g = cl <= 2 && i % 2 ? -side : cl <= 2 ? side : -side; P0(s, g * (w + .5), a); if (inC(a[0], a[1])) P('lamp', a[0], a[1], Math.atan2(-g * -a[3], -g * a[2]), cl <= 3 ? 1 : .8, hash(e, i, 2)); } }
       }
+      if (urban && cl <= 5) { // thùng rác, túi rác, tủ điện, nắp cống, biển báo
+        const k0 = sw > .3 ? 1 : 0; for (let s = t0 + 5 + hash(e, 71) * 14, i = 0; s < t1; s += 17 + hash(e, i, 72) * 20, i++) { const g = med > 0 || hash(e, i, 73) < .5 ? 1 : -1, r = hash(e, i, 74); P0(s, g * (w + (k0 ? .55 : .9)), a); if (!inC(a[0], a[1])) continue; const an = Math.atan2(-g * -a[3], -g * a[2]); if (r < .22) P('thung_rac_xanh', a[0], a[1], an, 1, hash(e, i, 75)); else if (r < .40) { P('bao_rac', a[0], a[1], hash(e, i, 76) * 6, .8 + hash(e, i, 77) * .3, 0); if (hash(e, i, 78) < .5) P('thung_giay', a[0] + a[2] * .6, a[1] + a[3] * .6, 1, .9, .3); } else if (r < .52 && cl <= 4) P(hash(e, i, 79) < .5 ? 'tu_dien_1' : 'tu_dien_2', a[0], a[1], an, 1, .5); else if (r < .62 && cl <= 4) P('bien_cam_dau', a[0], a[1], Math.atan2(-a[2] * g, -a[3] * g), 1, 0); }
+        for (let s = t0 + 8 + hash(e, 81) * 18, i = 0; s < t1; s += 26 + hash(e, i, 82) * 24, i++) { P0(s, (hash(e, i, 83) - .5) * w * 1.1, a); if (inC(a[0], a[1])) P('nap_cong', a[0], a[1], hash(e, i, 84) * 6, .95, .5, .012); }
+      }
+      if (cl <= 7) { // lớp dán trên mặt đường: miếng vá, ổ gà, vệt dầu, vệt phanh, đất đỏ tràn. y ở đây là độ cao trên mặt đất
+        const D = (k, x, z, r, sc, sd, dy = .056) => { if (inC(x, z)) (props['dc_' + k] ||= []).push(x, dy, z, r, sc, sd); }, dirt = cl === 7, hd = Math.atan2(q[2], q[3]);
+        for (let s = t0 + hash(e, 90) * 9, i = 0; s < t1; s += 8 + hash(e, i, 91) * 13, i++) { const r = hash(e, i, 92), u = (hash(e, i, 93) - .5) * 2; P0(s, u * (w - .8), a); const al = Math.atan2(a[2], a[3]); if (dirt) { if (r < .3) D('o_ga_' + (r * 13 | 0) % 4, a[0], a[1], r * 60, .9 + hash(e, i, 94) * .9, .5, .036); continue; }
+          if (r < .24) { P0(s, (u < 0 ? -1 : 1) * (w - .55 - hash(e, i, 95) * .5), a); D('va_' + (r * 97 | 0) % 4, a[0], a[1], al + Math.PI / 2, .8 + hash(e, i, 94) * .5, hash(e, i, 96)); } else if (r < .24 + (cl >= 4 ? .14 : .04)) D('o_ga_' + (r * 113 | 0) % 4, a[0], a[1], r * 90, .55 + hash(e, i, 94) * .6, .9); else if (r < .52) { P0(s, (u < 0 ? -1 : 1) * (w * (.28 + .5 * hash(e, i, 97))), a); D('dau', a[0], a[1], r * 77, .5 + hash(e, i, 94) * .9, hash(e, i, 96)); } else if (r > .86) { P0(s, (u < 0 ? -1 : 1) * (w - .3), a); D('dat_do', a[0], a[1], al + Math.PI / 2, .6 + hash(e, i, 94) * .9, hash(e, i, 96)); } }
+        for (const [end, sg] of [[0, -1], [1, 1]]) if (cl <= 4 && t1 - t0 > 20 && hash(e, end, 98) < .55) { P0(end ? t1 - 5 - hash(e, end, 99) * 7 : t0 + 5 + hash(e, end, 99) * 7, sg * w * (.35 + .3 * hash(e, end, 89)), a); D('phanh', a[0], a[1], Math.atan2(a[2], a[3]), .8 + hash(e, end, 88) * .5, hash(e, end, 87)); }
+      }
       if (med > 0 && med < 14) for (let s = t0 + 2, i = 0; s < t1 - 2; s += 7.5, i++) { P0(s, -(w + med / 2), a); if ((a[2] > .02 || (Math.abs(a[2]) <= .02 && a[3] > 0)) && inC(a[0], a[1])) { if (med > 1.4) { if (i % 2 === 0) trees.push(a[0], W.H(a[0], a[1]) + .2, a[1], .8 + hash(e, i) * .35, hash(e, i, 4) * 6.28, 4); P('hedge', a[0], a[1], Math.atan2(a[2], a[3]), Math.min(1, med / 2.2), hash(e, i, 6)); } } }
-      if (sw >= 1.4) { const kind = [1, 2, 1, 5, 2, 6][hash(sd, 41) * 6 | 0], den = .45 + hash(sd, 43) * .4; for (const g of med > 0 ? [1] : [-1, 1]) for (let s = t0 + 3 + (g > 0 ? 0 : 4), i = 0; s < t1; s += 9.5, i++) { if (hash(e, i, g + 50) > den) continue; P0(s, g * (w + .95), a); if (inC(a[0], a[1])) trees.push(a[0], W.H(a[0], a[1]) + .15, a[1], .62 + hash(e, i, g + 51) * .3, hash(e, i, 52) * 6.28, kind); } }
-      for (const [end, h] of [[0, e * 2], [1, e * 2 + 1]]) { const v = end ? W.eb[e] : W.ea[e]; if (!W.isSignal[v] || cl > 4 || (W.ef[e] & 1 && !end)) continue; const s = end ? L - W.trim[h] - .5 : W.trim[h] + .5; P0(s, (end ? 1 : -1) * (w + .6), a); if (inC(a[0], a[1])) P('signal', a[0], a[1], Math.atan2(a[2], a[3]) + (end ? 0 : Math.PI), 1, h / 1e6); }
+      if (sw >= 1.4) { const kind = [2, 5, 2, 6, 15, 5, 2][hash(sd, 41) * 7 | 0], den = .45 + hash(sd, 43) * .4; for (const g of med > 0 ? [1] : [-1, 1]) for (let s = t0 + 3 + (g > 0 ? 0 : 4), i = 0; s < t1; s += 9.5, i++) { if (hash(e, i, g + 50) > den) continue; P0(s, g * (w + .95), a); if (inC(a[0], a[1])) { trees.push(a[0], W.H(a[0], a[1]) + .15, a[1], .78 + hash(e, i, g + 51) * .3, hash(e, i, 52) * 6.28, kind); if (hash(e, i, g + 60) < .62) (props[hash(e, i, g + 61) < .4 ? 'dc_la_day' : 'dc_la_thua'] ||= []).push(a[0] + (hash(e, i, 62) - .5) * 1.6, hash(e, i, g + 63) < .5 ? .196 : .058, a[1] + (hash(e, i, 64) - .5) * 1.6, hash(e, i, 65) * 6, .8 + hash(e, i, 66) * .5, hash(e, i, 67)); } } }
+      for (const [end, h] of [[0, e * 2], [1, e * 2 + 1]]) { const v = end ? W.eb[e] : W.ea[e]; if (!W.isSignal[v] || cl > 4 || (W.ef[e] & 1 && !end)) continue; const s = end ? L - W.trim[h] - .5 : W.trim[h] + .5; P0(s, (end ? 1 : -1) * (w + .6), a); if (inC(a[0], a[1])) P('signal', a[0], a[1], Math.atan2(a[2], a[3]) + (end ? 0 : Math.PI), 1, Math.abs(a[2]) > .707 ? 1 : 0); }
       if (W.ef[e] & 2 && cl <= 6) { // lan can cầu
         const S = this.sections(e, 6), f = { x: 0, y: 0, z: 0, rx: 1, rz: 0, nx: 0, nz: 1, seed: 9, lit: 60 }; for (let j = 0; j + 1 < S.length; j++) { const A = S[j], C = S[j + 1]; if (!inC((A[1] + C[1]) / 2, (A[2] + C[2]) / 2)) continue; for (const g of [-1, 1]) { if (g < 0 && med > 0) continue; const o = g * (w + sw + .1), pt = (Z, dy) => [Z[1] + Z[3] * o - ox, Math.max(W.H(Z[1], Z[2]), bridgeY(W, e, Z[0])) + dy, Z[2] + Z[4] * o - oz], p = pt(A, 0), r = pt(C, 0), up = v => [0, v, 0], d = [r[0] - p[0], r[1] - p[1], r[2] - p[2]]; rect(B, f, [p[0], p[1] - 1.6, p[2]], d, up(1.85), null, 0xb9b5aa, K.CEMENT, .8); rect(B, f, [r[0], r[1] - 1.6, r[2]], d.map(v => -v), up(1.85), null, 0xb9b5aa, K.CEMENT, .8); beam(B, f, [p[0], p[1] + 1.05, p[2]], [r[0], r[1] + 1.05, r[2]], .05, 4, 0xdfe5e8, K.METAL); beam(B, f, [p[0], p[1] + .68, p[2]], [r[0], r[1] + .68, r[2]], .035, 4, 0xdfe5e8, K.METAL); beam(B, f, [p[0], p[1], p[2]], [p[0], p[1] + 1.1, p[2]], .06, 4, 0xdfe5e8, K.METAL); } }
       }
@@ -155,8 +165,8 @@ export class Gen {
     }
   }
   chunk(c, near) {
-    const W = this.W, B = new Buf(near ? 16384 : 4096), props = {}, wires = [], trees = [], P = (k, x, z, r, s, sd) => (props[k] ||= []).push(x, W.H(x, z) + (k === 'hedge' ? .2 : .14), z, r, s, sd), occ = this.occupancy(c);
-    B.lod = 1; if (near) { this.buildings(c, B, this.propsFor(props, W.x0 + (c % W.nx) * W.chunk, W.z0 + (c / W.nx | 0) * W.chunk, 1)); this.street(c, B, P, wires, trees); } else { this.farBuildings(c, B); this.street(c, new Buf(16), () => {}, [], trees); }
+    const W = this.W, B = new Buf(near ? 16384 : 4096), props = {}, wires = [], trees = [], P = (k, x, z, r, s, sd, dy = .18) => (props[k] ||= []).push(x, W.H(x, z) + dy, z, r, s, sd), occ = this.occupancy(c);
+    B.lod = 1; if (near) { this.buildings(c, B, this.propsFor(props, W.x0 + (c % W.nx) * W.chunk, W.z0 + (c / W.nx | 0) * W.chunk, 1)); this.street(c, B, P, wires, trees, props); } else { this.farBuildings(c, B); this.street(c, new Buf(16), () => {}, [], trees); }
     this.forest(c, occ, trees, !near); const o = { c, near, road: this.roads(c, near), wall: B.done(), trees: new Float32Array(trees), wires: near ? new Float32Array(wires) : null, props: {} }; for (const k in props) o.props[k] = new Float32Array(props[k]); return o;
   }
 }

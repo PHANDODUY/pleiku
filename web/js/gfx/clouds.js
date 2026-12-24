@@ -13,7 +13,7 @@ float grad(vec3 x,float f){ x*=f; vec3 i=floor(x),w=fract(x),q=w*w*w*(w*(w*6.-15
 
 export class Clouds {
   constructor(r, noise) {
-    this.r = r; const S = 64, n3 = this.n3 = new T.WebGL3DRenderTarget(S, S, S, { format: T.RGBAFormat, type: T.UnsignedByteType, minFilter: T.LinearFilter, magFilter: T.LinearFilter, wrapS: T.RepeatWrapping, wrapT: T.RepeatWrapping, depthBuffer: false }); n3.texture.wrapR = T.RepeatWrapping;
+    this.r = r; const S = 64, n3 = this.n3 = new T.WebGL3DRenderTarget(S, S, S, { format: T.RGBAFormat, type: T.UnsignedByteType, minFilter: T.LinearFilter, magFilter: T.LinearFilter, wrapS: T.RepeatWrapping, wrapT: T.RepeatWrapping, depthBuffer: false }), nt = n3.texture; nt.wrapS = nt.wrapT = nt.wrapR = T.RepeatWrapping; nt.minFilter = nt.magFilter = T.LinearFilter;   // three r170 bỏ qua lựa chọn lọc của ảnh 3D
     this.gen = quad(`uniform float uZ; varying vec2 vUv; ${NOISE}
 void main(){ vec3 p=vec3(vUv,uZ); float pn=0.,a=.6; for(int i=0;i<3;i++){ pn+=grad(p,4.*exp2(float(i)))*a; a*=.5; } pn=clamp(pn*.75+.5,0.,1.);
 float w1=worley(p,4.),w2=worley(p,8.),w3=worley(p,14.),w4=worley(p,20.),w5=worley(p,28.); float wf=w1*.625+w2*.25+w3*.125; float pw=clamp((pn-(wf-1.))/(1.-(wf-1.)),0.,1.); pw=clamp((pw-.35)/.6,0.,1.);
@@ -22,8 +22,10 @@ gl_FragColor=vec4(pw,w3*.55+w4*.3+w5*.15,wf,pn); }`, { uZ: { value: 0 } }); this
     this.noise = noise; this.maps = []; this.cur = 0; this.row = 0; this.mix = 1; this.out = { uCA: { value: null }, uCB: { value: null }, uCMix: { value: 1 } };
   }
   config({ w, steps, cycle }) {
-    if (this.w === w && this.steps === steps) return; for (const m of this.maps) m.dispose(); this.w = w; this.h = w >> 2; this.steps = steps; this.cycle = cycle; this.row = 0; this.out.uCA.value = this.out.uCB.value = null;
-    this.maps = [0, 1, 2].map(() => { const t = new T.WebGLRenderTarget(this.w, this.h, { type: T.HalfFloatType, format: T.RGBAFormat, minFilter: T.LinearFilter, magFilter: T.LinearFilter, wrapS: T.RepeatWrapping, wrapT: T.ClampToEdgeWrapping, depthBuffer: false }); t.scissorTest = true; return t; });
+    if (this.w === w && this.steps === steps) return; for (const m of [...this.maps, this.raw]) m && m.dispose(); this.w = w; this.h = w >> 2; this.steps = steps; this.cycle = cycle; this.row = 0; this.out.uCA.value = this.out.uCB.value = null;
+    [this.raw, ...this.maps] = [0, 1, 2, 3].map(i => { const t = new T.WebGLRenderTarget(this.w, this.h, { type: T.HalfFloatType, format: T.RGBAFormat, minFilter: T.LinearFilter, magFilter: T.LinearFilter, wrapS: T.RepeatWrapping, wrapT: T.ClampToEdgeWrapping, depthBuffer: false }); t.scissorTest = !i; return t; });
+    // làm mịn hạt nhiễu của bước dò tia trước khi đưa lên bầu trời
+    this.blur = quad('varying vec2 vUv; uniform sampler2D uA; uniform vec2 uTx; void main(){ vec4 s=vec4(0.); float w=0.; for(int j=-2;j<=2;j++) for(int i=-2;i<=2;i++){ float k=exp(-float(i*i+j*j)*.42); s+=textureLod(uA,vUv+vec2(i,j)*uTx,0.)*k; w+=k; } gl_FragColor=s/w; }', { uA: { value: this.raw.texture }, uTx: { value: new T.Vector2(1 / this.w, 1 / this.h) } });
     this.pass = quad(`varying vec2 vUv; precision highp sampler3D; uniform sampler3D uN3; uniform sampler2D uCloudW; uniform vec4 uP; uniform float uJ,uDark,uAir; uniform vec3 uSunC,uSunD,uAmbT,uAmbB; ${SKY_FN}
 const float B=1350.,H=2300.,ER=6371000.;
 float cov(vec2 p){ return texture2D(uCloudW,p/21000.).r*.68+texture2D(uCloudW,p/6700.+.37).g*.32; }
@@ -57,8 +59,8 @@ void main(){
     if (all) { while (!this.noise3()); this.row = 0; } else if (!this.noise3()) return; let left = all ? this.h : Math.max(1, Math.ceil(this.h / this.cycle)); const o = this.out;
     while (left > 0) {
       if (!this.row) { const u = this.u; u.uP.value.set(p.x, p.z, p.cover, p.t); u.uJ.value = (u.uJ.value + .618) % 1; u.uSunC.value.copy(p.sun); u.uSunD.value.copy(p.dir); u.uAmbT.value.copy(p.ambT); u.uAmbB.value.copy(p.ambB); u.uDark.value = p.dark; u.uAir.value = p.air; u.uG.value.copy(G.uGrey.value); }
-      const k = Math.min(left, this.h - this.row), t = this.maps[this.cur]; t.scissor.set(0, this.row, this.w, k); this.pass.draw(this.r, t); this.row += k; left -= k;
-      if (this.row >= this.h) { this.row = 0; o.uCA.value = all || !o.uCB.value ? t.texture : o.uCB.value; o.uCB.value = t.texture; this.cur = (this.cur + 1) % 3; }
+      const k = Math.min(left, this.h - this.row); this.raw.scissor.set(0, this.row, this.w, k); this.pass.draw(this.r, this.raw); this.row += k; left -= k;
+      if (this.row >= this.h) { const t = this.maps[this.cur]; this.blur.draw(this.r, t); this.row = 0; o.uCA.value = all || !o.uCB.value ? t.texture : o.uCB.value; o.uCB.value = t.texture; this.cur = (this.cur + 1) % 3; }
     }
     o.uCMix.value = this.row / this.h;
   }

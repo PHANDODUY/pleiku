@@ -1,57 +1,52 @@
 # Tiến độ
 
-Cập nhật 24/12/2026, 15:10 giờ Việt Nam.
+Cập nhật 24/12/2026, buổi tối, giờ Việt Nam.
 
-**Hiện mới xong phần dữ liệu bản đồ. Chưa có game để chơi.**
+**Hiện có thế giới 3D chạy trên trình duyệt, đi xem được bằng trang thử. Chưa có phần chơi: chưa có nhân vật, chưa lái xe, chưa có nhiệm vụ.**
 
-"Xong" nghĩa là đã chạy thật và có kết quả kiểm tra. "Làm dở" là mới có một phần. "Chưa làm" là chưa có mã.
+"Xong" nghĩa là đã chạy thật và có kết quả kiểm tra. "Một phần" là đã có trong game nhưng còn thiếu. "Chưa làm" là chưa có mã.
 
 ## Kế hoạch
 
 | # | Hạng mục | Trạng thái | Đã có | Còn thiếu |
 |---|---|---|---|---|
-| 1 | Dữ liệu bản đồ thật | Làm dở | Tải dữ liệu, dựng bản đồ 1:1 | Sửa lỗi dữ liệu (HANDOFF.md mục 3), xuất cho web, xuất cho Unreal |
-| 2 | Nhân vật 3D: 4 nhân vật chính và NPC | Chưa làm | Đã tải bộ người mẫu MakeHuman (CC0), chưa dùng | Mô hình, tóc, trang phục, khung xương, animation |
-| 3 | Engine web | Chưa làm | | Địa hình, đường, nhà phố, cây, hồ, trời, ngày đêm, thời tiết |
-| 4 | Địa danh | Chưa làm | Toạ độ 14 mốc, 3 mốc cần xác minh | Mô hình từng địa danh |
+| 1 | Dữ liệu bản đồ thật | Xong cho bản web | Bản đồ 1:1, gói `web/data/world.bin` | Gói cho Unreal |
+| 2 | Nhân vật 3D | Chưa làm | Bộ người mẫu CC0 đã tải | Mô hình, tóc, trang phục, khung xương, animation |
+| 3 | Đồ họa thế giới | Một phần | Xem `GRAPHICS_ROADMAP.md` | Phản chiếu, nước, địa danh, đo trên điện thoại |
+| 4 | Địa danh | Chưa làm | Toạ độ 16 địa danh và 7 quán; 3 nơi cần xác minh | Mô hình từng nơi |
 | 5 | Gameplay trên điện thoại | Chưa làm | | Điều khiển, xe, giao thông, NPC, chuyển nhân vật, chỉ số, kinh tế, điện thoại |
-| 6 | Cốt truyện, 6 nhiệm vụ, lưu/tải | Chưa làm | | Tất cả |
-| 7 | Bản Unreal 5 | Chưa làm | | Project C++, lõi C++ có test, dữ liệu để import |
-| 8 | Kiểm thử, phát hành, báo cáo | Chưa làm | | Tất cả |
+| 6 | Cốt truyện, 6 nhiệm vụ, lưu và tải | Chưa làm | | Tất cả |
+| 7 | Bản Unreal 5 | Chưa làm | | Người dùng đã chọn làm tiếp bằng three.js |
+| 8 | Kiểm thử, phát hành | Một phần | Kiểm tra khởi động, kiểm tra khi thiếu tài nguyên, kiểm tra dựng hình từng tài nguyên | Kiểm thử trên điện thoại, xuất bản |
+| 9 | Phương tiện | Bắt đầu | Danh mục 165 xe, công cụ dựng xe, một xe ga mẫu đang tinh chỉnh | Xem `VEHICLE_ROADMAP.md` |
 
-## Mục 1: dữ liệu bản đồ
+## Số liệu thế giới
+
+| Mục | Số |
+|---|---|
+| Đường | 2.984 km, 25.991 đoạn, 20.104 nút |
+| Nhà | 142.182 căn, đúng vị trí và nền nhà theo Overture và OpenStreetMap |
+| Vùng chơi | 18,7 × 26,6 km, tỷ lệ 1:1 |
+| Loài cây | 23 (10 từ bản quét, 13 tự dựng với lá quét thật) |
+| Đạo cụ | 113 từ bản quét, 16 tự dựng kiểu Việt Nam |
+| Vật liệu mặt phẳng | 42 |
+| Mẫu mặt tiền | 23 |
+
+## Lượt 1 của GRAPHICS OVERHAUL V2
 
 | Việc | Trạng thái | Bằng chứng |
 |---|---|---|
-| Tải đường, nhà, hồ, vùng đất, địa điểm từ Overture/OpenStreetMap | Xong | 299.551 đối tượng; tải lại từ đầu ra đúng số lượng từng lớp |
-| Tải độ cao, lớp phủ, ảnh vệ tinh | Xong | 3 tệp raster |
-| Dựng thế giới tỷ lệ 1:1 | Xong, còn lỗi dữ liệu | 2.984 km đường, 20.104 nút, 142.195 nhà, vùng chơi 18,7 × 26,6 km |
-| Kiểm tra tỷ lệ và hướng | Xong | 13 địa danh lệch không quá 0,008% so với trắc địa, hướng trùng tới 0,1° |
-| Kiểm tra bằng mắt | Làm dở | Đã xem toàn vùng, trung tâm, Quảng trường; chưa soát từng khu |
-| Sửa lỗi dữ liệu | Chưa làm | HANDOFF.md mục 3 |
-| Xuất gói cho điện thoại | Chưa làm | |
-| Xuất cho Unreal | Chưa làm | |
+| Phase 0, khôi phục game | Xong | `tests/smoke.cjs` đạt; bản tải sạch từ GitHub khởi động được |
+| Hệ thống tài nguyên | Xong | Chặn từng nhóm tệp, game vẫn khởi động |
+| Cây thật | Xong lượt 1 | Ảnh `docs/so_sanh/v2_sau/3_*`, `6_*` |
+| Cỏ 3D | Xong lượt 1 | 5 mức đổi mật độ và tầm nhìn |
+| Mặt đất V2 | Xong lượt 1 | Ba lớp vật liệu, sườn dốc, ven đường |
+| Khu phố mẫu (Hùng Vương) | Xong lượt 1 | Ảnh `2_*`, `4_*`, `5_*` |
+| Ảnh trước và sau | Xong | `docs/so_sanh/v2_truoc`, `docs/so_sanh/v2_sau`, cùng camera, giờ, độ phân giải |
+| Trang xem tài nguyên | Xong | `web/asset-viewer.html` |
+| Báo cáo, giấy phép | Xong | `RESOURCE_REPORT.md`, `ASSET_LICENSES.md`, `ASSET_CREDITS.md` |
 
-## Đối chiếu bốn giai đoạn trong yêu cầu gốc
+## Chưa đo được
 
-| Giai đoạn 1 – Prototype | Trạng thái |
-|---|---|
-| Tạo project Unreal Engine 5 | Chưa làm; container không có Unreal |
-| Địa hình và đường phố từ dữ liệu bản đồ | Làm dở: có dữ liệu, chưa có cảnh 3D |
-| Khu vực Quảng trường Đại Đoàn Kết | Chưa làm |
-| Nhân vật Tienno | Chưa làm |
-| Camera góc nhìn thứ ba | Chưa làm |
-| Di chuyển, chạy, nhảy, lái xe máy | Chưa làm |
-| Ánh sáng, cây xanh, chu kỳ ngày đêm | Chưa làm |
-
-Giai đoạn 2, 3 và 4: chưa bắt đầu mục nào.
-
-## Kiểm tra đã chạy
-
-| Kiểm tra | Kết quả |
-|---|---|
-| Chạy lại bước dựng bản đồ từ dữ liệu có sẵn | Giống hệt bản đang lưu |
-| Môi trường Python sạch, tải lại toàn bộ rồi dựng lại | Giống hệt bản đang lưu |
-| Mạng đường liền một khối | Đạt |
-| Mặt lát Quảng trường | **Không đạt**: 21/163 ô là lát đá, 142 ô bị tô thành cỏ |
-| FPS, cảm ứng, hiển thị 3D | Chưa kiểm được vì chưa có game |
+- FPS trên điện thoại hoặc máy có card đồ họa. Container chỉ dựng hình bằng CPU, mỗi ảnh mất 20 đến 30 giây, nên không có con số nào về FPS.
+- Cảm giác chạm, độ nóng máy, dung lượng bộ nhớ trên iPhone.

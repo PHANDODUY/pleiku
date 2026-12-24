@@ -18,14 +18,14 @@ from scipy.sparse.csgraph import connected_components
 
 SPECS = {
   # n: số chùm lá ở ba mức chi tiết; trunk: số tam giác thân ở ba mức; k: phóng to; ex: số chùm chụp mẫu
-  'pine_a': dict(sink=.24, f='pine_tree_01', o='pine_tree_01_a_LOD2', leaf=['twig'], n=(620, 220, 60), trunk=(4200, 900, 120), tone=(1, 1, 1)),
-  'pine_c': dict(sink=.24, f='pine_tree_01', o='pine_tree_01_c_LOD2', leaf=['twig'], n=(560, 200, 56), trunk=(3800, 800, 110), tone=(1, 1, 1), share='pine_a'),
-  'pine_s': dict(f='pine_sapling_medium', o='pine_sapling_medium_b_LOD2', leaf=['twig'], n=(400, 150, 42), trunk=(2200, 500, 80), tone=(1, 1, 1), share='pine_a'),
-  'broad':  dict(sink=.30, f='jacaranda_tree', o='jacaranda_tree_LOD1', leaf=['leaves'], n=(620, 220, 60), trunk=(6500, 1500, 220), k=.62),
-  'ficus1': dict(f='island_tree_01', o='island_tree_01_LOD1', leaf=['leaves'], n=(720, 260, 70), trunk=(5000, 1100, 160)),
-  'ficus2': dict(f='island_tree_02', o='island_tree_02_LOD1', leaf=['leaves'], n=(660, 240, 64), trunk=(5000, 1100, 160), share='ficus1'),
-  'ficus3': dict(f='island_tree_03', o='island_tree_03_LOD1', leaf=['leaves'], n=(620, 220, 60), trunk=(5000, 1100, 160), share='ficus1'),
-  'small':  dict(f='tree_small_02', o='tree_small_02_LOD1', leaf=['leaves'], n=(480, 180, 48), trunk=(3200, 700, 110)),
+  'pine_a': dict(sink=.24, f='pine_tree_01', o='pine_tree_01_a_LOD2', leaf=['twig'], n=(620, 250, 80), trunk=(4200, 900, 120), tone=(1, 1, 1)),
+  'pine_c': dict(sink=.24, f='pine_tree_01', o='pine_tree_01_c_LOD2', leaf=['twig'], n=(560, 230, 74), trunk=(3800, 800, 110), tone=(1, 1, 1), share='pine_a'),
+  'pine_s': dict(f='pine_sapling_medium', o='pine_sapling_medium_b_LOD2', leaf=['twig'], n=(400, 170, 56), trunk=(2200, 500, 80), tone=(1, 1, 1), share='pine_a'),
+  'broad':  dict(sink=.30, f='jacaranda_tree', o='jacaranda_tree_LOD1', leaf=['leaves'], n=(620, 250, 80), trunk=(6500, 1500, 220), k=.62),
+  'ficus1': dict(f='island_tree_01', o='island_tree_01_LOD1', leaf=['leaves'], n=(720, 290, 92), trunk=(5000, 1100, 160)),
+  'ficus2': dict(f='island_tree_02', o='island_tree_02_LOD1', leaf=['leaves'], n=(660, 270, 84), trunk=(5000, 1100, 160), share='ficus1'),
+  'ficus3': dict(f='island_tree_03', o='island_tree_03_LOD1', leaf=['leaves'], n=(620, 250, 80), trunk=(5000, 1100, 160), share='ficus1'),
+  'small':  dict(f='tree_small_02', o='tree_small_02_LOD1', leaf=['leaves'], n=(480, 210, 64), trunk=(3200, 700, 110)),
   'bush_a': dict(f='searsia_lucida', o='searsia_lucida_b_LOD1', leaf=['leaves'], n=(150, 60, 18), trunk=(900, 260, 40)),
   'bush_b': dict(f='searsia_lucida', o='searsia_lucida_e_LOD1', leaf=['leaves'], n=(70, 30, 10), trunk=(420, 120, 0), share='bush_a'),
 }
@@ -70,7 +70,7 @@ def images(mat):  # tìm ảnh màu, độ trong, pháp tuyến của vật li�
     r = {}
     for n in mat.node_tree.nodes:
         if n.type == 'TEX_IMAGE' and n.image:
-            f = os.path.basename(n.image.filepath).lower(); k = 'alpha' if 'alpha' in f else 'nor' if 'nor' in f else 'rough' if 'rough' in f else 'color' if 'diff' in f else None
+            f = os.path.basename(n.image.filepath).lower(); k = 'alpha' if 'alpha' in f or 'opacity' in f else 'nor' if '_nor' in f else 'rough' if 'rough' in f else 'color' if 'diff' in f or '_col' in f else None
             if k: r[k] = n.image
     return r
 
@@ -92,6 +92,7 @@ def flat(mat, mode, ao=0.):  # vật liệu phẳng chỉ xuất dữ liệu: m�
     return m
 
 MESH_ONLY = os.environ.get('MESH_ONLY')  # chỉ dựng lại lưới, giữ ảnh đã chụp
+SKIP_IMP = os.environ.get('SKIP_IMP')    # giữ ảnh nhìn xa đã chụp
 def shoot(o, src, frame, w, h, W, H, path, spp=24, ao=.35):
     """frame: (tâm, trục ngang, trục đứng, hướng nhìn ra ngoài). Xuất <path>_a.png (màu) và <path>_n.png (pháp tuyến)."""
     if MESH_ONLY: return
@@ -142,23 +143,58 @@ def trunk(T, n):
         if len(t.p) <= n * 1.25 or keep <= 1: return t
         keep = max(1, int(keep * .6))
 
+def clean(t, lim):  # bỏ các tam giác hỏng do giảm lưới: bề ngang lớn hơn hẳn thân cây
+    e = np.linalg.norm(t.p - np.roll(t.p, 1, axis=1), axis=2); w = 2 * t.area / np.maximum(e.max(1), 1e-6); return t.pick(w < min(lim, max(.22, 4 * float(np.percentile(w, 99)))))
+
+def skeleton(T, n, H, sides=5):
+    """Thân cho mức xa: cắt thân thành từng lát theo chiều cao, mỗi lát tách thành các cành, nối lại bằng ống 5 cạnh. Gọn và không bị nhọn đầu như giảm lưới."""
+    q = T.p.reshape(-1, 3); q = q[rng.choice(len(q), min(len(q), 60000), replace=False)]; q = q[q[:, 2] > -.2]; m = 11; dz = H / m; lay = []
+    for i in range(m):
+        s = q[(q[:, 2] >= i * dz) & (q[:, 2] < (i + 1) * dz)]
+        if len(s) < 20: lay.append([]); continue
+        cell = max(.10, H * .012); g = np.floor(s[:, :2] / cell).astype(int); u, inv = np.unique(g, axis=0, return_inverse=True); inv = inv.reshape(-1); d = np.abs(u[:, None] - u[None]).max(2) <= 1; lab = connected_components(coo_matrix(d))[1][inv]; L = []
+        for k in range(lab.max() + 1):
+            c = s[lab == k]
+            if len(c) < 12: continue
+            o = c.mean(0); w = np.sqrt(np.maximum(np.linalg.eigvalsh(np.cov((c[:, :2] - o[:2]).T) + np.eye(2) * 1e-9), 0)); r = float(w[0] * 1.41)
+            if r > H * .0022: L.append((o, r))
+        lay.append(L)
+    if any(lay):  # lát cắt ở tán cao gộp cả chùm cành thành một khối to: chặn bán kính theo độ thuôn của thân
+        r0 = max(r for _, r in next(L for L in lay if L)); lay = [[(o, min(r, r0 * max(.14, 1 - .95 * (i + .5) / m))) for o, r in L] for i, L in enumerate(lay)]
+    F = []
+    for a, b in zip(lay[:-1], lay[1:]):
+        for o, r in b:
+            if not a: continue
+            j = min(range(len(a)), key=lambda j: np.linalg.norm(a[j][0] - o))
+            if np.linalg.norm(a[j][0] - o) < dz * 2.1: F.append((a[j][0], max(a[j][1], r), o, r))
+    F.sort(key=lambda f: -(f[1] + f[3])); F = F[:max(3, n // (sides * 2))]; P_, U_, N_ = [], [], []
+    if lay[0]: o, r = max(lay[0], key=lambda c: c[1]); F.append((o * [1, 1, 0] + [0, 0, -.25], r * 1.12, o, r))
+    for p0, r0, p1, r1 in F:
+        for i in range(sides):
+            a, b = i / sides * 2 * math.pi, (i + 1) / sides * 2 * math.pi; d0, d1 = np.array([math.cos(a), math.sin(a), 0]), np.array([math.cos(b), math.sin(b), 0]); V = [p0 + d0 * r0, p0 + d1 * r0, p1 + d1 * r1, p1 + d0 * r1]; U = [(i / sides, p0[2] / 1.4), ((i + 1) / sides, p0[2] / 1.4), ((i + 1) / sides, p1[2] / 1.4), (i / sides, p1[2] / 1.4)]; N = [d0, d1, d1, d0]
+            for t in ((0, 1, 2), (0, 2, 3)): P_.append([V[j] for j in t]); U_.append([U[j] for j in t]); N_.append([N[j] for j in t])
+    t = object.__new__(Tris); t.p, t.uv, t.n = [np.array(x, np.float32) for x in (P_, U_, N_)]; mi = next((i for i, x in enumerate(T.mats) if 'branch' in x or x.endswith('_bark')), int(np.bincount(T.m).argmax())); t.m = np.full(len(t.p), mi, np.int32); t.mats = T.mats; return t
+
 def main(key, root, out):
     S = SPECS[key]; reset(); d = f"{root}/{S['f']}"; o = load(f"{d}/{next(x for x in os.listdir(d) if x.endswith('.blend'))}", S['o']); M = list(o.data.materials); any_ = next(m for m in M if m); T = Tris(o); T.mats = [x or any_.name for x in T.mats]; process(key, S, T, [m or any_ for m in M], out)
 
 def process(key, S, A, mats, out):
     os.makedirs(f'{out}/{key}', exist_ok=True); K = S.get('k', 1); isL = np.array([any(q in x for q in S['leaf']) for x in A.mats])[A.m]
     c0 = A.p[~isL].reshape(-1, 3); base = c0[c0[:, 2] < c0[:, 2].min() + .3]; A.p -= [*base[:, :2].mean(0), A.p[..., 2].min() + S.get('sink', .10)]; A.c = A.p.mean(1); dead = np.array(['dead' in x for x in A.mats])[A.m]; L, T = A.pick(isL), A.pick(~isL & ~dead); print(key, 'lá', len(L.p), 'thân', len(T.p), 'cao', round(float(A.p[..., 2].max() * K), 2), flush=True)
-    src = [dict(color=flat(m, 'color', .35), normal=flat(m, 'normal')) for m in mats]; meta = dict(key=key, mats=A.mats, tone=S.get('tone', (1, 1, 1)), img={m.name: {**{k: os.path.basename(v.filepath) for k, v in images(m).items()}, **({'_dir': os.path.dirname(next(iter(images(m).values())).filepath)} if images(m) else {})} for m in mats}, k=K, share=S.get('share'))
+    src = [dict(color=flat(m, 'color', .35), normal=flat(m, 'normal')) for m in mats]; TL = S.get('tl', (3, 1)); meta = dict(key=key, ntile=2 * sum(TL), nt0=2 * TL[0], mats=A.mats, tone=S.get('tone', (1, 1, 1)), img={m.name: {**{k: os.path.basename(v.filepath) for k, v in images(m).items()}, **({'_dir': os.path.dirname(next(iter(images(m).values())).filepath)} if images(m) else {})} for m in mats}, k=K, share=S.get('share'))
     size = np.ptp(L.p.reshape(-1, 3), 0); grid = density(L, float(size.max()) / 26); C = [cluster(L, n) for n in S['n']]; cen = L.c.mean(0); R = np.linalg.norm(L.c - cen, axis=1).max(); res = {}
-    if not S.get('share'):  # ảnh thẻ: chọn 3 chùm có cỡ gần trung vị, mỗi chùm chụp hai mặt
-        sz = np.array([c[2][0] * c[2][1] for c in C[0]]); dens = np.array([L.area[(np.abs((L.c - c[0]) @ c[1].T) < c[2]).all(1)].sum() / (c[2][0] * c[2][1] * 4) for c in C[0]]); score = np.abs(np.log(sz / np.median(sz))) - .9 * np.minimum(dens / np.median(dens), 2); ex = np.argsort(score)[:9][::3]; meta['tiles'] = []
-        for q, i in enumerate(ex):
-            c, vt, h = C[0][i]; ob, F = exemplar(A, isL, c, vt, h)
-            for v, (a, b) in enumerate(((0, 1), (0, 2))): x, y = vt[a], vt[b]; ob = mesh(F[v], 'ex', [s['color'] for s in src]); shoot(ob, src, (c, x, y, np.cross(x, y)), h[a] * 2 * PAD, h[b] * 2 * PAD, 512, 512, f'{out}/{key}/tile{q * 2 + v}', 32, .25); bpy.data.objects.remove(ob); meta['tiles'].append(dict(w=float(h[a] * 2 * PAD * K), h=float(h[b] * 2 * PAD * K)))
+    if not S.get('share'):  # ảnh thẻ: 3 chùm nhỏ cho mức gần (lớp 0-5), 2 chùm lớn cho mức xa (lớp 6-9); mỗi chùm chụp hai mặt. Bỏ cành to vì cành đã có lưới riêng
+        meta['tiles'] = []; thin = isL | np.array([('branch' in x or 'twig' in x) for x in A.mats])[A.m]; A2 = A.pick(thin); L2 = isL[thin]
+        for lv, ne in enumerate(TL):
+            sz = np.array([c[2][0] * c[2][1] for c in C[lv]]); asp = np.array([max(c[2][0], c[2][1]) / max(min(c[2][0], c[2][1]), 1e-3) for c in C[lv]]); dens = np.array([L.area[(np.abs((L.c - c[0]) @ c[1].T) < c[2]).all(1)].sum() / (c[2][0] * c[2][1] * 4) for c in C[lv]]); score = np.abs(np.log(sz / np.median(sz))) + .8 * np.maximum(asp - 1.35, 0) - .9 * np.minimum(dens / np.median(dens), 2); ex = np.argsort(score)[:ne * 3][::3]
+            for i in ex:
+                c, vt, h = C[lv][i]; ob, F = exemplar(A2, L2, c, vt, h)
+                for v, (a, b) in enumerate(((0, 1), (0, 2))): x, y = vt[a], vt[b]; ob = mesh(F[v], 'ex', [s['color'] for s in src]); shoot(ob, src, (c, x, y, np.cross(x, y)), h[a] * 2 * PAD, h[b] * 2 * PAD, 512, 512, f"{out}/{key}/tile{len(meta['tiles'])}", 32, .25 if lv == 0 else .4); bpy.data.objects.remove(ob); meta['tiles'].append(dict(w=float(h[a] * 2 * PAD * K), h=float(h[b] * 2 * PAD * K)))
+    z_ = T.p.reshape(-1, 3); z_ = z_[(z_[:, 2] > .15) & (z_[:, 2] < 1.2)]; rr = np.percentile(np.linalg.norm(z_[:, :2] - np.median(z_[:, :2], 0), axis=1), [50, 90]) if len(z_) else (.2, .3); rb = max(.05, float(rr[0] * 1.35)) if rr[1] > rr[0] * 3 else max(.12, float(rr[1]))  # cây non có cành sát đất: lấy trung vị, nếu không cành sẽ bị tính là thân
     for lod, cl in enumerate(C):  # lưới thẻ lá
         P, U, N, X = [], [], [], []
         for i, (c, vt, h) in enumerate(cl):
-            var = int(rng.integers(3)); fx, fy = rng.choice([-1, 1], 2); grow = PAD * [1.0, 1.10, 1.22][lod]; o_ = c - cen; o_ = o_ / max(1e-3, np.linalg.norm(o_))
+            var = int(rng.integers(TL[0])) if lod == 0 else TL[0] + int(rng.integers(TL[1])); fx, fy = rng.choice([-1, 1], 2); grow = PAD * [1.0, 1.04, 1.18][lod]; o_ = c - cen; o_ = o_ / max(1e-3, np.linalg.norm(o_))
             t_ = rng.normal(0, .38, 3); K_ = np.array([[0, -t_[2], t_[1]], [t_[2], 0, -t_[0]], [-t_[1], t_[0], 0]]); q_, _ = np.linalg.qr(np.eye(3) + K_); q_ *= np.sign(np.diag(q_)); vt = vt @ q_.T  # xoay lệch để thẻ không xếp hàng
             for a, b, z, tile in (((0, 1, 2, 0), (0, 2, 1, 1), (1, 2, 0, 1)) if lod < 2 else ((0, 1, 2, 0), (0, 2, 1, 1))):
                 x, y = vt[a] * h[a] * grow, vt[b] * h[b] * grow; nz = np.cross(vt[a], vt[b]); nz = nz if nz @ (o_ + [0, 0, .5]) > 0 else -nz
@@ -166,10 +202,10 @@ def process(key, S, A, mats, out):
                 q = [(-1, -1), (0, -1), (1, -1), (-1, 1), (0, 1), (1, 1)] if lod == 0 else [(-1, -1), (1, -1), (-1, 1), (1, 1)]; vs = [c + x * s + y * t - bend * (abs(s) if lod == 0 else 0) + (bend * .5 if lod == 0 else 0) for s, t in q]; us = [(.5 + .5 * s * fx, .5 + .5 * t * fy) for s, t in q]; ns = [(lambda v: v / np.linalg.norm(v))(o_ * .75 + (v - c) / max(h) * .55 + nz * .35 + [0, 0, .22]) for v in vs]; F = [(0, 1, 4), (0, 4, 3), (1, 2, 5), (1, 5, 4)] if lod == 0 else [(0, 1, 3), (0, 3, 2)]
                 for f in F: P.append([vs[j] for j in f]); U.append([us[j] for j in f]); N.append([ns[j] for j in f]); X.append((var * 2 + tile, i))
         P, U, N, X = np.array(P, np.float32), np.array(U, np.float32), np.array(N, np.float32), np.array(X); oc = occl(P.reshape(-1, 3), grid).reshape(-1, 3); nt = S['trunk'][lod]; res[f'lp{lod}'], res[f'lu{lod}'], res[f'ln{lod}'], res[f'lx{lod}'], res[f'lo{lod}'] = P * K, U, N, X, oc
-        if nt: t = trunk(T, nt); res[f'tp{lod}'], res[f'tu{lod}'], res[f'tn{lod}'], res[f'tm{lod}'], res[f'to{lod}'] = t.p * K, t.uv, t.n, t.m, occl(t.p.reshape(-1, 3), grid, .30).reshape(-1, 3)
+        if nt: t = skeleton(T, nt, float(T.p[..., 2].max())) if lod == 2 else clean(trunk(T, nt), rb * (1.05 if lod == 0 else 1.3)); res[f'tp{lod}'], res[f'tu{lod}'], res[f'tn{lod}'], res[f'tm{lod}'], res[f'to{lod}'] = t.p * K, t.uv, t.n, t.m, occl(t.p.reshape(-1, 3), grid, .30).reshape(-1, 3)
         print(' mức', lod, 'thẻ', len(P), 'thân', len(res.get(f'tp{lod}', [])), 'độ thoáng', round(float(oc.mean()), 2), flush=True)
     full = mesh(A, 'full', [s['color'] for s in src]); Z = float(A.p[..., 2].max()); r = float(np.percentile(np.linalg.norm(A.p.reshape(-1, 3)[:, :2], axis=1), 99.8)) * 1.02; meta.update(H=Z * K, R=r * K)
-    for v in range(8): a = v / 8 * 2 * math.pi; z = np.array((math.cos(a), math.sin(a), .12)); z /= np.linalg.norm(z); x = np.array((-math.sin(a), math.cos(a), 0)); y = np.cross(z, x); shoot(full, src, (np.array((0, 0, Z / 2)), x, y, z), r * 2, Z, 256, 256, f'{out}/{key}/imp{v}', 24, .8)
+    for v in range(0 if SKIP_IMP else 8): a = v / 8 * 2 * math.pi; z = np.array((math.cos(a), math.sin(a), .12)); z /= np.linalg.norm(z); x = np.array((-math.sin(a), math.cos(a), 0)); y = np.cross(z, x); shoot(full, src, (np.array((0, 0, Z / 2)), x, y, z), r * 2, Z, 256, 256, f'{out}/{key}/imp{v}', 24, .8)
     np.savez_compressed(f'{out}/{key}/mesh.npz', **res); json.dump(meta, open(f'{out}/{key}/meta.json', 'w'), ensure_ascii=False); print(key, 'xong H', round(Z * K, 2), 'R', round(r * K, 2), flush=True)
 
 if __name__ == '__main__': main(*sys.argv[-3:])

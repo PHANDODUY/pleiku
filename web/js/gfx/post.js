@@ -26,16 +26,16 @@ export class Post {
       this.aoA = R(hw, hh, LDR); this.aoB = R(hw, hh, LDR); const S = [0, 1, 2, 3][q.ao], N = [0, 4, 5, 7][q.ao];
       this.pAO = mk(`varying vec2 vUv; ${VIEW} uniform vec2 uTx; uniform float uN,uRad,uPS; uniform vec3 uKV;
 vec3 nrm(vec2 q,vec3 P){ vec3 l=vp(q-vec2(uTx.x,0.)),r=vp(q+vec2(uTx.x,0.)),b=vp(q-vec2(0.,uTx.y)),t=vp(q+vec2(0.,uTx.y)); vec3 dx=abs(l.z-P.z)<abs(r.z-P.z)?P-l:r-P, dy=abs(b.z-P.z)<abs(t.z-P.z)?P-b:t-P; return normalize(cross(dx,dy)); }
-void main(){ vec3 P=vp(vUv); float D=-P.z; if(D>240.){ gl_FragColor=vec4(1.); return; } vec3 N=nrm(vUv,P),V=normalize(-P); P+=N*D*.0012; float n1=ign(gl_FragCoord.xy+5.588*uN), n2=fract(ign(gl_FragCoord.yx+17.3)+uN*.6180339);
+void main(){ vec3 P=vp(vUv); float D=-P.z; if(D>240.){ gl_FragColor=vec4(1.); return; } vec3 N=nrm(vUv,P),V=normalize(-P); float nv=max(dot(N,V),.05); P+=N*D*(.0012+.0022*(1.-nv)); float n1=ign(gl_FragCoord.xy+5.588*uN), n2=fract(ign(gl_FragCoord.yx+17.3)+uN*.6180339);
  float R=mix(uRad,uRad*3.2,smoothstep(8.,90.,D)), px=min(R*uPS/D,.22), vis=0.; 
  for(int s=0;s<${S};s++){ float ph=(float(s)+n1)*3.14159265/${S}.; vec2 om=vec2(cos(ph),sin(ph)); vec3 dv=vec3(om,0.), od=dv-dot(dv,V)*V, ax=normalize(cross(dv,V)), pN=N-ax*dot(N,ax); float pl=length(pN), cn=clamp(dot(pN,V)/max(pl,1e-4),-1.,1.), n=sign(dot(od,pN))*acos(cn), sn=sin(n);
-  for(int k=0;k<2;k++){ float sg=k==0?-1.:1., hc=cos(n+sg*1.5707963); for(int i=0;i<${N};i++){ float t=(float(i)+n2)/${N}.; t=t*t*.96+.04; vec2 q=vUv+om*sg*px*t*vec2(1.,uTx.y/uTx.x); if(q.x<0.||q.y<0.||q.x>1.||q.y>1.) break; vec3 S=vp(q)-P; float l=length(S), w=clamp(2.-2.*l/R,0.,1.); hc=max(hc,mix(cos(n+sg*1.5707963),dot(S/l,V),w)); }
+  for(int k=0;k<2;k++){ float sg=k==0?-1.:1., hc=cos(n+sg*1.5707963); for(int i=0;i<${N};i++){ float t=(float(i)+n2)/${N}.; t=t*t*.96+.04; vec2 q=vUv+om*sg*px*t*vec2(1.,uTx.y/uTx.x); if(q.x<0.||q.y<0.||q.x>1.||q.y>1.) break; vec3 S=vp(q)-P; float l=length(S), w=clamp(2.-2.*l/R,0.,1.); hc=max(hc,mix(cos(n+sg*1.5707963),dot(S/l,V)-.045*(1.-nv)*(1.-nv),w)); }
    float hh=sg*acos(clamp(hc,-1.,1.)); hh=n+clamp(hh-n,-1.5707963,1.5707963); vis+=pl*(cn+2.*hh*sn-cos(2.*hh-n))*.25; } }
  vis=clamp(vis/${S}.,0.,1.); 
  // bóng tiếp xúc: dò ngắn về phía mặt trời
- float cs=1.; if(D<55.&&dot(N,uKV)>0.){ float L=.07+D*.011, st=L/9.; vec3 p=P+N*D*.0016; for(int i=1;i<=9;i++){ vec3 s=p+uKV*st*(float(i)-.7*n2); vec2 q=(s.xy/(uPj.xy*-s.z)-uPk.xy)*.5+.5; if(q.x<0.||q.y<0.||q.x>1.||q.y>1.) break; float g=vz(q)-s.z; if(g>.004+D*.0011&&g<.06+D*.018){ cs=float(i-1)/9.*.55; break; } } cs=mix(cs,1.,smoothstep(28.,55.,D)); }
+ float cs=1.; if(D<55.&&dot(N,uKV)>0.){ float L=.07+D*.011, st=L/9.; vec3 p=P+N*D*.0016; for(int i=1;i<=9;i++){ vec3 s=p+uKV*st*(float(i)-.7*n2); vec2 q=(s.xy/(uPj.xy*-s.z)-uPk.xy)*.5+.5; if(q.x<0.||q.y<0.||q.x>1.||q.y>1.) break; float g=vz(q)-s.z; if(g>.004+D*.00042/nv&&g<.06+D*.018){ cs=float(i-1)/9.*.55; break; } } cs=mix(cs,1.,smoothstep(28.,55.,D)); }
  gl_FragColor=vec4(mix(vis,1.,smoothstep(150.,240.,D)),cs,0.,1.); }`, { ...this.u, uTx: { value: new T.Vector2(1 / w, 1 / h) }, uN: { value: 0 }, uRad: { value: 1.15 }, uPS: { value: 1 }, uKV: G.uKeyV });
-      this.pBl = mk(`varying vec2 vUv; ${VIEW} uniform sampler2D uA; uniform vec2 uDr; void main(){ float z=vz(vUv), ws=1.; vec4 s=textureLod(uA,vUv,0.); for(int i=-${q.ao > 2 ? 2 : 3};i<=${q.ao > 2 ? 2 : 3};i++){ if(i==0) continue; vec2 q=vUv+uDr*float(i); float w=exp(-float(i*i)*.16-abs(vz(q)-z)/(.05-z*.012)*3.); s+=textureLod(uA,q,0.)*w; ws+=w; } gl_FragColor=s/ws; }`, { ...this.u, uA: { value: null }, uDr: { value: new T.Vector2() } });
+      this.pBl = mk(`varying vec2 vUv; ${VIEW} uniform sampler2D uA; uniform vec2 uDr; void main(){ float z=vz(vUv), ws=1., zl=z-vz(vUv-uDr), zr=vz(vUv+uDr)-z, sl=abs(zl)<abs(zr)?zl:zr; vec4 s=textureLod(uA,vUv,0.); for(int i=-${q.ao > 2 ? 3 : 4};i<=${q.ao > 2 ? 3 : 4};i++){ if(i==0) continue; vec2 q=vUv+uDr*float(i); float w=exp(-float(i*i)*.075-abs(vz(q)-z-sl*float(i))/(.05-z*.012)*3.); /* so với mặt phẳng kéo dài chứ không so độ sâu thô, để mặt đường nhìn xiên vẫn được làm mịn */ s+=textureLod(uA,q,0.)*w; ws+=w; } gl_FragColor=s/ws; }`, { ...this.u, uA: { value: null }, uDr: { value: new T.Vector2() } });
     }
     if (q.vol) {
       this.vol = R(hw, hh, HALF); this.volB = R(hw, hh, HALF); const N = q.vol > 1 ? 26 : 14;
@@ -88,7 +88,7 @@ void main(){ vec3 e=px(vUv); if(uSh>0.){ vec3 b=textureLod(uC,vUv-vec2(0.,uT.y),
     { const d = this.pDn, n = q.bloom ? 6 : 4; let s = src, sw = w, sh = h; for (let i = 0; i < n; i++) { d.u.uC.value = s; d.u.uT.value.set(1 / sw, 1 / sh); d.u.uF.value = i ? 0 : ex; d.draw(r, this.bl[i]); s = this.bl[i].texture; sw = this.bl[i].width; sh = this.bl[i].height; } }
     const e = this.pEx.u; e.uP.value = this.exp[this.ei].texture; e.uBase.value = ex; e.uK.value = this.first > 0 ? 1 : 1 - Math.exp(-dt * 1.1); this.ei ^= 1; this.pEx.draw(r, this.exp[this.ei]); if (this.first > 0) this.first--;
     if (q.bloom) { const p = this.pUp; for (let i = 5; i > 0; i--) { p.u.uC.value = this.bl[i].texture; p.u.uT.value.set(1 / this.bl[i].width, 1 / this.bl[i].height); p.u.uW.value = 1; p.draw(r, this.bl[i - 1]); } }
-    const f = this.pFin.u; f.uC.value = src; f.uE.value = this.exp[this.ei].texture; f.uEx.value = ex; f.uN.value = nf; this.pFin.draw(r, this.two ? this.ldr : null); if (this.two) this.pOut.draw(r, null); r.info.autoReset = true;
+    const f = this.pFin.u; f.uC.value = src; f.uE.value = this.exp[this.ei].texture; f.uEx.value = ex; if (env.wb && f.uWb) f.uWb.value.set(...env.wb); f.uN.value = nf; this.pFin.draw(r, this.two ? this.ldr : null); if (this.two) this.pOut.draw(r, null); r.info.autoReset = true;
   }
   reset() { this.first = 6; }
 }
