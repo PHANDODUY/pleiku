@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Kiểm tra game khởi động và vẽ được hình: console, shader, mạng, khung hình không rỗng.
 //   node tests/smoke.cjs [--q=medium] [--root=<thư mục web>] [--block=<biểu thức chính quy>]
+// Cần trang ?dev nên chỉ chạy trên web/. Bản phát hành (tools/cache/release) không có trang này: kiểm tra bằng play.cjs và landmark.cjs.
 // --block chặn các tệp khớp mẫu để kiểm tra khả năng chịu lỗi: game vẫn phải khởi động và vẽ được.
 const { open, arg } = require('./lib.cjs');
 (async () => {
