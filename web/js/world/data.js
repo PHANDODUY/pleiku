@@ -1,4 +1,5 @@
 // Đọc world.bin (do gis/04_export_web.py tạo). Tệp này chạy được cả trong Worker nên không dùng DOM hay three.js.
+import { patchWorld } from './patch.js';
 const TYPES = { i1: Int8Array, u1: Uint8Array, i2: Int16Array, u2: Uint16Array, i4: Int32Array, u4: Uint32Array };
 const WIDTH = { i1: 1, u1: 1, i2: 2, u2: 2, i4: 4, u4: 4 };
 
@@ -69,7 +70,7 @@ export async function parseWorld(u8) {
     if (w === 1) b.set(raw); else for (let p = 0, s = 0; p < w; p++) for (let i = 0; i < n; i++) b[i * w + p] = raw[s++];
     A[k] = new TYPES[t](b.buffer); A[k].shape = shape;
   }));
-  return new World(head, A);
+  return patchWorld(new World(head, A));
 }
 
 export const CLS = { TRUNK: 0, PRIMARY: 1, SECONDARY: 2, TERTIARY: 3, RESIDENTIAL: 4, UNCLASSIFIED: 5, SERVICE: 6, TRACK: 7, PATH: 8 };

@@ -39,6 +39,7 @@ export function surfaceAt(W, x, z, out) {
     else if (W.em[out.e] > 0 && out.u < 0 && best < W.em[out.e] / 2) { out.kind = SURF.MEDIAN; out.y = y + .2; }
     else if (best < sw) { out.kind = SURF.WALK; out.y = y + .19; } else if (br && best < 1.2) out.y = y + .2;
   }
+  if (W.deck) { const y = W.deck(x, z); if (y > out.y) { out.y = y; if (out.kind === SURF.GRASS) out.kind = SURF.WALK; } }   // sân, bậc, thềm của địa danh
   return out;
 }
 // mặt cầu: nối thẳng cao độ hai đầu cầu, không thấp hơn mặt đất
@@ -55,7 +56,7 @@ export function route(W, from, to, { foot = false, max = 60000 } = {}) {
   while (heap.length && it++ < max) {
     const v = pop(); if (v === to) break;
     for (let q = W.nptr[v]; q < W.nptr[v + 1]; q++) {
-      const h = W.nadj[q], e = h >> 1, rev = h & 1; if (!foot && ((W.ef[e] & 1 && rev) || W.ec[e] === 8)) continue;
+      const h = W.nadj[q], e = h >> 1, rev = h & 1; if (!foot && ((W.ef[e] & 1 && rev) || W.ec[e] === 8 || W.closed && W.closed.has(e))) continue;
       const w = rev ? W.ea[e] : W.eb[e], c = g[v] + W.elen[e] / (foot ? 1.4 : SPD[W.ec[e]]) + (foot ? 0 : W.isSignal[w] ? 6 : 1); if (c < g[w]) { g[w] = c; prev[w] = h; push(w, c + Math.hypot(W.nodeX[w] - hx, W.nodeZ[w] - hz) / (foot ? 1.4 : 17)); }
     }
   }
