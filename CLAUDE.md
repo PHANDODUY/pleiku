@@ -100,6 +100,15 @@ Giờ Việt Nam, ngày 24/12/2026. Phần trong ngoặc kép là nguyên văn.
 8. 15:15: "duyno, ròm, tienno là học THPT Chuyên Hùng Vương nha, Duccong học THPT Pleiku". Bốn nhân vật vẫn là người trưởng thành như yêu cầu gốc, nên trong truyện họ là cựu học sinh của hai trường này.
 9. 15:20: "nhớ reasearch các địa điểm đó và làm y hệt details nhé. Thêm V7 coffee, Uories Coffee, Lalaland,... Net bảo an hồi xưa, cyber game,....". Dùng tên thật cho các quán người dùng nêu; chữ biển hiệu tự vẽ, không chép logo.
 
+10. Sau 15:30: "ê đồ họa như này chưa ổn, đẹp và thật hơn nữa đi nha".
+11. Ngay sau đó, bản yêu cầu nâng cấp toàn diện đồ họa, nguyên văn ở `docs/YEU_CAU_DO_HOA.md`. **Đọc tệp này trước khi làm bất cứ việc gì về hình ảnh.** Điểm chính:
+    - Tạm dừng gameplay mới, dồn 100% vào đồ họa. Giữ nguyên bản đồ, gameplay, nhân vật và chức năng đang có.
+    - Mốc tham khảo: GTA V bản PC ở mức Very High.
+    - Phase 1 trước, trên khu mẫu 300 × 300 m quanh Quảng trường, rồi mới áp ra toàn bản đồ.
+    - Dùng vật liệu và mô hình thật có giấy phép (Poly Haven, ambientCG). Thiếu gì phải báo, không coi hình tạm là sản phẩm cuối.
+    - Bắt buộc chụp ảnh trước và sau ở 8 vị trí cố định (`docs/so_sanh/`).
+    - Mặc định vào game lúc 16:45. Có menu cài đặt đồ họa và bảng F3 chạy thật.
+
 ## 6. Nguyên văn yêu cầu gốc
 
 Người dùng gửi lúc 14:22 ngày 24/12/2026.

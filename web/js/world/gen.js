@@ -67,7 +67,7 @@ export class Gen {
           for (let j = 0; j <= m; j++) { const t = j / m, ix = bz2(ax, C[0], bx, t), iz = bz2(az, C[1], bz, t), qx = bz2(ox1, O[0], ox2, t), qz = bz2(oz1, O[1], oz2, t), l = Math.hypot(qx - ix, qz - iz) || 1, ux = (qx - ix) / l, uz = (qz - iz) / l, g = (x, z, dy, k2, u) => R.v(x - ox, H(x, z) + dy, z - oz, u, 1000 + j, 4, 0, 0, 0, k2, .5), r = [g(ix, iz, .05, RK.CURB, 0), g(ix + ux * .16, iz + uz * .16, .19, RK.CURB, 1), g(ix + ux * .16, iz + uz * .16, .19, RK.WALK, .16), g(qx, qz, .19, RK.WALK, l), g(qx, qz, -.25, RK.CURB, 1)]; if (pr) { R.q(pr[0], pr[1], r[1], r[0]); R.q(pr[2], pr[3], r[3], r[2]); R.q(pr[3], pr[4], r[4], r[3]); } pr = r; }
         }
       }
-      for (let i = 0; i < ring.length; i++) R.i.push(cv, ring[i], ring[(i + 1) % ring.length]);
+      for (let i = 0; i < ring.length; i++) R.i.push(cv, ring[(i + 1) % ring.length], ring[i]);
     }
     return R.done();
   }
@@ -98,7 +98,7 @@ export class Gen {
       for (let k = 0; k < n; k++) {
         const sd = seed + k * 7919, r = hash(sd, 5), s = -w / 2 + lw * (k + .5), main = cl <= 3 || (cl === 4 && r < .22), T = k === (n >> 1) ? t : main ? (hash(sd, 8) < .62 ? 1 + (hash(sd, 9) * 13 | 0) : 0) : 0, F = clamp(fl + (n > 1 ? (r < .25 ? 1 : r > .8 ? -1 : 0) : 0), 1, 7), dd = Math.min(d, n > 1 ? 22 : 40);
         place(s, lw, (f, lo) => {
-          if (F === 1 && !(row && cl <= 3)) cottage(B, f, lw, dd, T, sd, lo, street, Q); else if (F <= 2 && n === 1 && w > 8 && !T) villa(B, f, lw, dd, F, sd, lo, street); else tube(B, f, lw, dd, F, T, sd, lo, street, Q);
+          if (F === 1 && !(row && cl <= 3)) cottage(B, f, lw, dd, T, sd, lo, street, Q); else if (F <= 2 && n === 1 && w > 8 && !T) villa(B, f, lw, dd, F, sd, lo, street); else tube(B, f, lw, dd, F, T, sd, lo, street, Q, (k === 0 ? 1 : 0) | (k === n - 1 ? 2 : 0));
         });
       }
     }
