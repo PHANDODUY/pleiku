@@ -1,0 +1,6 @@
+# dữ liệu gốc tải về (142 MB, có tệp vượt giới hạn 100 MB của GitHub); tải lại bằng gis/01 và gis/02
+gis/raw/
+__pycache__/
+node_modules/
+.DS_Store
+tests/out/
