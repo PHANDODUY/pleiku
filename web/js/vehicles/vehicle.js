@@ -40,6 +40,8 @@ export class Vehicle {
     if (this.rider) { this.rider.root.visible = d < 90; if (d < 90) { this.rider.setLod(d * k < 9 ? 0 : d * k < 28 ? 1 : 2); this.drivePose(dt, -b.steer * (S.kind === 'car' ? .9 : 0) + (b.lean || 0) * -.35); } }
     if (on && (this.tDash -= dt) < 0 && d < 9) { this.tDash = .12; this.dash.draw(b.kmh, b.fuel, b.drive.rpm / S.drive.rpmP, 1); }
   }
+  // xe đang đậu: không tính vật lý, chỉ chân chống, cửa và người ngồi (nếu có)
+  rest(dt, cam) { const d = cam.position.distanceTo(this.root.position); if (this.P.chong) this.goal.chong = 1; for (const k in this.goal) if (this.open[k] !== this.goal[k]) { const e = this.goal[k] - this.open[k]; this.open[k] = Math.abs(e) < .004 ? this.goal[k] : this.open[k] + Math.sign(e) * Math.min(Math.abs(e), dt * (k === 'chong' ? 3.2 : 1.7)); } this.pose(dt); this.m.setLod(d < 14 ? 0 : d < 50 ? 1 : 2); this.m.lights({ drl: 0, dash: 0 }); this.m.u.uDirt.value = .04 + .96 * this.b.dirt; if (this.rider) { this.t += dt; this.rider.root.visible = d < 90; this.rider.setLod(d < 9 ? 0 : d < 28 ? 1 : 2); if (d < 90) this.drivePose(dt); } }
   pose(dt) {
     const b = this.b, S = this.S, P = this.P, r = this.root, h = S.h0, W = b.wheels; r.position.set(b.x, b.y - h, b.z); if (S.kind === 'bike') {
       const park = this.open.chong || 0; r.rotation.set(b.pitch, b.yaw, -b.lean + park * .13); P.lai.quaternion.setFromAxisAngle(this.ax, b.bar + park * .42); P.phuoc.position.copy(P.phuoc.userData.home).addScaledVector(this.ax, Math.max(-.02, Math.min(.085, W[0].c + .018))); const arm = -(P.banh_sau.userData.rest.z - P.gap.userData.rest.z), a = Math.asin(Math.max(-.3, Math.min(.3, (W[1].c + .012) / arm))); P.gap.rotation.x = a; const s = P.giam_xoc; if (s) { const y0 = .295, y1 = y0 - Math.sin(a) * arm * .95; s.scale.y = Math.max(.6, y1 / y0); } P.banh_truoc.rotation.x = W[0].spin; P.banh_sau.rotation.x = W[1].spin; if (P.chong) P.chong.rotation.x = -(1 - park) * 1.55; if (P.yen) P.yen.rotation.x = -(this.open.yen || 0) * 1.0;
@@ -49,7 +51,7 @@ export class Vehicle {
     }
   }
   // người lái ngồi theo xe: tay bám tay nắm đang xoay, người nghiêng nhẹ ngược với xe
-  seat(actor) { if (this.rider && this.rider !== actor) this.rider.root.removeFromParent(); this.rider = actor; if (!actor) return; this.root.add(actor.root); actor.root.position.set(0, 0, 0); actor.root.rotation.set(0, 0, 0); actor.u.uHel.value = this.S.kind === 'bike' ? 1 : 0; }
+  seat(actor) { if (this.rider && this.rider !== actor && this.rider.root.parent === this.root) this.rider.root.removeFromParent(); this.rider = actor; if (!actor) return; this.root.add(actor.root); actor.root.position.set(0, 0, 0); actor.root.rotation.set(0, 0, 0); actor.u.uHel.value = this.S.kind === 'bike' ? 1 : 0; }
   drivePose(dt, look = 0) {
     const a = this.rider, R = this.S.rider, b = this.b; if (!a || !R) return; this.lk = (this.lk || 0) + (look - (this.lk || 0)) * Math.min(1, dt * 6); const o = this.ro ||= { seat: R.seat, feet: R.feet, grip: [[0, 0, 0], [0, 0, 0]], wheel: R.wheel }; o.look = this.lk; if (this.S.kind === 'bike') { const L = this.P.lai; for (let i = 0; i < 2; i++) { TMP.set(...R.grip[i]).sub(L.userData.rest).applyQuaternion(L.quaternion).add(L.position); o.grip[i][0] = TMP.x; o.grip[i][1] = TMP.y; o.grip[i][2] = TMP.z; } o.sway = b.lean * .16; o.crouch = Math.min(1, Math.max(0, (b.speed - 16) / 16)); o.bump = Math.max(-.02, Math.min(.03, -b.vy * .02)); POSE.ride(a.rig, this.t, o); } else { o.steer = b.steer * 1.9; POSE.drive(a.rig, this.t, o); } a.apply();
   }

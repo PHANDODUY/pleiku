@@ -1,0 +1,30 @@
+// Người chơi đi bộ: đi, chạy, nhảy, trượt dọc tường, bước lên vỉa hè. Tốc độ và nhịp chân khớp nhau nên bàn chân không trượt trên đất.
+import { T } from '../gfx/shader.js';
+import { clamp, damp, wrapA, smooth } from '../core/util.js';
+import * as P from '../actors/poses.js';
+const V3 = T.Vector3, R = .27;
+export class Walker {
+  constructor(actor, G) { this.a = actor; this.G = G; this.p = new V3(); this.yaw = 0; this.v = 0; this.vy = 0; this.y = 0; this.ph = 0; this.t = 0; this.air = 0; this.gy = [0, 0]; this.ty = 0; this.st = 1; this.g = {}; this.acc = 0; }
+  place(x, z, yaw) { this.p.set(x, 0, z); this.yaw = yaw; this.v = this.vy = this.air = 0; this.y = this.p.y = this.G.ground(x, z, this.g).y; this.gy = [0, 0]; return this; }
+  // dir: hướng muốn đi (rad), k: mức cần 0..1, run: chạy, jump: nhảy
+  update(dt, dir, k, run, jump, cars) {
+    this.t += dt; const g = this.g, tired = this.st < .02, top = run && !tired ? 5.6 : 1.55, want = k > .12 ? top * (run ? 1 : Math.min(1, k * 1.05)) : 0, pv = this.v; this.v = damp(this.v, want, want > this.v ? (run ? 4.2 : 7) : 9, dt); if (this.v < .02 && !want) this.v = 0; this.acc = damp(this.acc, clamp((this.v - pv) / Math.max(dt, .001), -6, 6), 8, dt); this.st = clamp(this.st + dt * (run && this.v > 3 ? -.045 : .09), 0, 1);
+    if (k > .12) { const d = wrapA(dir - this.yaw); this.yaw = wrapA(this.yaw + d * (1 - Math.exp(-dt * (this.v > 3 ? 7 : 10)))); } const slope = 1, s = this.v * slope * dt, n = Math.max(1, Math.ceil(s / .12)); for (let i = 0; i < n; i++) { this.p.x += Math.sin(this.yaw) * s / n; this.p.z += Math.cos(this.yaw) * s / n; this.push(cars); }
+    const y = this.G.ground(this.p.x, this.p.z, g).y; this.surf = g.k; if (this.air) { this.vy -= 13 * dt; this.y += this.vy * dt; if (this.y <= y && this.vy < 0) { this.y = y; this.air = 0; this.vy = 0; this.land = .18; } } else { if (jump) { this.air = 1; this.vy = 4.3; } else if (this.y - y > .55) { this.air = 1; this.vy = 0; } else this.y = damp(this.y, y, 16, dt); } this.p.y = this.y; this.land = Math.max(0, (this.land || 0) - dt); this.ph = (this.ph + P.cadence(this.v) * dt) % 1; this.pose(dt);
+  }
+  push(cars) { const p = this.p, L = this.G.solids(p.x, p.z, 1.2); for (const o of L) { if (o.r !== undefined) { const dx = p.x - o.x, dz = p.z - o.z, d = Math.hypot(dx, dz), m = o.r + R; if (d < m && d > 1e-4) { p.x += dx / d * (m - d); p.z += dz / d * (m - d); } } else this.box(o, o.w + R, o.d + R); } for (const c of cars || []) { const b = c.b, S = c.S, w = (S.kind === 'car' ? .95 : .30) + R, l = (S.kind === 'car' ? 2.32 : .92) + R; if (Math.hypot(b.x - p.x, b.z - p.z) < 3.4) this.box({ x: b.x, z: b.z, c: Math.cos(b.yaw), s: -Math.sin(b.yaw) }, w, l); } }
+  box(o, w, d) { const p = this.p, dx = p.x - o.x, dz = p.z - o.z, a = dx * o.c + dz * o.s, b = -dx * o.s + dz * o.c; if (Math.abs(a) >= w || Math.abs(b) >= d) return; const u = w - Math.abs(a), v = d - Math.abs(b); let A = a, B = b; if (u < v) A = Math.sign(a || 1) * w; else B = Math.sign(b || 1) * d; p.x = o.x + A * o.c - B * o.s; p.z = o.z + A * o.s + B * o.c; }
+  pose(dt) { // cao độ đất dưới từng bàn chân
+    const r = this.a.rig, G = this.G, c = Math.cos(this.yaw), s = Math.sin(this.yaw), q = this.g; for (let i = 0; i < 2; i++) { const x = (i ? -1 : 1) * .10, z = .05, h = this.air ? 0 : clamp(G.ground(this.p.x + x * c + z * s, this.p.z - x * s + z * c, q).y - this.y, -.22, .22); this.gy[i] = damp(this.gy[i], h, 14, dt); } const o = { v: this.v, ph: this.ph, gy: this.gy, acc: this.acc, look: this.look || 0 }; if (this.air) { o.air = smooth(-3, 3.2, this.vy) * .8 + .2; P.jump(r, this.t, o); } else P.gait(r, this.t, o); if (this.land) { r.root.y -= .10 * Math.sin(Math.min(1, this.land / .18) * Math.PI); } r.solve(); this.a.root.position.copy(this.p); this.a.root.rotation.set(0, this.yaw, 0);
+  }
+  apply() { this.a.apply(); }
+}
+// Lên xuống xe: trộn từ tư thế đứng cạnh xe sang tư thế ngồi trong khoảng một giây
+export class Transfer {
+  constructor(app, veh, walker, enter) { this.e = enter; this.v = veh; this.w = walker; this.t = 0; this.T = veh.S.kind === 'car' ? 1.5 : 1.05; const r = walker.a.rig, b = veh.b, car = veh.S.kind === 'car', sx = car ? 1.42 : .62, sz = car ? .22 : -.12; this.side = [sx, sz]; const c = Math.cos(b.yaw), s = Math.sin(b.yaw); this.out = new V3(b.x + sx * c + sz * s, 0, b.z - sx * s + sz * c); this.out.y = walker.G.ground(this.out.x, this.out.z, walker.g).y; this.yaw = b.yaw + (car ? -Math.PI / 2 : 0); if (enter) { this.from = r.keep(); this.p0 = walker.p.clone(); this.y0 = walker.yaw; } if (car) veh.toggle('cua_tt', 1); veh.seat(walker.a); veh.drivePose(0); this.sit = r.keep(); walker.a.root.removeFromParent(); app.V.scene.add(walker.a.root); if (!enter) { P.gait(r, 0, { v: 0, ph: 0, gy: [0, 0] }); this.stand = r.keep(); } }
+  // trả về true khi xong
+  update(dt) {
+    const v = this.v, w = this.w, a = w.a, r = a.rig; this.t += dt; const k = Math.min(1, this.t / this.T), e = this.e ? k : 1 - k, m = smooth(.18, .95, e); v.root.updateMatrixWorld(true); const S = this.e ? this.from : this.stand; r.mix(S, this.sit, m); r.root.y += Math.sin(m * Math.PI) * (v.S.kind === 'car' ? -.05 : .10); if (v.S.kind !== 'car') { const L = r.i.dui_p, q = Math.sin(smooth(.1, .9, m) * Math.PI); r.q[L].multiply(Q1.setFromEuler(E1.set(-q * .9, 0, -q * .55))); } r.solve(); const seat = T1.copy(v.root.position), p = a.root.position, st = this.e ? this.p0 : this.out, y0 = this.e ? this.y0 : this.yaw; p.lerpVectors(st, seat, smooth(0, .8, e)); a.root.quaternion.setFromEuler(E1.set(0, y0, 0)).slerp(v.root.quaternion, smooth(.1, .8, e)); a.u.uHel.value = v.S.kind === 'bike' && e > .55 ? 1 : 0; a.apply(); if (k < 1) return false; if (this.e) { a.root.removeFromParent(); v.seat(a); if (v.S.kind === 'car') v.toggle('cua_tt', 0); } else { v.seat(null); v.toggle('cua_tt', 0); a.u.uHel.value = 0; w.place(this.out.x, this.out.z, this.yaw); w.y = w.p.y; } return true;
+  }
+}
+const T1 = new V3(), E1 = new T.Euler(0, 0, 0, 'YXZ'), Q1 = new T.Quaternion();
