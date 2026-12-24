@@ -457,6 +457,7 @@ def main():
     meta = dict(x0=X0, x1=X1, z0=Z0, z1=Z1, hx0=HX0, hz0=HZ0, cellH=CH, cellC=CC, base=BASE, classes=CLS, streets=names, signals=nodes, signals_guess=guess, air=air, labels=labels, places=pub, areas=areas,
                 named={str(k): v for k, v in named.items()}, lon0=LON0, lat0=LAT0,
                 landmarks={k: dict(name=v[0], lon=v[1], lat=v[2], x=round(float(LM[k][0]), 1), z=round(float(LM[k][1]), 1), conf=v[3], src=v[4]) for k, v in LANDMARKS.items()},
+                venues={k: dict(name=v[0], x=v[1], z=v[2], addr=v[3], src=v[4]) for k, v in VENUES.items()},
                 lakes=[dict(name=L["name"], level=round(L["level"], 2), poly=np.array(L["poly"].exterior.coords).round(1).tolist()) for L in lakes])
     os.makedirs(OUT, exist_ok=True)
     json.dump(meta, open(f"{OUT}/world.json", "w"), ensure_ascii=False)

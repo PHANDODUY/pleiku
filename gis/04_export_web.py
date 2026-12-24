@@ -55,7 +55,7 @@ def main():
     A["bw"], A["bd"] = (np.clip(np.round(d[k] * 2), 5, 255).astype("u1")[o] for k in ("b_w", "b_d"))
     A["ba"] = (np.round(d["b_a"] / (2 * np.pi) * 65536).astype("i8") % 65536).astype("u2")[o]
     A["bf"] = d["b_f"].astype("u1")[o]; A["bt"] = (d["b_t"] + 16 * np.minimum(d["b_c"], 15)).astype("u1")[o]
-    meta = {k: m[k] for k in ("x0", "x1", "z0", "z1", "hx0", "hz0", "cellH", "cellC", "base", "streets", "labels", "places", "areas", "air", "landmarks", "lakes", "lon0", "lat0")}
+    meta = {k: m[k] for k in ("x0", "x1", "z0", "z1", "hx0", "hz0", "cellH", "cellC", "base", "streets", "labels", "places", "areas", "air", "landmarks", "venues", "lakes", "lon0", "lat0")}
     meta.update(chunk=CHUNK, nx=nx, nz=nz, named={str(int(inv[int(k)])): v for k, v in m["named"].items()}, signals=[int(new[i]) for i in m["signals"]], signals_guess=[int(new[i]) for i in m["signals_guess"]])
     b = pack(A, meta); os.makedirs(DST, exist_ok=True); open(f"{DST}/world.bin", "wb").write(b)
     # tự kiểm tra

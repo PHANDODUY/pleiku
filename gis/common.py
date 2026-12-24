@@ -40,8 +40,18 @@ LANDMARKS = {
     "chuyen_hung_vuong": ("THPT Chuyên Hùng Vương", 107.99953, 13.97599, "chắc chắn", "OSM: school"),
     "thpt_pleiku": ("THPT Pleiku", 108.01598, 13.99041, "chắc chắn", "Overture place: Trường THPT Pleiku"),
     "nui_da": ("Núi Đá", 107.97710, 13.97020, "cần xác minh", "Suy ra từ mô tả báo chí + đỉnh đồi hình nón 859 m trên DEM cạnh đường Nguyễn Văn Cừ"),
-    "doi_thong": ("Đồi Thông Diên Phú", 107.99900, 13.93050, "cần xác minh", "Chọn trong 3 đồi thông trùng tên; mảng rừng trên ảnh Sentinel-2 dọc đường Trường Sa"),
+    "doi_thong": ("Đồi Thông Diên Phú", 107.99632, 13.93272, "khá chắc", "Đo theo ảnh chụp Google Maps trong bài của MIA.vn, nắn bằng 3 điểm mốc"),
     "chu_dang_ya": ("Núi lửa Chư Đang Ya", 108.05441, 14.12954, "chắc chắn", "OSM: peak"),
     "glar": ("Đồi cỏ hồng Glar", 108.10300, 13.96200, "cần xác minh", "Mảng đồi cỏ khô lớn cạnh rừng thông trên ảnh Sentinel-2, giữa Đak Đoa và Glar"),
+}
+# Quán người dùng nêu tên. (tên, x, z, địa chỉ, nguồn vị trí)
+VENUES = {
+    "v7": ("V7 Coffee", -2095, 1451, "3/73 Nguyễn Thiếp", "Overture 0.99"),
+    "uories1": ("U-ories 1", -1207, 26, "70 Cao Bá Quát", "Overture 0.90"),
+    "uories2": ("U-ories 2", 278, 1, "86 Phan Đình Giót", "Overture 0.87"),
+    "lalaland": ("Tiệm cà phê La La Land", 1099, -1140, "147 Bùi Đình Túy", "Overture 0.93"),
+    "baoan": ("Bảo An Gaming", -423, -184, "76 Phan Đình Phùng", "Overture 0.92"),
+    "baoan_xua": ("Net Bảo An", -342, -234, "32A Lý Tự Trọng", "Overture 0.98"),
+    "cybercore": ("Cybercore Gia Lai", -1640, -650, "310 Lý Thái Tổ", "Nội suy theo số nhà"),
 }
 LM = {k: ll2g(v[1], v[2]) for k, v in LANDMARKS.items()}
