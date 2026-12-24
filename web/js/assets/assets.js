@@ -16,7 +16,9 @@ export class Assets {
   // Danh mục hỏng thì vẫn chạy: đường dẫn suy từ mã tài nguyên, chỉ thiếu thông tin dung lượng.
   async open() { try { this.man = JSON.parse(new TextDecoder().decode(await this.bytes('manifests/assets.json', null))); } catch (e) { this.fail('manifests/assets', e); } return this; }
   info(id) { return this.man.files[id] || null; }
-  url(id, ext) { const f = this.info(id); return new URL(f ? f.url + '?v=' + f.hash : id + ext, ROOT).href; }
+  url(id, ext) { const f = this.info(id); return new URL(f ? f.url + (f.hash ? '?v=' + f.hash : '') : id + ext, ROOT).href; }
+  // bản phát hành gom nhiều mô hình nhỏ vào một gói (tools/release.mjs): tải gói một lần rồi cắt phần cần dùng
+  async part(id, ext, e) { const f = this.info(id); if (!f || f.off === undefined) return this.bytes(this.url(id, ext), e); const P = this.packs ||= {}, k = f.url, b = await (P[k] ||= this.bytes(this.url(id, ext), null).catch(x => { delete P[k]; throw x; })); if (e) { this.got += f.len; e.got += f.len; } return b.slice(f.off, f.off + f.len); }
   fail(id, e) { const m = String(e && e.message || e).slice(0, 200); this.errors.push({ id, error: m }); console.warn(`Tài nguyên lỗi, dùng bản thay thế: ${id} (${m})`); }
 
   // tải thô, có thử lại và báo số byte
@@ -51,7 +53,7 @@ export class Assets {
   model(id, { pri = 6 } = {}) {
     return this.entry(id, async e => {
       try {
-        const b = await this.task(pri, () => this.bytes(this.url(id, '.glb'), e)), g = await this.gltf.parseAsync(b.buffer, new URL(id, ROOT).href.replace(/[^/]*$/, '')); g.scene.updateMatrixWorld(true);
+        const b = await this.task(pri, () => this.part(id, '.glb', e)), g = await this.gltf.parseAsync(b.buffer, new URL(id, ROOT).href.replace(/[^/]*$/, '')); g.scene.updateMatrixWorld(true);
         const L = []; g.scene.traverse(o => { if (o.isMesh) { const n = o.userData.lod ?? (/LOD(\d)/.exec(o.name) || /LOD(\d)/.exec(o.parent && o.parent.name || '') || [0, 0])[1]; (L[+n] ||= []).push(o); } }); e.obj = { id, scene: g.scene, extras: g.scene.userData, lods: L.filter(Boolean) }; e.state = 'ready'; e.size = geoBytes(g.scene);
       } catch (x) { this.fail(id, x); e.state = 'failed'; e.obj = null; }
       if (!e.refs) this.free(e); return e.obj;
