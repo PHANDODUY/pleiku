@@ -1,63 +1,93 @@
 // Vật liệu công trình và mặt đường. Hoa văn tính bằng công thức theo mét nên không bị nhòe khi lại gần.
-import { T, G, NEAR, standard } from '../gfx/shader.js';
+import { T, G, NEAR, standard, caster } from '../gfx/shader.js';
 import { MU, MAT_FN } from '../gfx/mats.js';
 
-export const L = { uLit: { value: new T.Vector4(0, 0, 0, 0) }, uSig: { value: 0 } }; // x: tỷ lệ nhà sáng đèn, y: quán mở cửa, z: độ sáng biển hiệu
-const WALL_V = { vPars: `attribute vec2 aUv; attribute vec4 aC,aK; flat varying vec4 vK; varying float vGh; varying vec4 vCo; varying vec2 vU; varying vec3 vWN;`,
-  vBegin: `vK=aK; vGh=aK.w*.125; vCo=aC; vU=aUv; vec3 wn_=normal;
+export const L = { uLit: { value: new T.Vector4(0, 0, 0, 0) }, uSig: { value: 0 }, uR0: { value: 0 }, uEye: { value: new T.Vector2() } }; // uLit x: tỷ lệ nhà sáng đèn, y: quán mở cửa, z: độ sáng biển hiệu; uR0: bán kính vùng nhà chi tiết quanh mắt người chơi uEye
+const flat1 = (c, n) => { const d = new Uint8Array(4 * n); for (let i = 0; i < n; i++) d.set(c, i * 4); const t = new T.DataArrayTexture(d, 1, 1, n); t.needsUpdate = true; return t; };
+export const FU = { uFA: { value: flat1([200, 200, 200, 255], 32) }, uFN: { value: flat1([128, 128, 128, 128], 32) }, uFM: { value: flat1([0, 0, 0, 200], 32) } };   // ảnh mặt tiền chụp từ các mẫu trong facade.js
+
+// nạp ảnh mặt tiền theo mức texture; lỗi thì giữ tường trơn
+export async function loadFacades(assets, size, aniso) {
+  const s = size >= 1024 ? 512 : 256, old = FU.size; if (old === s) return; const id = (c, z) => `textures/building/facade_${c}_${z}`, o = { aniso, pri: 2, wrap: T.ClampToEdgeWrapping }, d = [FU.uFA.value, FU.uFN.value, FU.uFM.value], [a, n, m] = await Promise.all(['a', 'n', 'm'].map((c, i) => assets.texture(id(c, s), { ...o, fb: () => d[i] }))); FU.uFA.value = a; FU.uFN.value = n; FU.uFM.value = m; Object.defineProperty(FU, 'size', { value: s, configurable: true, enumerable: false }); if (old) for (const c of 'anm') assets.release(id(c, old));
+}
+
+// aK: chất liệu, số ngẫu nhiên, độ sáng phố, cao trên nền nhà. aH: tâm nhà trong ô (m), biến thể, cờ mức chi tiết (1: ẩn khi tới gần, 2: ẩn khi ra xa)
+const FADE_V = `attribute vec4 aH; uniform float uR0; uniform vec2 uEye; flat varying float vFade;
+float lodFade(){ int fl_=int(aH.w*255.+.5); if(fl_==0) return 1.; float d_=distance(uEye,modelMatrix[3].xz+aH.xy*255.), f_=clamp((d_-uR0*.88)/max(uR0*.12,.01),0.,1.); return fl_==1?(uR0<1.?1.:f_):(f_>=1.?0.:-max(1.-f_,.0001)); }`;
+const FADE_B = `vFade=lodFade(); if(vFade==0.) transformed=vec3(0.,-1e5,0.);`;
+const WALL_V = { vPars: `attribute vec2 aUv; attribute vec4 aC,aK; flat varying vec4 vK; flat varying int vHv; varying float vGh; varying vec4 vCo; varying vec2 vU; varying vec3 vWN; ${FADE_V}`,
+  vBegin: `vK=aK; vHv=int(aH.z*255.+.5); vGh=aK.w*.125; vCo=aC; vU=aUv; vec3 wn_=normal;
 #ifdef USE_INSTANCING
-wn_=mat3(instanceMatrix)*wn_;
+wn_=mat3(instanceMatrix)*wn_; vFade=1.;
+#else
+${FADE_B}
 #endif
 vWN=normalize(mat3(modelMatrix)*wn_);` };
-const WALL_F = `flat varying vec4 vK; varying float vGh; varying vec4 vCo; varying vec2 vU; varying vec3 vWN; uniform sampler2D uFac,uSign,uNoise; uniform vec4 uLit; uniform float uSig;
-float h1(float n){ return fract(sin(n*12.9898)*43758.5453); } vec3 gEm; float gRef;`;
+const WALL_F = `flat varying vec4 vK; flat varying int vHv; flat varying float vFade; varying float vGh; varying vec4 vCo; varying vec2 vU; varying vec3 vWN; uniform sampler2D uFac,uSign,uNoise; uniform vec4 uLit; uniform float uSig; uniform highp sampler2DArray uFA; uniform mediump sampler2DArray uFN,uFM; ${MAT_FN}
+float h1(float n){ return fract(sin(n*12.9898)*43758.5453); } float ignW(vec2 p){ return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715)))); }
+// Nội thất giả sau lớp kính: bắn tia vào một căn phòng 4 x 3,3 x 4,5 m. Trả về độ sáng bề mặt (chưa nhân ánh sáng), a = 1 nếu đèn phòng bật
+vec4 interior(vec2 uv,vec3 V,vec3 N,float sd,float lit){ vec3 T_=normalize(cross(vec3(0.,1.,0.),N)); vec3 R=vec3(4.,3.3,4.5), p=vec3(mod(uv.x+sd*3.7+40.,R.x),clamp(uv.y,.02,3.25),0.), d=vec3(dot(V,T_),V.y,max(-dot(V,N),.02)); float rid=floor((uv.x+sd*3.7+40.)/R.x);
+  vec3 t3=(step(vec3(0.),d)*R-p)/(d+sign(d)*1e-4); float t=min(t3.x,min(t3.y,t3.z)); vec3 h=p+d*t; float s1=h1(rid*3.1+sd*7.7); vec3 wc=mix(vec3(.62,.60,.54),s1<.33?vec3(.55,.62,.58):s1<.66?vec3(.66,.58,.46):vec3(.6,.62,.66),.6), c=wc;
+  if(t==t3.y) c=d.y>0.?vec3(.72,.71,.68):vec3(.36,.28,.22); else if(t==t3.z){ float a=step(.2,fract(h.x*.31+s1))*step(h.y,1.05+.9*step(.5,fract(h.x*.31+s1*3.))); c=mix(c,vec3(.20,.14,.10)+.10*h1(floor(h.x*1.9)+s1),a*.85); c=mix(c,vec3(.10,.13,.16),step(.62,fract(h.x*.27+s1*5.))*step(1.35,h.y)*step(h.y,2.2)); }
+  float dep=1./(1.+h.z*h.z*.10); c*=mix(.30+.70*dep,.75,lit); // rèm
+  float cu=h1(rid+sd*13.1); if(cu>.42){ float w=mix(.18,.48,h1(sd*5.3+rid)), x=p.x/R.x, e=min(x,1.-x); if(e<w){ float fo=.72+.28*sin(p.x*46.+sin(p.x*9.)*2.); vec3 cc=cu>.8?vec3(.55,.46,.34):cu>.6?vec3(.62,.60,.56):vec3(.32,.40,.46); c=cc*fo*(lit>.5?.9:.62); } } return vec4(c,lit); }`;
 const wallColor = cut => `
-int k=int(vK.x+.5); vec3 c=vCo.rgb; c*=c; vec2 uv=vU; float sd=vK.y; gEm=vec3(0.); gRef=0.; vec4 nz=texture2D(uNoise,uv*.11+sd*.137); float dst=length(vW-cameraPosition), nearK=1.-smoothstep(30.,110.,dst); vec3 VD=(vW-cameraPosition)/max(dst,.01);
+if(abs(vFade)<.9995){ float h=ignW(gl_FragCoord.xy+17.); if(vFade>=0.?h<1.-vFade:h>=-vFade) discard; }
+int k=int(vK.x+.5); vec3 c0=vCo.rgb; c0*=c0; vec3 c=c0; vec2 uv=vU; float sd=vK.y, ro=.88, me=0., dst=length(vW-cameraPosition), nk=1.-smoothstep(25.,120.,dst), wet=uWet*step(-.25,vWN.y), gl=0.; vec4 nz=texture2D(uNoise,uv*.11+sd*.137); vec3 N=normalize(vWN), Nw=N, V=(vW-cameraPosition)/max(dst,.01), em=vec3(0.); vec2 dx=dFdx(uv),dy=dFdy(uv); int ly=-1; float tn=1., bp=1.; vec2 q=uv;
 #ifdef USE_INSTANCING_COLOR
 vec3 ic=vColor;
 #else
-vec3 ic=c;
+vec3 ic=c0;
 #endif
-${cut ? `if(k==29){ vec4 t=texture2D(uFac,uv); if(t.a<.5) discard; c*=t.rgb*1.1; }
+${cut ? `if(k==47){ if(ignW(gl_FragCoord.xy+floor(vK.w))>.34+.5*pow(1.-abs(dot(V,N)),2.)) discard; ro=.05; c=vec3(.03,.045,.045); }
+else if(k==54){ float st=float(vHv), L=.13, x=uv.x, y=uv.y, a=0.; if(vHv==0) a=max(step(.88,y),max(step(abs(y-.84),.012),step(abs(fract(x/.11)-.5),.075)*step(y,.86))); else if(vHv==1) a=max(step(abs(fract(x/.13)-.5),.07),max(step(.97,y),max(step(abs(y-.84),.02),step(y,.10)*step(.08,y)))); else if(vHv==2) a=max(step(.95,y),max(step(abs(fract(x/1.15)-.5),.47)*step(.08,y)*step(ignW(gl_FragCoord.xy),.4),step(.485,abs(fract(x/1.15)-.5)))); else if(vHv==3) a=max(step(.9,y),max(step(y,.1),step(abs(fract(x/.2)-.5),.17+.1*sin(y*9.)))); else a=1.; if(a<.5) discard; if(vHv==0){ c=vec3(.55); me=.9; ro=.3; } else if(vHv==2) ro=.15; }
+else if(k==29){ vec4 t=texture2D(uFac,uv); if(t.a<.5) discard; c*=t.rgb*1.1; }
 else if(k==23){ vec2 g=abs(fract(vec2(uv.x+uv.y,uv.x-uv.y)*3.2)-.5); if(max(g.x,g.y)<.38) discard; }
 else if(k==30){ float a=abs(fract(uv.x*6.)-.5); if(a<.24&&abs(uv.y-.25)>.06&&abs(uv.y-.8)>.06) discard; }
 else { float a=texture2D(uNoise,uv*.9+sd*.1).g*.6+texture2D(uNoise,uv*2.3).a*.4; if(a<.46) discard; c*=.55+a*.95; }` : `
-if(k==0){ vec4 t=texture2D(uFac,uv); float ti=clamp(1.-abs(t.a-.5)*2.4,0.,1.); c=mix(t.rgb,t.rgb*c*1.12,ti); float w=smoothstep(.72,.97,t.a); float on=step(h1(sd+floor(vK.w*.04)*7.3),vK.w<36.?max(uLit.x,uLit.y*step(40.,vK.z)):uLit.x); gEm=t.rgb*mix(vec3(1.,.78,.5),vec3(.92,.97,1.),step(.62,h1(sd*3.1+vK.w)))*w*on*uNight*1.5; gRef=w*.35; }
-else if(k==1){ vec4 t=texture2D(uSign,uv); c=t.rgb; gEm=c*uLit.z*(.55+.5*h1(sd)); }
-else if(k==2){ float r=abs(fract(uv.x*4.5)-.5)*2.; c*=mix(.9,.66+.42*smoothstep(.12,.55,r),nearK); c=mix(c,vec3(.24,.1,.05),smoothstep(.6,.86,nz.r)*.55); c*=.86+.3*nz.g; }
-else if(k==3||k==16){ vec2 g=vec2(uv.x*4.6,uv.y*3.3); g.x+=.5*mod(floor(g.y),2.); vec2 f=fract(g); float e=smoothstep(0.,.22,f.y)*(.72+.28*sin(f.x*3.1416)); c*=mix(.84,.5+.62*e,nearK)*(.8+.4*nz.g); if(k==16){ gRef=.3; } else c=mix(c,vec3(.09,.1,.05),smoothstep(.62,.9,nz.r)*.5); }
-else if(k==4){ float g=texture2D(uNoise,vec2(uv.x*.55+sd*.21,uv.y*.045)).g; c*=.9+.16*nz.g; c*=1.-.12*smoothstep(.6,.95,g); c=mix(c,vec3(.3,.13,.075),.35*smoothstep(1.,.05,vGh)*step(.02,vK.w)); }
-else if(k==5||k==38){ c*=.8+.36*nz.g; c*=1.-.14*smoothstep(.55,.95,texture2D(uNoise,vec2(uv.x*.4+sd*.3,uv.y*.05)).r); }
-else if(k==6||k==21){ float n=k==6?uv.x*5.5:uv.y*6.5, f=fract(n); c*=mix(.9,.7+.36*smoothstep(0.,.12,f),nearK)*(.84+.3*h1(floor(n)+sd)*nz.g); }
-else if(k==7){ c*=.88+.2*nz.g; gRef=.22; }
-else if(k==8){ float n=texture2D(uNoise,vec2(uv.x*1.7,uv.y*.12)).g; c*=.5+.9*n; c*=.86+.14*step(.12,fract(uv.y*1.4)); }
-else if(k==9){ c=mix(c,vec3(.78),step(.5,fract(uv.x*1.35))*.85); c*=.9+.16*nz.g; }
-else if(k==10){ gEm=c*uNight*3.2; }
-else if(k==11){ vec2 g=abs(fract(uv*vec2(.55,.42))-.5); float f=step(.47,max(g.x,g.y)); c=mix(c,vec3(.6),f*.6); gRef=.6*(1.-f); gEm=c*step(h1(sd+floor(uv.x*.55)+floor(uv.y*.42)*9.),uLit.x)*uNight*.9*(1.-f); }
-else if(k==12){ vec2 g=uv*vec2(1.7,2.4); g.x+=.5*mod(floor(g.y),2.)+nz.r*.5; g.y+=nz.g*.35; vec2 f=fract(g); float e=min(min(f.x,1.-f.x)*1.4,min(f.y,1.-f.y)); c*=mix(.8,.5+.5*smoothstep(.02,.12,e),nearK)*(.68+.5*h1(floor(g.x)*3.+floor(g.y)*17.)+.1*nz.a); }
-else if(k==13){ vec2 g=vec2(uv.x*4.4,uv.y*12.5); g.x+=.5*mod(floor(g.y),2.); vec2 f=fract(g); float e=step(.05,f.x)*step(.13,f.y); c=mix(vec3(.42,.4,.36),c*(.8+.4*h1(floor(g.x)*5.+floor(g.y)*31.)),mix(.85,e,nearK)); }
+if(k==4){ ly=sd<.62?M_PLASTER:M_PLASTER2; bp=.8; }
+else if(k==5) ly=M_CEMENT; else if(k==38){ ly=M_CONCRETE; tn=.75; } else if(k==2){ ly=M_TIN; q=uv; bp=1.25; ro=.5; } else if(k==3||k==16) ly=M_ROOFTILE; else if(k==50) ly=M_ROOFOLD; else if(k==6||k==21) { ly=M_WOOD; } else if(k==12) { ly=M_STONEWALL; tn=.5; } else if(k==13) { ly=M_BRICK; tn=.25; } else if(k==8) { ly=M_THATCH; tn=.4; } else if(k==39) ly=M_SHUTTER; else if(k==45||k==17) { ly=M_GRANITE; } else if(k==26) ly=M_TERRAZZO; else if(k==48) ly=M_WALLTILE; else if(k==49) { ly=M_BASALT; tn=0.; } else if(k==51) { ly=M_BAMBOO; tn=.2; } else if(k==7) { ly=M_METAL; q=uv*.7; bp=.6; }
+if(ly>=0){ Mt m=mtx(ly,q,dx,dy); vec3 av=textureLod(uMA,vec3(.5,.5,float(ly)),12.).rgb; vec3 rt=m.c/max(av,vec3(.004)); c=mix(m.c,c0*mix(vec3(dot(rt,vec3(.3,.5,.2))),rt,.35),tn); ro=m.r; Nw=bumpN(N,m.n*bp*mix(.35,1.,nk),q,vW); gAO*=mix(1.,.72+.28*m.h,nk);
+  if(k==4||k==5){ // bụi đất, vệt nước mưa, rêu mốc
+    float st=texture2D(uNoise,vec2(uv.x*.62+sd*3.1,uv.y*.035)).g, sf=texture2D(uNoise,vec2(uv.x*2.3+sd,uv.y*.11)).r, ag=.25+.75*h1(sd*17.); c*=1.-.34*ag*smoothstep(.50,.86,st*.75+sf*.35); c=mix(c,vec3(.155,.066,.038)*(.7+.6*nz.g),(.10+.42*ag)*smoothstep(.95,.02,vGh+nz.r*.5-.15)*step(.02,vK.w)); float mo=ag*smoothstep(.60,.80,nz.r*.62+nz.b*.45+(k==5?.05:0.)); if(mo>.02){ Mt w=mtx(M_MOSSWALL,q,dx,dy); c=mix(c,w.c*.85,mo*.62); } ro=mix(ro,.95,.5); }
+  else if(k==2){ float ag=h1(sd*31.7); float r1=texture2D(uNoise,vec2(uv.x*.8+sd*2.,uv.y*.05)).r, r2=texture2D(uNoise,uv*.33+sd).g; float ru=ag*ag*smoothstep(.52,.78,r1*.6+r2*.5); if(ru>.02){ Mt w=mtx(M_TINRUST,q,dx,dy); c=mix(c,w.c*1.35,ru*.8); ro=mix(ro,.9,ru); } c=mix(c,vec3(.20,.10,.065),.10+.16*r2); ro=mix(.42,.72,r2); me=.12; }
+  else if(k==3||k==16){ c=mix(c,vec3(.055,.060,.035),.55*h1(sd*9.)*smoothstep(.52,.80,nz.r*.7+nz.g*.4)); }
+  else if(k==39){ c*=.88+.2*nz.g; c=mix(c,vec3(.17,.08,.05),.35*smoothstep(.6,.0,vGh)); ro=.52; } else if(k==7){ ro=.46; c=mix(c,vec3(.16,.065,.03),.5*smoothstep(.70,.86,nz.r)); } else if(k==26){ ro=.42; float g=min(abs(fract(uv.x/.4)-.5),abs(fract(uv.y/.4)-.5)); c*=1.-.35*nk*smoothstep(.485,.497,.5-min(.5-abs(fract(uv.x/.4)-.5),.5-abs(fract(uv.y/.4)-.5))); } else if(k==48) ro=.18; else if(k==45||k==17) ro=.30; else if(k==6||k==21) ro=.55; }
+else if(k==52||k==53){ int lay; vec2 fu=uv; vec3 wc=c0; float fl0=0., rs=sd; if(k==52){ lay=vHv; fl0=floor(vK.w/26.8); rs=h1(sd*7.+fl0*3.1); } else { float cw=4.6, fx=uv.x/cw, fh=vGh; vec2 g; if(fh<3.6) g=vec2(fx,fh/3.6); else g=vec2(fx,(fh-3.6)/3.35); vec2 id=floor(g); fu=g-id; rs=h1(id.x*3.7+id.y*11.3+sd*91.+(fh<3.6?0.:7.)); lay=fh<3.6?int(h1(id.x*5.1+sd*37.)*14.):15+vHv; fl0=id.y; dx=vec2(dFdx(uv.x)/cw,dFdx(uv.y)/3.4); dy=vec2(dFdy(uv.x)/cw,dFdy(uv.y)/3.4); }
+  vec3 qf=vec3(fu,float(lay)); vec4 a=textureGrad(uFA,qf,dx,dy), mm=textureGrad(uFM,qf,dx,dy); vec2 n=textureGrad(uFN,qf,dx,dy).ra*2.-1.; c=mix(a.rgb,a.rgb*2.*wc,a.a); gl=mm.g; ro=1.-mm.a; me=step(.5,mm.b); vec3 T_=normalize(cross(vec3(0.,1.,0.),N)); Nw=normalize(N*sqrt(max(1.-dot(n,n),.05))+T_*n.x+vec3(0.,n.y,0.)); float st=texture2D(uNoise,vec2((vW.x+vW.z)*.4,vW.y*.03)).g; c*=1.-.24*smoothstep(.55,.9,st)*(1.-gl);
+  float on=step(rs,lay<15?max(uLit.x,uLit.y*step(40.,vK.z)):uLit.x); vec3 ec=mix(vec3(1.,.72,.42),vec3(.86,.94,1.),step(.6,h1(rs*9.1))); em=ec*mm.r*on*uNight*(.35+.65*h1(rs*5.))*.55*mix(vec3(1.),c*2.5+.15,1.-gl); }
+else if(k==11){ float lit=step(h1(sd*3.3+floor(uv.x*.25+.5)),uLit.x)*uNight; vec4 r=interior(uv,V,N,sd,lit); vec3 dl=(uSH[0]*.886+uKeyE*.05)*.30; em=r.rgb*mix(dl,vec3(1.,.76,.48)*.55,lit); c=vec3(.012); ro=.045; }
+else if(k==43||k==42){ ro=.82; float room=k==43?1.:0.; c*=.9+.16*nz.g; em=room*c*(uSH[0]*.10+vec3(1.,.93,.82)*uNight*uLit.y*.55); if(k==42) em=c*vec3(1.,.93,.82)*uNight*uLit.y*.10*(1.-step(.95,vCo.a)); }
+else if(k==44) em=vec3(1.,.97,.92)*(.18+uNight*uLit.y*2.2);
+else if(k==1){ vec4 t=texture2D(uSign,uv); c=t.rgb*(.86+.2*nz.g); em=t.rgb*uLit.z*(.35+.35*h1(sd)); ro=.38; }
+else if(k==40){ ro=.38; me=.25; } else if(k==41||k==33){ me=1.; ro=.24+.12*nz.g; c=max(c,vec3(.45)); } else if(k==46) ro=.45;
+else if(k==9){ float s=step(.5,fract(uv.x*1.35)); c=mix(c,vec3(.74,.73,.69),s*.9); c*=(.82+.22*nz.g)*(1.-.25*smoothstep(.55,.8,nz.r)); ro=.92; }
+else if(k==10) em=c*uNight*3.2;
 else if(k==14){ float n=texture2D(uNoise,uv*.7+sd*.1).g; c*=.45+1.05*n; }
-else if(k==15){ gRef=.45; c*=.85+.3*nz.g; }
-else if(k==17){ c*=.93+.12*nz.r; gRef=.1; }
+else if(k==15){ me=1.; ro=.3; }
 else if(k==18){ float a=texture2D(uNoise,uv*.23).g,b=texture2D(uNoise,uv*.23+vec2(.006,.009)).g; c*=.9+clamp((a-b)*7.,-.4,.3); }
-else if(k==19){ c*=.75+.45*nz.g; gRef=.2; }
-else if(k==20){ gEm=c*(.7+.3*sin(uTime*7.+sd))*1.3; }
-else if(k==22){ c*=.6+.8*texture2D(uNoise,uv*1.1).a; }
-else if(k==24){ gEm=c*(.35+uNight*2.4); }
-else if(k==26){ vec2 f=fract(uv*2.); c*=mix(.94,.78+.22*step(.04,min(f.x,f.y)),nearK)*(.92+.12*h1(floor(uv.x*2.)+floor(uv.y*2.)*13.)); }
-else if(k==27){ vec2 g=vec2(uv.x/2.35+sd*.13,(uv.y-.6)/3.35), f=fract(g); float w=step(.24,f.x)*step(f.x,.78)*step(.28,f.y)*step(f.y,.78)*step(0.,g.y); c=mix(c*(.9+.16*nz.g),vec3(.045,.06,.075),w*.8); gEm=vec3(1.,.74,.42)*w*step(h1(floor(g.x)*3.7+floor(g.y)*11.3+sd),uLit.x*.8)*uNight*.85; }
-else if(k==28){ c=ic; gRef=.42; }
-else if(k==32){ c*=.8+.3*nz.a; }
-else if(k==33){ gRef=.7; }
-else if(k==34){ gEm=vec3(1.,.95,.82)*(.05+uNight*2.6); }
-else if(k==35){ gEm=vec3(.9,.05,.02)*(.06+uNight*1.1); }
-else if(k==36){ float ph=fract(uSig+sd*.5/127.); int st=ph<.42?2:ph<.48?1:0; float on=(st==int(vCo.a*255.+.5)/64)?1.:.06; gEm=c*on*2.6; c*=.2; }`}
-float ao=k==36?1.:vCo.a; c*=mix(1.,.74,uWet*step(-.2,vWN.y)); diffuseColor.rgb=c; gAO=ao; roughnessFactor=mix(.92,.12,clamp(gRef,0.,1.)); totalEmissiveRadiance+=gEm*.35;`;
+else if(k==19){ c*=.75+.45*nz.g; me=.9; ro=.45; }
+else if(k==20) em=c*(.7+.3*sin(uTime*7.+sd))*1.3;
+else if(k==22) c*=.6+.8*texture2D(uNoise,uv*1.1).a;
+else if(k==24) em=c*(.35+uNight*2.4);
+else if(k==25){ ro=1.; c*=.9+.15*nz.g; }
+else if(k==28){ c=ic; ro=.22; me=.0; }
+else if(k==32){ c*=.8+.3*nz.a; ro=.85; }
+else if(k==34) em=vec3(1.,.95,.82)*(.05+uNight*2.6);
+else if(k==35) em=vec3(.9,.05,.02)*(.06+uNight*1.1);
+else if(k==36){ float ph=fract(uSig+sd*.5/127.); int st=ph<.42?2:ph<.48?1:0; float on=(st==int(vCo.a*255.+.5)/64)?1.:.06; em=c*on*2.6; c*=.2; }`}
+if(k!=36) gAO*=vCo.a; c*=mix(1.,.62,wet*(1.-me)*step(.3,ro)); ro=mix(ro,ro*.45,wet); diffuseColor.rgb=clamp(c,vec3(.004),vec3(.92)); roughnessFactor=clamp(ro,.03,1.); metalnessFactor=me; gSpecO=mix(.4,1.,vCo.a); totalEmissiveRadiance+=em; normal=normalize((viewMatrix*vec4(Nw,0.)).xyz);
+#ifdef PLK_BAKE
+{ bool wl=vCo.r>.9&&vCo.g<.1&&vCo.b>.9; vec3 T_=normalize(cross(vec3(0.,1.,0.),vec3(0.,0.,1.))); if(uBake==0) gBk=wl?vec4(clamp(vec3(dot(textureLod(uMA,vec3(q*uMT[ly].xy,float(ly)),1.).rgb/max(textureLod(uMA,vec3(.5,.5,float(ly)),12.).rgb,vec3(.004)),vec3(.33)))*.5*gAO,0.,1.),1.):vec4(k==11?vec3(.05,.06,.07):clamp(c*mix(.5,1.,gAO),0.,1.),0.); else if(uBake==1) gBk=vec4(Nw.x*.5+.5,Nw.y*.5+.5,0.,1.); else if(uBake==2) gBk=vec4(k==11||k==43||k==44?1.:0.,k==11?1.:0.,me,1.-ro); else gBk=vec4(vW.z,vCo.a,0.,1.); }
+#endif`;
 
-export function wallMaterials(tx) {
-  const uniforms = { uFac: { value: tx.fac }, uSign: { value: tx.sign }, uNoise: { value: tx.noise }, ...L }, mk = (cut, key) => standard({ side: cut ? T.DoubleSide : T.FrontSide }, { key, uniforms, ...WALL_V, fPars: WALL_F, fSurf: wallColor(cut) });
+// bake: uniform chọn lớp xuất ra khi tools/bake_facades.cjs chụp mặt tiền thành ảnh; lúc chơi không dùng
+export function wallMaterials(tx, bake) {
+  const uniforms = { uFac: { value: tx.fac }, uSign: { value: tx.sign }, uNoise: { value: tx.noise }, ...L, ...MU, ...FU, ...(bake ? { uBake: bake } : {}) }, mk = (cut, key) => standard({ side: cut ? T.DoubleSide : T.FrontSide }, { key: key + (bake ? 'B' : ''), defines: bake ? '#define PLK_BAKE\n' : '', uniforms, ...WALL_V, fPars: WALL_F, fSurf: wallColor(cut) });
   return [mk(false, 'wall'), mk(true, 'wallcut')];
 }
+// vật liệu đổ bóng của nhà: cùng cách ẩn hiện theo mức chi tiết
+export const wallCast = () => { const o = { uniforms: L, vPars: FADE_V, vBegin: FADE_B }; return [caster(o, T.FrontSide), caster(o, T.DoubleSide)]; };
 
 // Mặt đường, vỉa hè, bó vỉa, đường đất. u: mét từ tim đường sang phải, v: mét dọc đường.
 export function roadMaterial(tx, nrm) {

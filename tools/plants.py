@@ -18,14 +18,14 @@ from scipy.sparse.csgraph import connected_components
 
 SPECS = {
   # n: số chùm lá ở ba mức chi tiết; trunk: số tam giác thân ở ba mức; k: phóng to; ex: số chùm chụp mẫu
-  'pine_a': dict(sink=.24, f='pine_tree_01', o='pine_tree_01_a_LOD2', leaf=['twig'], n=(460, 170, 46), trunk=(4200, 900, 120), tone=(1, 1, 1)),
-  'pine_c': dict(sink=.24, f='pine_tree_01', o='pine_tree_01_c_LOD2', leaf=['twig'], n=(420, 150, 42), trunk=(3800, 800, 110), tone=(1, 1, 1), share='pine_a'),
-  'pine_s': dict(f='pine_sapling_medium', o='pine_sapling_medium_b_LOD2', leaf=['twig'], n=(300, 110, 32), trunk=(2200, 500, 80), tone=(1, 1, 1), share='pine_a'),
+  'pine_a': dict(sink=.24, f='pine_tree_01', o='pine_tree_01_a_LOD2', leaf=['twig'], n=(620, 220, 60), trunk=(4200, 900, 120), tone=(1, 1, 1)),
+  'pine_c': dict(sink=.24, f='pine_tree_01', o='pine_tree_01_c_LOD2', leaf=['twig'], n=(560, 200, 56), trunk=(3800, 800, 110), tone=(1, 1, 1), share='pine_a'),
+  'pine_s': dict(f='pine_sapling_medium', o='pine_sapling_medium_b_LOD2', leaf=['twig'], n=(400, 150, 42), trunk=(2200, 500, 80), tone=(1, 1, 1), share='pine_a'),
   'broad':  dict(sink=.30, f='jacaranda_tree', o='jacaranda_tree_LOD1', leaf=['leaves'], n=(620, 220, 60), trunk=(6500, 1500, 220), k=.62),
-  'ficus1': dict(f='island_tree_01', o='island_tree_01_LOD1', leaf=['leaves'], n=(420, 150, 40), trunk=(5200, 1100, 160)),
-  'ficus2': dict(f='island_tree_02', o='island_tree_02_LOD1', leaf=['leaves'], n=(380, 140, 38), trunk=(5200, 1100, 160), share='ficus1'),
-  'ficus3': dict(f='island_tree_03', o='island_tree_03_LOD1', leaf=['leaves'], n=(360, 130, 36), trunk=(5200, 1100, 160), share='ficus1'),
-  'small':  dict(f='tree_small_02', o='tree_small_02_LOD1', leaf=['leaves'], n=(300, 110, 32), trunk=(3200, 700, 110)),
+  'ficus1': dict(f='island_tree_01', o='island_tree_01_LOD1', leaf=['leaves'], n=(720, 260, 70), trunk=(5000, 1100, 160)),
+  'ficus2': dict(f='island_tree_02', o='island_tree_02_LOD1', leaf=['leaves'], n=(660, 240, 64), trunk=(5000, 1100, 160), share='ficus1'),
+  'ficus3': dict(f='island_tree_03', o='island_tree_03_LOD1', leaf=['leaves'], n=(620, 220, 60), trunk=(5000, 1100, 160), share='ficus1'),
+  'small':  dict(f='tree_small_02', o='tree_small_02_LOD1', leaf=['leaves'], n=(480, 180, 48), trunk=(3200, 700, 110)),
   'bush_a': dict(f='searsia_lucida', o='searsia_lucida_b_LOD1', leaf=['leaves'], n=(150, 60, 18), trunk=(900, 260, 40)),
   'bush_b': dict(f='searsia_lucida', o='searsia_lucida_e_LOD1', leaf=['leaves'], n=(70, 30, 10), trunk=(420, 120, 0), share='bush_a'),
 }
@@ -79,7 +79,7 @@ def flat(mat, mode, ao=0.):  # vật liệu phẳng chỉ xuất dữ liệu: m�
     if mode == 'color':
         t = N.new('ShaderNodeTexImage'); t.image = im['color']; c = t.outputs[0]
         if ao > 0:
-            a = N.new('ShaderNodeAmbientOcclusion'); a.samples = 8; a.inputs['Distance'].default_value = ao; r = N.new('ShaderNodeMapRange'); r.inputs['To Min'].default_value = .30; L.new(a.outputs['AO'], r.inputs['Value']); x = N.new('ShaderNodeVectorMath'); x.operation = 'SCALE'; L.new(c, x.inputs[0]); L.new(r.outputs[0], x.inputs['Scale']); c = x.outputs[0]
+            a = N.new('ShaderNodeAmbientOcclusion'); a.samples = 8; a.inputs['Distance'].default_value = ao; r = N.new('ShaderNodeMapRange'); r.inputs['To Min'].default_value = .16; r.inputs['To Max'].default_value = 1.38; L.new(a.outputs['AO'], r.inputs['Value']); x = N.new('ShaderNodeVectorMath'); x.operation = 'SCALE'; L.new(c, x.inputs[0]); L.new(r.outputs[0], x.inputs['Scale']); c = x.outputs[0]
         L.new(c, em.inputs[0])
     else:
         g = N.new('ShaderNodeNewGeometry'); n = g.outputs['Normal']
@@ -147,7 +147,7 @@ def main(key, root, out):
 
 def process(key, S, A, mats, out):
     os.makedirs(f'{out}/{key}', exist_ok=True); K = S.get('k', 1); isL = np.array([any(q in x for q in S['leaf']) for x in A.mats])[A.m]
-    c0 = A.p[~isL].reshape(-1, 3); base = c0[c0[:, 2] < c0[:, 2].min() + .3]; A.p -= [*base[:, :2].mean(0), A.p[..., 2].min() + S.get('sink', .10)]; A.c = A.p.mean(1); L, T = A.pick(isL), A.pick(~isL); print(key, 'lá', len(L.p), 'thân', len(T.p), 'cao', round(float(A.p[..., 2].max() * K), 2), flush=True)
+    c0 = A.p[~isL].reshape(-1, 3); base = c0[c0[:, 2] < c0[:, 2].min() + .3]; A.p -= [*base[:, :2].mean(0), A.p[..., 2].min() + S.get('sink', .10)]; A.c = A.p.mean(1); dead = np.array(['dead' in x for x in A.mats])[A.m]; L, T = A.pick(isL), A.pick(~isL & ~dead); print(key, 'lá', len(L.p), 'thân', len(T.p), 'cao', round(float(A.p[..., 2].max() * K), 2), flush=True)
     src = [dict(color=flat(m, 'color', .35), normal=flat(m, 'normal')) for m in mats]; meta = dict(key=key, mats=A.mats, tone=S.get('tone', (1, 1, 1)), img={m.name: {**{k: os.path.basename(v.filepath) for k, v in images(m).items()}, **({'_dir': os.path.dirname(next(iter(images(m).values())).filepath)} if images(m) else {})} for m in mats}, k=K, share=S.get('share'))
     size = np.ptp(L.p.reshape(-1, 3), 0); grid = density(L, float(size.max()) / 26); C = [cluster(L, n) for n in S['n']]; cen = L.c.mean(0); R = np.linalg.norm(L.c - cen, axis=1).max(); res = {}
     if not S.get('share'):  # ảnh thẻ: chọn 3 chùm có cỡ gần trung vị, mỗi chùm chụp hai mặt
@@ -159,6 +159,7 @@ def process(key, S, A, mats, out):
         P, U, N, X = [], [], [], []
         for i, (c, vt, h) in enumerate(cl):
             var = int(rng.integers(3)); fx, fy = rng.choice([-1, 1], 2); grow = PAD * [1.0, 1.10, 1.22][lod]; o_ = c - cen; o_ = o_ / max(1e-3, np.linalg.norm(o_))
+            t_ = rng.normal(0, .38, 3); K_ = np.array([[0, -t_[2], t_[1]], [t_[2], 0, -t_[0]], [-t_[1], t_[0], 0]]); q_, _ = np.linalg.qr(np.eye(3) + K_); q_ *= np.sign(np.diag(q_)); vt = vt @ q_.T  # xoay lệch để thẻ không xếp hàng
             for a, b, z, tile in (((0, 1, 2, 0), (0, 2, 1, 1), (1, 2, 0, 1)) if lod < 2 else ((0, 1, 2, 0), (0, 2, 1, 1))):
                 x, y = vt[a] * h[a] * grow, vt[b] * h[b] * grow; nz = np.cross(vt[a], vt[b]); nz = nz if nz @ (o_ + [0, 0, .5]) > 0 else -nz
                 bend = nz * min(h[a], h[b]) * .22

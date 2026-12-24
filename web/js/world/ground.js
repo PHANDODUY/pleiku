@@ -19,7 +19,7 @@ C(COVER.ROCK, 'ROCK', [1.1, 1.05, 1], 'REDGRAVEL', [.8, .75, .75], .4, .08, .2, 
 C(COVER.PADDY, 'GRASS', [1.2, 1.15, .8], 'SHORE', [1.1, 1, .85], .25, .9, .42, .15);
 C(COVER.DAQUY, 'PATCHY', [1.05, 1.05, .9], 'DRYGRASS', [1, 1, .8], .4, .7, .36, .4);
 C(COVER.PLAZA, 'GRANITE', [1.25, 1.2, 1.15], 'GRANITE', [1.1, 1.05, 1], .5, 0);
-C(COVER.LAWN, 'GRASS', [1, 1, .9], 'PATCHY', [1.05, 1.02, .9], .27, 1, .075, .2);
+C(COVER.LAWN, 'GRASS', [1, 1, .9], 'PATCHY', [1.05, 1.02, .9], .27, 1, .125, .24);
 
 // màu trung bình (tuyến tính) của từng lớp, để ảnh nhìn xa khớp với nhìn gần
 export const clsColor = c => { const q = CLS[c], a = AVG[q.a], b = AVG[q.b]; return [0, 1, 2].map(i => a[i] * q.ta[i] * (1 - q.k) + b[i] * q.tb[i] * q.k); };

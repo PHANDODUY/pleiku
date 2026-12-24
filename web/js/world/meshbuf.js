@@ -2,18 +2,18 @@
 import { K } from './atlas.js';
 
 // chất liệu có lỗ thủng phải vẽ riêng để không làm chậm phần còn lại
-const CUT = []; CUT[K.RAIL] = CUT[K.LATTICE] = CUT[K.FENCE] = CUT[K.FOLIAGE] = 1;
+const CUT = []; CUT[K.RAIL] = CUT[K.LATTICE] = CUT[K.FENCE] = CUT[K.FOLIAGE] = CUT[K.PANE] = CUT[K.FRAIL] = 1;
 
 export class Buf {
-  constructor(cap = 8192) { this.alloc(cap); this.nv = this.ni = 0; this.idx = new Uint32Array(cap * 2); this.ix2 = []; this.cut = 0; }
-  alloc(cap) { const o = this.p && { p: this.p, n: this.n, uv: this.uv, c: this.c, k: this.k }; this.cap = cap; this.p = new Float32Array(cap * 3); this.n = new Int8Array(cap * 4); this.uv = new Float32Array(cap * 2); this.c = new Uint8Array(cap * 4); this.k = new Uint8Array(cap * 4); if (o) for (const q in o) this[q].set(o[q]); }
+  constructor(cap = 8192) { this.alloc(cap); this.nv = this.ni = 0; this.idx = new Uint32Array(cap * 2); this.ix2 = []; this.cut = 0; this.hc = [0, 0, 0, 0]; }
+  alloc(cap) { const o = this.p && { p: this.p, n: this.n, uv: this.uv, c: this.c, k: this.k, h: this.h }; this.cap = cap; this.p = new Float32Array(cap * 3); this.n = new Int8Array(cap * 4); this.uv = new Float32Array(cap * 2); this.c = new Uint8Array(cap * 4); this.k = new Uint8Array(cap * 4); this.h = new Uint8Array(cap * 4); if (o) for (const q in o) this[q].set(o[q]); }
   v(x, y, z, nx, ny, nz, u, v, col, ao, kind, seed, lit, y0 = y) {
     if (this.nv >= this.cap) this.alloc(this.cap * 2); const i = this.nv++, a = i * 3, b = i * 4, c = i * 2;
     this.p[a] = x; this.p[a + 1] = y; this.p[a + 2] = z; this.n[b] = nx * 127; this.n[b + 1] = ny * 127; this.n[b + 2] = nz * 127; this.uv[c] = u; this.uv[c + 1] = v;
-    this.c[b] = col >> 16; this.c[b + 1] = col >> 8 & 255; this.c[b + 2] = col & 255; this.c[b + 3] = ao * 255; this.k[b] = kind; this.k[b + 1] = seed; this.k[b + 2] = lit; const g = (y - y0) * 8; this.k[b + 3] = g < 0 ? 0 : g > 255 ? 255 : g; this.cut = CUT[kind]; return i;
+    this.c[b] = col >> 16; this.c[b + 1] = col >> 8 & 255; this.c[b + 2] = col & 255; this.c[b + 3] = ao * 255; this.k[b] = kind; this.k[b + 1] = seed; this.k[b + 2] = lit; const g = (y - y0) * 8; this.k[b + 3] = g < 0 ? 0 : g > 255 ? 255 : g; const H = this.hc; this.h[b] = H[0]; this.h[b + 1] = H[1]; this.h[b + 2] = H[2]; this.h[b + 3] = H[3]; this.cut = CUT[kind]; return i;
   }
   tri(a, b, c) { if (this.cut) { this.ix2.push(a, b, c); return; } if (this.ni + 3 > this.idx.length) { const o = this.idx; this.idx = new Uint32Array(o.length * 2); this.idx.set(o); } this.idx[this.ni++] = a; this.idx[this.ni++] = b; this.idx[this.ni++] = c; }
-  done() { const cut = this.ix2.length; for (let i = 0; i < cut; i += 3) { this.cut = 0; this.tri(this.ix2[i], this.ix2[i + 1], this.ix2[i + 2]); }  const f = (a, n) => a.slice(0, n); return { p: f(this.p, this.nv * 3), n: f(this.n, this.nv * 4), uv: f(this.uv, this.nv * 2), c: f(this.c, this.nv * 4), k: f(this.k, this.nv * 4), cut, i: this.nv < 65536 ? Uint16Array.from(this.idx.subarray(0, this.ni)) : f(this.idx, this.ni) }; }
+  done() { const cut = this.ix2.length; for (let i = 0; i < cut; i += 3) { this.cut = 0; this.tri(this.ix2[i], this.ix2[i + 1], this.ix2[i + 2]); }  const f = (a, n) => a.slice(0, n); return { p: f(this.p, this.nv * 3), n: f(this.n, this.nv * 4), uv: f(this.uv, this.nv * 2), c: f(this.c, this.nv * 4), k: f(this.k, this.nv * 4), h: f(this.h, this.nv * 4), cut, i: this.nv < 65536 ? Uint16Array.from(this.idx.subarray(0, this.ni)) : f(this.idx, this.ni) }; }
 }
 
 // Khung của một khối nhà: gốc (x,y,z), mặt tiền dọc góc a (theo quy ước dữ liệu bản đồ)

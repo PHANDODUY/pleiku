@@ -6,7 +6,7 @@ import { flat, leafFallback } from '../assets/assets.js';
 import { hash } from '../core/util.js';
 
 // Danh sách loài: H cao, R bán kính tán (m), leaf lớp ảnh thẻ lá đầu tiên, imp lớp ảnh nhìn xa đầu tiên. Số liệu do tools/pack_plants.py ghi ra.
-import { SPECIES, LAYERS } from './plantlist.js';
+import { SPECIES, LAYERS, RHO } from './plantlist.js';
 
 // Loại cây trong dữ liệu ô bản đồ -> [loài, tỷ lệ, ngưỡng chọn cộng dồn]
 const KIND = [
@@ -46,7 +46,7 @@ export class Plants {
   constructor(scene, assets) {
     this.scene = scene; this.as = assets; this.pool = {}; this.near = []; this.q = 1; this.org = new T.Vector3(1e9, 0, 0); this.fr = new T.Frustum(); this.m4 = new T.Matrix4(); this.sph = new T.Sphere(); this.now = 0; this.on = true;
     this.sp = {}; SPECIES.forEach((s, i) => { this.sp[s.id] = { ...s, i, state: 'idle', used: 0 }; });
-    const g = () => ({ value: null }); this.u = { uLA: g(), uLN: g(), uBA: g(), uBN: g(), uIA: g(), uIN: g(), uSz: { value: SPECIES.map(s => new T.Vector4(s.R, s.H, s.imp, 0)) }, uImpR: { value: LODS[2] } }; this.materials(); this.far();
+    const g = () => ({ value: null }); this.u = { uLA: g(), uLN: g(), uBA: g(), uBN: g(), uIA: g(), uIN: g(), uSz: { value: SPECIES.map(s => new T.Vector4(s.R, s.H, s.imp, 0)) }, uImpR: { value: LODS[2] }, uRho: { value: Float32Array.from({ length: 64 }, (_, i) => RHO.leaf[i] ?? .5) } }; this.materials(); this.far();
   }
   async load(size, aniso) {
     const s = size >= 1024 ? ['512', '1k', '256'] : ['256', '512', '128'], V = 'textures/vegetation/', C = T.ClampToEdgeWrapping, a = Math.min(aniso, 8); if (this.size === s[0]) return; const old = this.ids;
@@ -56,21 +56,21 @@ export class Plants {
 
   materials() {
     const um = this.u, mk = lod => ({ key: 'plant' + lod, uniforms: um, defines: `#define PLK_FOLIAGE\n#define PLK_LOD ${lod}\n#define PLK_GH max(vC.w,0.)\n`, vPars: V_INST, vNormal: V_NRM, vBegin: V_POS,
-      fPars: `uniform highp sampler2DArray uLA,uBA; uniform mediump sampler2DArray uLN,uBN; flat varying int vL; varying vec2 vU; varying vec4 vC; flat varying vec2 vF; ${IGN2}`,
+      fPars: `uniform highp sampler2DArray uLA,uBA; uniform mediump sampler2DArray uLN,uBN; uniform float uRho[64]; flat varying int vL; varying vec2 vU; varying vec4 vC; flat varying vec2 vF; ${IGN2}`,
       fSurf: `
 if(abs(vF.x)<.999){ float h=ign2(gl_FragCoord.xy+17.); if(vF.x>=0.?h>=vF.x:h<-vF.x) discard; } float hv=vF.y; vec3 c,N0=normalize(vNormal);
-if(vL>=128){ vec3 q=vec3(vU,float(vL-128)); vec4 t=texture(uLA,q); float ml=max(0.,.5*log2(max(dot(dFdx(vU),dFdx(vU)),dot(dFdy(vU),dFdy(vU)))*262144.)), a=t.a*(1.+ml*.26);
+if(vL>=128){ vec3 q=vec3(vU,float(vL-128)); vec4 t=texture(uLA,q,-1.15); float ml=max(0.,.5*log2(max(dot(dFdx(vU),dFdx(vU)),dot(dFdy(vU),dFdy(vU)))*262144.)-1.15), a=t.a, th=mix(.45,uRho[vL-128]*.98,smoothstep(.6,3.2,ml));
 #ifdef PLK_A2C
- a=clamp((a-.45)/max(fwidth(a),.001)+.5,0.,1.); if(a<.03) discard; diffuseColor.a=a;
+ a=clamp((a-th)/max(fwidth(a),.001)+.5,0.,1.); if(a<.03) discard; diffuseColor.a=a;
 #else
- if(a<.45) discard;
+ if(a<th) discard;
 #endif
- c=t.rgb; vec2 n=texture(uLN,q).ra*2.-1.; ${TBN} normal=normalize(N0-(X*n.x+Y*n.y)*m*.62);
- vec3 tn=mix(vec3(1.12,1.02,.78),vec3(.84,1.,.98),hv); c*=tn*(.86+.28*fract(hv*7.3+vC.y*3.1)); float ao=.18+.82*vC.x; gAO=ao; c*=mix(.72,1.,vC.x); roughnessFactor=mix(.60,.42,uWet); gSpecO=ao*.8;
- float thin=mix(.35,1.,vC.x); gTrans=c*vec3(1.15,1.30,.45)*.85*thin; }
+ c=t.rgb; vec2 n=texture(uLN,q,-1.15).ra*2.-1.; ${TBN} normal=normalize(N0*.85-(X*n.x+Y*n.y)*m*.95);
+ vec3 tn=mix(vec3(1.12,1.02,.78),vec3(.84,1.,.98),hv); c*=tn*(.86+.28*fract(hv*7.3+vC.y*3.1)); float ao=.42+.58*vC.x; gAO=ao; roughnessFactor=mix(.60,.42,uWet); gSpecO=ao*.8;
+ gTrans=c*vec3(1.25,1.45,.50)*mix(.55,1.,vC.x); }
 else { vec3 q=vec3(vU,float(vL)); c=texture(uBA,q).rgb; vec2 n=texture(uBN,q).ra*2.-1.; ${TBN} normal=normalize(N0-(X*n.x+Y*n.y)*m*.9); float gb=smoothstep(0.,.55,vC.w); gAO=(.30+.70*vC.x)*mix(.40,1.,gb); c*=mix(vec3(.80,.62,.50),vec3(1.),smoothstep(.05,.85,vC.w)); roughnessFactor=mix(.88,.5,uWet*.7); c*=mix(1.,.62,uWet); }
 diffuseColor.rgb=c;` });
-    this.spec = [0, 1, 2].map(mk); this.mat = this.spec.map(o => standard({ side: T.DoubleSide }, o)); const o = { ...this.spec[2], castPars: `uniform highp sampler2DArray uLA; flat varying int vL; varying vec2 vU; varying vec4 vC;`, castDiscard: `if(vL>=128&&texture(uLA,vec3(vU,float(vL-128))).a<.42) discard;` }; this.cast = caster(o);
+    this.spec = [0, 1, 2].map(mk); this.mat = this.spec.map(o => standard({ side: T.DoubleSide }, o)); const o = { ...this.spec[2], castPars: `uniform highp sampler2DArray uLA; uniform float uRho[64]; flat varying int vL; varying vec2 vU; varying vec4 vC;`, castDiscard: `if(vL>=128){ float ml=max(0.,.5*log2(max(dot(dFdx(vU),dFdx(vU)),dot(dFdy(vU),dFdy(vU)))*262144.)); if(texture(uLA,vec3(vU,float(vL-128))).a<mix(.45,uRho[vL-128],smoothstep(.6,3.2,ml))) discard; }` }; this.cast = caster(o);
   }
   inst(cap, n = 3) { return Array.from({ length: n }, () => { const a = new T.InstancedBufferAttribute(new Float32Array(cap * 4), 4); a.setUsage(T.DynamicDrawUsage); return a; }); }
   // lưới từ GLB: mỗi mức chi tiết là một lệnh vẽ cho mọi cây cùng loài
@@ -91,13 +91,13 @@ diffuseColor.rgb=c;` });
     this.imp = new T.Mesh(g, standard({ side: T.DoubleSide }, { key: 'plantimp', uniforms: this.u, defines: '#define PLK_FOLIAGE\n#define PLK_GH 4.\n#define NSP ' + n + '\n', vPars: `attribute vec4 iP,iR,iV; uniform vec4 uSz[NSP]; uniform float uImpR; varying vec2 vU; flat varying vec4 vI; varying vec3 vR3; varying vec3 vD3; flat varying float vHv,vFd;`,
       vBegin: `vec3 cc_=cameraPosition-modelMatrix[3].xyz, dv_=cc_-iP.xyz; float dd_=length(dv_.xz); vec2 d_=dv_.xz/max(dd_,.01); vec4 sz_=uSz[int(iR.z+.5)]; float near_=uImpR*clamp(sz_.y*iP.w/14.,.30,1.35); vFd=sz_.w<.5?1.:clamp((dd_-near_)/(near_*${FADE}),0.,1.); vec2 lc_=vec2(d_.x*iR.x-d_.y*iR.y,d_.x*iR.y+d_.y*iR.x); float az_=atan(-lc_.y,lc_.x)/6.2831853*8.; az_=az_<0.?az_+8.:az_; float f0_=floor(az_); vI=vec4(sz_.z+mod(f0_,8.),sz_.z+mod(f0_+1.,8.),az_-f0_,0.); vR3=vec3(d_.y,0.,-d_.x); vD3=vec3(d_.x,0.,d_.y); vU=vec2(position.x*.5+.5,position.y); vHv=iR.w; float s_=iP.w*step(.001,vFd), h_=position.y*sz_.y*s_, sw_=sin(uTime*.83+iP.x*.071+iP.z*.093)*uWind*.0009*h_*position.y; transformed=iP.xyz+vR3*(position.x*sz_.x*s_*iV.x+sw_)+vec3(iV.z*h_,h_,iV.w*h_);`,
       fPars: `uniform highp sampler2DArray uIA; uniform mediump sampler2DArray uIN; varying vec2 vU; flat varying vec4 vI; varying vec3 vR3,vD3; flat varying float vHv,vFd; ${IGN2}`,
-      fSurf: `if(vFd<.999&&ign2(gl_FragCoord.xy+17.)<1.-vFd) discard; vec4 a=texture(uIA,vec3(vU,vI.x)),b=texture(uIA,vec3(vU,vI.y)); float k=smoothstep(.2,.8,vI.z); vec4 t=mix(a,b,k); float ml=max(0.,.5*log2(max(dot(dFdx(vU),dFdx(vU)),dot(dFdy(vU),dFdy(vU)))*65536.)), al=t.a*(1.+ml*.35);
+      fSurf: `if(vFd<.999&&ign2(gl_FragCoord.xy+17.)<1.-vFd) discard; vec4 a=texture(uIA,vec3(vU,vI.x),-.7),b=texture(uIA,vec3(vU,vI.y),-.7); float k=smoothstep(.2,.8,vI.z); vec4 t=mix(a,b,k); float ml=max(0.,.5*log2(max(dot(dFdx(vU),dFdx(vU)),dot(dFdy(vU),dFdy(vU)))*65536.)), al=t.a*(1.+min(ml,2.5)*.16);
 #ifdef PLK_A2C
 al=clamp((al-.40)/max(fwidth(al),.001)+.5,0.,1.); if(al<.03) discard; diffuseColor.a=al;
 #else
 if(al<.40) discard;
 #endif
-vec2 n=mix(texture(uIN,vec3(vU,vI.x)).ra,texture(uIN,vec3(vU,vI.y)).ra,k)*2.-1.; vec3 Nw=normalize(vR3*n.x*1.05+vec3(0.,n.y*.85+.28,0.)+vD3*(sqrt(max(0.,1.-dot(n,n)))*.55+.10)); normal=normalize((viewMatrix*vec4(Nw,0.)).xyz); vec3 c=t.rgb*mix(vec3(1.12,1.02,.78),vec3(.84,1.,.98),vHv)*(.90+.18*fract(vHv*7.3)); float ao=.55+.45*smoothstep(.0,.55,vU.y); gAO=ao; gSpecO=.35; roughnessFactor=.7; gTrans=c*vec3(1.15,1.30,.45)*.55; diffuseColor.rgb=c;` })); this.imp.frustumCulled = false; this.imp.visible = false; this.scene.add(this.imp);
+vec2 n=mix(texture(uIN,vec3(vU,vI.x)).ra,texture(uIN,vec3(vU,vI.y)).ra,k)*2.-1.; vec3 Nw=normalize(vR3*n.x*1.05+vec3(0.,n.y*.85+.28,0.)+vD3*(sqrt(max(0.,1.-dot(n,n)))*.55+.10)); normal=normalize((viewMatrix*vec4(Nw,0.)).xyz); vec3 c=t.rgb*mix(vec3(1.12,1.02,.78),vec3(.84,1.,.98),vHv)*(.90+.18*fract(vHv*7.3)); float ao=.62+.38*smoothstep(.0,.55,vU.y); gAO=ao; gSpecO=.35; roughnessFactor=.7; gTrans=c*vec3(1.25,1.45,.50)*.6; diffuseColor.rgb=c;` })); this.imp.frustumCulled = false; this.imp.visible = false; this.scene.add(this.imp);
     // tán cây và gốc cây trong ảnh nhìn từ trên: bóng râm khuếch tán, lá rụng, đất tối quanh gốc
     const cg = new T.InstancedBufferGeometry(); cg.setAttribute('position', new T.Float32BufferAttribute([-1, 0, -1, 1, 0, -1, 1, 0, 1, -1, 0, 1], 3)); cg.setIndex([0, 2, 1, 0, 3, 2]); [this.ca] = this.inst(4000, 1); cg.setAttribute('iP', this.ca); cg.instanceCount = 0; cg.boundingSphere = new T.Sphere(new T.Vector3(), 1e9);
     this.can = new T.Mesh(cg, null); this.can.frustumCulled = false; this.can.layers.set(GML); this.can.material = this.can.userData.gm = gmMat({ blending: T.CustomBlending, eq: T.MaxEquation, vPars: 'attribute vec4 iP; varying vec2 vQ; varying float vRr;', vBegin: 'vQ=position.xz; vRr=iP.w; transformed=iP.xyz+vec3(position.x,4.,position.z)*vec3(iP.w,1.,iP.w);', fPars: 'varying vec2 vQ; varying float vRr;', body: 'float d=length(vQ), m=d*vRr; o=vec4(0.,0.,smoothstep(1.,.35,d)*.9+1.2*exp(-m*m*1.6),-1000.);' }); this.scene.add(this.can);

@@ -6,7 +6,7 @@ import { hash } from '../core/util.js';
 
 export const F0 = () => { const f = frame(0, 0, 0, Math.PI); f.rx = 1; f.rz = 0; f.nx = 0; f.nz = 1; return f; };
 export function toGeo(o, dyn) {
-  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(o.p, 3)); g.setAttribute('normal', new T.BufferAttribute(o.n, 4, true)); g.setAttribute('aUv', new T.BufferAttribute(o.uv, 2)); g.setAttribute('aC', new T.BufferAttribute(o.c, 4, true)); g.setAttribute('aK', new T.BufferAttribute(o.k, 4)); g.setIndex(new T.BufferAttribute(o.i, 1)); const n = o.i.length; g.addGroup(0, n - o.cut, 0); if (o.cut) g.addGroup(n - o.cut, o.cut, 1); return g;
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(o.p, 3)); g.setAttribute('normal', new T.BufferAttribute(o.n, 4, true)); g.setAttribute('aUv', new T.BufferAttribute(o.uv, 2)); g.setAttribute('aC', new T.BufferAttribute(o.c, 4, true)); g.setAttribute('aK', new T.BufferAttribute(o.k, 4)); g.setAttribute('aH', new T.BufferAttribute(o.h, 4, true)); g.setIndex(new T.BufferAttribute(o.i, 1)); const n = o.i.length; g.addGroup(0, n - o.cut, 0); if (o.cut) g.addGroup(n - o.cut, o.cut, 1); return g;
 }
 // bánh xe quanh trục x
 export function wheel(B, f, s, h, q, r, w, n = 12, rim = 0x9aa0a6, hub = .5) {

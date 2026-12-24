@@ -98,8 +98,9 @@ if(d.y<0.) c=mix(c,uGroundL,uEnv>.5?smoothstep(.02,-.10,d.y):smoothstep(0.,-.05,
     // không khí và sương
     const dawn = smooth(4.4, 5.6, this.hour) * (1 - smooth(6.9, 8.4, this.hour)), mist = Math.max(w.mist, dawn * .42), hk = w.haze * (1 + dawn * 1.1); G.uBeta.value.set(9.5e-6 + 4.6e-5 * hk, 1.95e-5 + 4.7e-5 * hk, 4.3e-5 + 4.9e-5 * hk);
     G.uMist.value.set(mist * .0052 + w.rain * .0006, .034 - .016 * w.mist, this.fogY ?? 60, .62); G.uMistC.value.set(...mixE.map(v => v / Math.PI * .92));
-    // phơi sáng cơ sở: mắt thích nghi một phần, nên chiều và đêm vẫn tối hơn trưa
-    const a = .17 * (lum(mixE) + lum(direct) * .8 + (useMoon ? lum(moonE) * .6 : lum(sun) * .16)) / Math.PI + .0011; this.exposure = clamp(.098 / Math.pow(a, .84), .35, 13) * (1 + w.hot * .06);
+    // Phơi sáng cơ sở như máy đo sáng: trung bình có trọng số của mặt đất, tường và bầu trời, đưa về mức xám trung bình.
+    // Kiểm tra: thẻ xám 18% giữa nắng trưa phải ra khoảng 0,16 sau khi nhân phơi sáng.
+    const lE = lum(mixE), lS = lum(sun), Eh = lE + lum(direct), avg = .45 * .17 * Eh / Math.PI + .20 * .40 * (lE * .7 + lS * .5 * Math.sqrt(Math.max(0, 1 - sy * sy))) / Math.PI + .35 * lE / Math.PI + (useMoon ? lum(moonE) * .03 : 0) + .0006; this.exposure = clamp(.155 / Math.pow(avg, .90) * Math.pow(.18, -.10), .5, 14) * (1 + w.hot * .06);
     G.uWind.value = w.wind; G.uWet.value = w.wet; G.uRain.value = w.rain; G.uNight.value = night; G.uHour.value = this.hour; G.uSeason.value = w.season; G.uCloudP.value.set(this.off.x, this.off.y, cov, (1 - grey) * smooth(-1, 6, el)); this.off.x += dt * 26 * w.wind; this.off.y += dt * 11 * w.wind;
     const lamp = Math.max(1 - smooth(-3.5, 1.2, el), smooth(.5, .9, w.rain) * .6); this.lamp = G.uLampOn.value = lamp; const h = this.hour, late = h < 4.5 ? 0 : h < 6 ? smooth(4.5, 6, h) : h < 21 ? 1 : 1 - smooth(21, 23.6, h); this.late = late;
     this.lit = [lerp(.07, .62, late) * (h > 5 && h < 17 ? .4 : 1), h > 6 && h < 21.5 ? .92 : h >= 21.5 && h < 23.5 ? .4 : .1, lamp * lerp(.25, 1, late) * .95];

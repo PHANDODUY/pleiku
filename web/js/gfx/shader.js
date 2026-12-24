@@ -102,6 +102,9 @@ const LIGHT_FN = /* glsl */`
 uniform vec3 uSH[9],uBounce,uKeyDir,uKeyV,uKeyE; uniform float uLampOn;
 varying vec3 vW; varying float vGH;
 float gAO,gSpecO; vec3 gTrans;
+#ifdef PLK_BAKE
+uniform int uBake; vec4 gBk;
+#endif
 vec3 shE(vec3 n){ return max(uSH[0]*.886227+(uSH[1]*n.y+uSH[2]*n.z+uSH[3]*n.x)*1.023328+(uSH[4]*(n.x*n.y)+uSH[5]*(n.y*n.z)+uSH[7]*(n.x*n.z))*.858086+uSH[6]*(.743125*n.z*n.z-.247708)+uSH[8]*.429043*(n.x*n.x-n.y*n.y),vec3(0.)); }
 #if PROBES == 1
 uniform highp sampler3D uPrb; uniform vec4 uPrbO; // tâm x, z; w: đã sẵn sàng
@@ -128,7 +131,7 @@ gSun=sunShadow(vW,uKeyDir,.6,gl_FragCoord.xy)*cloudShade(vW);
 #else
 if(dot(gGn,uKeyDir)>-.05) gSun=sunShadow(vW,gGn,gNL,gl_FragCoord.xy)*cloudShade(vW);
 #endif
-IncidentLight gL; gL.direction=uKeyV; gL.visible=true; gL.color=uKeyE*gSun*mix(1.,gAO,.35);
+IncidentLight gL; gL.direction=uKeyV; gL.visible=true; gL.color=uKeyE*gSun;
 RE_Direct(gL,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);
 #ifdef PLK_FOLIAGE
 { float bk=clamp(dot(-gNw,uKeyDir),0.,1.), fw=pow(clamp(dot(-gVw,uKeyDir),0.,1.),4.); reflectedLight.directDiffuse+=gTrans*uKeyE*gSun*(bk*.75+fw*.55*(.4+.6*bk)+.06)*RECIPROCAL_PI; }
@@ -146,6 +149,9 @@ if(uLampOn>.004){ vec2 lc=(vW.xz-uLampO.xy)*uLampO.z; if(lc.x>=0.&&lc.y>=0.&&lc.
 vec3 gE=shE(gNw); float gV=1.;
 #if PROBES == 1
 gV=skyVis(vW,gNw);
+#ifdef PLK_FOLIAGE
+gV=mix(gV,1.,.6);
+#endif
 #endif
 gE=gE*gV+uBounce*(1.-gV);
 #ifdef PLK_FOLIAGE
@@ -170,7 +176,10 @@ RE_IndirectSpecular(radiance,gE,clearcoatRadiance,geometryPosition,geometryNorma
 const OUT_MAIN = kind => /* glsl */`
 vec3 gTr,gIn; airTI(vW,cameraPosition,uKeyE,uKeyDir,gTr,gIn); vec3 gCol=outgoingLight*gTr+gIn;
 ${kind === 'blend' ? 'gl_FragColor=vec4(gCol,diffuseColor.a);' : kind === 'a2c' ? 'gl_FragColor=vec4(gCol,diffuseColor.a);' : '\n#ifdef PLK_A2C\ngl_FragColor=vec4(gCol,diffuseColor.a);\n#else\nfloat gInd=dot((reflectedLight.indirectDiffuse+reflectedLight.indirectSpecular)*gTr,vec3(.3,.6,.1))/max(dot(gCol,vec3(.3,.6,.1)),1e-5); gl_FragColor=vec4(gCol,clamp(gInd,0.,1.));\n#endif\n'}
-gl_FragColor.rgb=min(gl_FragColor.rgb,vec3(600.));
+gl_FragColor.rgb=clamp(gl_FragColor.rgb,vec3(0.),vec3(600.));
+#ifdef PLK_BAKE
+gl_FragColor=gBk;
+#endif
 `;
 
 const V_PARS = /* glsl */`

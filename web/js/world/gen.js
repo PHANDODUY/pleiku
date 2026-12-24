@@ -3,7 +3,7 @@ import { COVER } from './data.js';
 import { hash, clamp, lerp } from '../core/util.js';
 import { K, bigUV, BIG, CELL, cellUV } from './atlas.js';
 import { buildTrims, roadY, bridgeY } from './roadnet.js';
-import { Buf, frame, box, rect, beam, lathe } from './meshbuf.js';
+import { Buf, frame, box, rect, beam, lathe, tri3 } from './meshbuf.js';
 import { tube, cottage, villa, hall, tower, TINS, WALLS } from './houses.js';
 import { ZONES, specials } from './zones.js';
 
@@ -82,34 +82,46 @@ export class Gen {
     return (x, z) => { const i = Math.floor((x - ox) / 4), j = Math.floor((z - oz) / 4); return i < 0 || j < 0 || i >= n || j >= n ? 0 : o[j * n + i]; };
   }
 
-  buildings(c, B, P) {
-    const W = this.W, ox = W.x0 + (c % W.nx) * W.chunk, oz = W.z0 + (c / W.nx | 0) * W.chunk;
+  // điểm mẫu dọc các đường trong ô, để biết mặt tiền cách mép vỉa hè bao xa
+  roadGrid(c) {
+    if (this.rgC === c) return this.rg; const W = this.W, g = new Map(), q = [0, 0, 0, 0]; for (const e of W.edgesIn(c)) { if (W.ec[e] > 7) continue; const r = W.ew[e] / 2 + W.es[e]; for (let s = 0; s <= W.elen[e]; s += 2.5) { W.at(e, s, q); const k = Math.floor(q[0] / 8) + ',' + Math.floor(q[1] / 8); let l = g.get(k); if (!l) g.set(k, l = []); l.push(q[0], q[1], r); } } this.rgC = c; return this.rg = g;
+  }
+  frontDist(c, x, z, nx, nz) { const g = this.roadGrid(c); for (let q = .2; q < 13; q += .4) { const X = x + nx * q, Z = z + nz * q, i = Math.floor(X / 8), j = Math.floor(Z / 8); for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const l = g.get((i + a) + ',' + (j + b)); if (l) for (let k = 0; k < l.length; k += 3) if ((l[k] - X) ** 2 + (l[k + 1] - Z) ** 2 < l[k + 2] ** 2) return q; } } return 99; }
+  // đồ vật gắn với nhà. lod 1: đồ dưới đất thấy từ xa (xe đậu, bàn ghế); lod 0: đồ chỉ hiện khi tới gần
+  propsFor(out, ox, oz, lod) {
+    const W = this.W, put = (f, k, s, q, h, a, sc, gr) => { const x = f.x + f.rx * s + f.nx * q + ox, z = f.z + f.rz * s + f.nz * q + oz; (out[k] ||= []).push(x, gr ? W.H(x, z) + .17 : f.y + h, z, Math.atan2(f.nx, f.nz) + a, sc, hash(x * 10 | 0, z * 10 | 0, 3)); }, no = () => {};
+    return lod ? { shop: 1, d0: 0, at: (f, k, s, q, h, a, sc) => put(f, k, s, q, h, a, sc, 1), at0: no } : { shop: 1, d0: 1, at: no, at0: (f, k, s, q, h, a, sc) => put(f, k, s, q, h, a, sc, h < .3 && q > .3) };
+  }
+  // only: hàm lọc theo tâm nhà, dùng khi dựng chi tiết cho một góc nhỏ của ô
+  buildings(c, B, P, only) {
+    const W = this.W, ox = W.x0 + (c % W.nx) * W.chunk, oz = W.z0 + (c / W.nx | 0) * W.chunk; B.P = P;
     for (let i = W.bptr[c]; i < W.bptr[c + 1]; i++) {
-      const x = W.bx[i], z = W.bz[i]; if (ZONES.some(q => q.clear && Math.hypot(x - q.x, z - q.z) < q.clear)) continue;
+      const x = W.bx[i], z = W.bz[i]; if (only && !only(x, z)) continue; if (ZONES.some(q => q.clear && Math.hypot(x - q.x, z - q.z) < q.clear)) continue;
       const a = W.ba[i], cs = Math.cos(a), sn = Math.sin(a), nx = sn, nz = -cs, w = W.bw[i], d = W.bd[i], fl = W.bf[i], t = W.bt[i], cl = W.bc[i], seed = hash(i, 91) * 1e9 | 0, sp = this.sp.get(i), nm = this.named[i];
       const street = cl <= 3 ? 150 : cl === 4 ? 90 : cl === 5 ? 60 : 30, urban = W.coverAt(x, z) === COVER.URBAN || cl <= 4;
-      const place = (s, W2, fn, extra = 0) => { const fx = x + nx * (d / 2 + extra) - cs * s, fz = z + nz * (d / 2 + extra) - sn * s, y = W.H(fx, fz) + .16; let lo = y; for (const u of [-.5, .5]) for (const v of [0, 1]) lo = Math.min(lo, W.H(fx - cs * u * W2 - nx * v * d, fz - sn * u * W2 - nz * v * d)); fn(frame(fx - ox, y, fz - oz, a), lo - y - .3); };
-      const Q = P && ((k, px, pz, r, s, sd) => P(k, px + ox, pz + oz, r, s, sd));
-      if (sp) { place(0, w, (f, lo) => sp.build(B, f, w, d, fl, seed, lo, street, Q)); continue; }
-      const big = nm ? bigUV(Math.max(0, BIG.findIndex(b => b === (nm.n || nm).toUpperCase?.()))) : null;
-      if (fl >= 5 && w * d > 90 || nm) { place(0, w, (f, lo) => tower(B, f, w, d, fl, t || 9, seed, lo, street, nm && BIG.includes((nm.n || nm).toUpperCase()) ? big : null)); continue; }
-      if (fl <= 2 && (w > 24 || (w > 15 && d > 20)) && !(urban && cl <= 3)) { place(0, w, (f, lo) => hall(B, f, w, d, fl, t, seed, lo, street)); continue; }
+      const place = (s, W2, D2, fn) => { const fx = x + nx * d / 2 - cs * s, fz = z + nz * d / 2 - sn * s, y = W.H(fx, fz) + .16; let lo = y; for (const u of [-.5, .5]) for (const v of [0, 1]) lo = Math.min(lo, W.H(fx - cs * u * W2 - nx * v * d, fz - sn * u * W2 - nz * v * d)); let fd = this.frontDist(c, fx, fz, nx, nz); if (fd > 13) fd = urban ? 2.2 : 0; B.hc = [clamp(Math.round(fx - nx * D2 / 2 - ox), 0, 255), clamp(Math.round(fz - nz * D2 / 2 - oz), 0, 255), 0, B.lod === 0 ? 2 : 1]; fn(frame(fx - ox, y, fz - oz, a), lo - y - .3, fd); };
+      if (sp) { place(0, w, d, (f, lo, fd) => sp.build(B, f, w, d, fl, seed, lo, street, P, fd)); continue; }
+      const key = nm && (nm.n || nm).toUpperCase?.(), big = key && BIG.includes(key) ? bigUV(BIG.indexOf(key)) : null;
+      if (fl >= 5 && w * d > 90 || nm) { place(0, w, d, (f, lo, fd) => tower(B, f, w, d, fl, t || 9, seed, lo, street, big, fd)); continue; }
+      if (fl <= 2 && (w > 24 || (w > 15 && d > 20)) && !(urban && cl <= 3)) { place(0, w, d, (f, lo, fd) => hall(B, f, w, d, fl, t, seed, lo, street, fd)); continue; }
       const row = urban && (fl > 1 || t || cl <= 3) && w > 8.2 && !(fl === 2 && w < 13 && cl >= 5 && !t), n = row ? Math.max(2, Math.round(w / 5)) : 1, lw = w / n;
       for (let k = 0; k < n; k++) {
         const sd = seed + k * 7919, r = hash(sd, 5), s = -w / 2 + lw * (k + .5), main = cl <= 3 || (cl === 4 && r < .22), T = k === (n >> 1) ? t : main ? (hash(sd, 8) < .62 ? 1 + (hash(sd, 9) * 13 | 0) : 0) : 0, F = clamp(fl + (n > 1 ? (r < .25 ? 1 : r > .8 ? -1 : 0) : 0), 1, 7), dd = Math.min(d, n > 1 ? 22 : 40);
-        place(s, lw, (f, lo) => {
-          if (F === 1 && !(row && cl <= 3)) cottage(B, f, lw, dd, T, sd, lo, street, Q); else if (F <= 2 && n === 1 && w > 8 && !T) villa(B, f, lw, dd, F, sd, lo, street); else tube(B, f, lw, dd, F, T, sd, lo, street, Q, (k === 0 ? 1 : 0) | (k === n - 1 ? 2 : 0));
+        place(s, lw, dd, (f, lo, fd) => {
+          if (F === 1 && !(row && cl <= 3)) cottage(B, f, lw, dd, T, sd, lo, street, P, fd); else if (F <= 2 && n === 1 && w > 8 && !T) villa(B, f, lw, dd, F, sd, lo, street, P, fd); else tube(B, f, lw, dd, F, T, sd, lo, street, P, (k === 0 ? 1 : 0) | (k === n - 1 ? 2 : 0), fd);
         });
       }
-    }
+    } B.hc = [0, 0, 0, 0];
   }
+  // hình học chi tiết cho các nhà trong một góc 64 m của ô (chỉ tải quanh người chơi)
+  detail(c, i, j) { const W = this.W, S = 64, ox = W.x0 + (c % W.nx) * W.chunk, oz = W.z0 + (c / W.nx | 0) * W.chunk, B = new Buf(32768), props = {}; B.lod = 0; this.buildings(c, B, this.propsFor(props, ox, oz, 0), (x, z) => Math.floor((x - ox) / S) === i && Math.floor((z - oz) / S) === j); const o = { c, sub: 1, i, j, wall: B.done(), props: {} }; for (const k in props) o.props[k] = new Float32Array(props[k]); return o; }
   // nhà ở xa: hộp có hoa văn cửa sổ vẽ bằng shader
   farBuildings(c, B) {
     const W = this.W, ox = W.x0 + (c % W.nx) * W.chunk, oz = W.z0 + (c / W.nx | 0) * W.chunk;
     for (let i = W.bptr[c]; i < W.bptr[c + 1]; i++) {
-      const x = W.bx[i], z = W.bz[i]; if (ZONES.some(q => q.clear && Math.hypot(x - q.x, z - q.z) < q.clear)) continue; const a = W.ba[i], w = W.bw[i], d = W.bd[i], fl = W.bf[i], sd = hash(i, 91) * 1e9 | 0, y = W.H(x, z) - .6, h = (fl === 1 ? 3.6 : fl * 3.35 + .8) + .6, f = frame(x + Math.sin(a) * d / 2 - ox, y, z - Math.cos(a) * d / 2 - oz, a), wall = WALLS[hash(sd, 1) * WALLS.length | 0], tin = TINS[hash(sd, 10) * TINS.length | 0]; f.seed = hash(sd, 7) * 255 | 0; f.lit = W.bc[i] <= 3 ? 120 : 50;
-      box(B, f, -w / 2, w / 2, 0, h, -d, 0, wall, 27, 'FBLR', .8, 1); if (fl > 2 && hash(sd, 9) > .45) rect(B, f, [-w / 2, h, 0], [w, 0, 0], [0, 0, -d], null, 0xa8a49b, K.CEMENT); else { const m = d / 2, r = Math.min(w, d) * .18; rect(B, f, [-w / 2 - .3, h, .3], [w + .6, 0, 0], [0, r, -m - .3], null, tin, K.TIN); rect(B, f, [w / 2 + .3, h, -d - .3], [-w - .6, 0, 0], [0, r, m + .3], null, tin, K.TIN); }
-    }
+      const x = W.bx[i], z = W.bz[i]; if (ZONES.some(q => q.clear && Math.hypot(x - q.x, z - q.z) < q.clear)) continue; const a = W.ba[i], w = W.bw[i], d = W.bd[i], fl = W.bf[i], sd = hash(i, 91) * 1e9 | 0, y = W.H(x, z) - .6, h = (fl === 1 ? 3.6 : fl * 3.35 + .4), f = frame(x + Math.sin(a) * d / 2 - ox, y + .6, z - Math.cos(a) * d / 2 - oz, a), wc = WALLS[hash(sd, 1) * WALLS.length | 0], tin = TINS[hash(sd, 10) * TINS.length | 0]; f.seed = hash(sd, 7) * 255 | 0; f.lit = W.bc[i] <= 3 ? 120 : 50; B.hc = [0, 0, hash(sd, 4) * 8 | 0, 0];
+      box(B, f, -w / 2, w / 2, 0, h, -d, 0, wc, K.FARWALL, 'FBLR', .8, 1); box(B, f, -w / 2, w / 2, -.6, 0, -d, 0, 0x8d877e, K.CEMENT, 'FBLR', .6); if (fl > 2 && hash(sd, 9) > .42) { rect(B, f, [-w / 2, h, 0], [w, 0, 0], [0, 0, -d], null, 0x9d998f, K.CONCRETE); if (d > 6) box(B, f, -w * .3, w * .1, h, h + 2.4, -d * .8, -d * .45, tin, K.TIN, 'FBLRT', .9); } else { const m = d / 2, r = Math.min(w, d) * .18; rect(B, f, [-w / 2 - .3, h, .3], [w + .6, 0, 0], [0, r, -m - .3], null, tin, K.TIN); rect(B, f, [w / 2 + .3, h, -d - .3], [-w - .6, 0, 0], [0, r, m + .3], null, tin, K.TIN); tri3(B, f, [w / 2, h, 0], [w / 2, h, -d], [w / 2, h + r, -m], wc, K.PLASTER, .9); tri3(B, f, [-w / 2, h, -d], [-w / 2, h, 0], [-w / 2, h + r, -m], wc, K.PLASTER, .9); }
+    } B.hc = [0, 0, 0, 0];
   }
 
   // cột điện, dây, đèn đường, cây phố, dải phân cách, đèn tín hiệu
@@ -144,7 +156,7 @@ export class Gen {
   }
   chunk(c, near) {
     const W = this.W, B = new Buf(near ? 16384 : 4096), props = {}, wires = [], trees = [], P = (k, x, z, r, s, sd) => (props[k] ||= []).push(x, W.H(x, z) + (k === 'hedge' ? .2 : .14), z, r, s, sd), occ = this.occupancy(c);
-    if (near) { this.buildings(c, B, P); this.street(c, B, P, wires, trees); } else { this.farBuildings(c, B); this.street(c, new Buf(16), () => {}, [], trees); }
+    B.lod = 1; if (near) { this.buildings(c, B, this.propsFor(props, W.x0 + (c % W.nx) * W.chunk, W.z0 + (c / W.nx | 0) * W.chunk, 1)); this.street(c, B, P, wires, trees); } else { this.farBuildings(c, B); this.street(c, new Buf(16), () => {}, [], trees); }
     this.forest(c, occ, trees, !near); const o = { c, near, road: this.roads(c, near), wall: B.done(), trees: new Float32Array(trees), wires: near ? new Float32Array(wires) : null, props: {} }; for (const k in props) o.props[k] = new Float32Array(props[k]); return o;
   }
 }

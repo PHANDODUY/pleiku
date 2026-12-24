@@ -3,8 +3,8 @@
  "files": {
   "models/vegetation/broad": {
    "url": "models/vegetation/broad.glb",
-   "bytes": 447896,
-   "hash": "5350077637",
+   "bytes": 447884,
+   "hash": "f1ac8d8d83",
    "tris": {
     "LOD0": 13916,
     "LOD1": 2819,
@@ -27,8 +27,8 @@
   },
   "models/vegetation/bush_a": {
    "url": "models/vegetation/bush_a.glb",
-   "bytes": 96636,
-   "hash": "907bf43c5a",
+   "bytes": 96612,
+   "hash": "e4edd5547d",
    "tris": {
     "LOD0": 2700,
     "LOD1": 620,
@@ -51,8 +51,8 @@
   },
   "models/vegetation/bush_b": {
    "url": "models/vegetation/bush_b.glb",
-   "bytes": 48680,
-   "hash": "8f57caf0a8",
+   "bytes": 48668,
+   "hash": "b253753316",
    "tris": {
     "LOD0": 1236,
     "LOD1": 300,
@@ -75,12 +75,12 @@
   },
   "models/vegetation/ficus1": {
    "url": "models/vegetation/ficus1.glb",
-   "bytes": 357396,
-   "hash": "60fa071148",
+   "bytes": 432772,
+   "hash": "2c3b851331",
    "tris": {
-    "LOD0": 10240,
-    "LOD1": 2000,
-    "LOD2": 320
+    "LOD0": 13639,
+    "LOD1": 2660,
+    "LOD2": 440
    },
    "ext": [
     "EXT_meshopt_compression",
@@ -100,12 +100,12 @@
   },
   "models/vegetation/ficus2": {
    "url": "models/vegetation/ficus2.glb",
-   "bytes": 345012,
-   "hash": "3903e7a2fb",
+   "bytes": 414280,
+   "hash": "7f39cf5db6",
    "tris": {
-    "LOD0": 9760,
-    "LOD1": 1940,
-    "LOD2": 311
+    "LOD0": 12919,
+    "LOD1": 2540,
+    "LOD2": 415
    },
    "ext": [
     "EXT_meshopt_compression",
@@ -125,12 +125,12 @@
   },
   "models/vegetation/ficus3": {
    "url": "models/vegetation/ficus3.glb",
-   "bytes": 336560,
-   "hash": "702322041f",
+   "bytes": 399304,
+   "hash": "0b4f8dd7f8",
    "tris": {
-    "LOD0": 9519,
-    "LOD1": 1880,
-    "LOD2": 303
+    "LOD0": 12428,
+    "LOD1": 2420,
+    "LOD2": 399
    },
    "ext": [
     "EXT_meshopt_compression",
@@ -150,12 +150,12 @@
   },
   "models/vegetation/pine_a": {
    "url": "models/vegetation/pine_a.glb",
-   "bytes": 346484,
-   "hash": "ee29ee9650",
+   "bytes": 390120,
+   "hash": "95aab24887",
    "tris": {
-    "LOD0": 10645,
-    "LOD1": 2108,
-    "LOD2": 304
+    "LOD0": 12636,
+    "LOD1": 2411,
+    "LOD2": 360
    },
    "ext": [
     "EXT_meshopt_compression",
@@ -175,12 +175,12 @@
   },
   "models/vegetation/pine_c": {
    "url": "models/vegetation/pine_c.glb",
-   "bytes": 305908,
-   "hash": "1ca87baab0",
+   "bytes": 346236,
+   "hash": "6f6fb7958f",
    "tris": {
-    "LOD0": 9543,
-    "LOD1": 1699,
-    "LOD2": 284
+    "LOD0": 11312,
+    "LOD1": 1999,
+    "LOD2": 340
    },
    "ext": [
     "EXT_meshopt_compression",
@@ -200,12 +200,12 @@
   },
   "models/vegetation/pine_s": {
    "url": "models/vegetation/pine_s.glb",
-   "bytes": 176424,
-   "hash": "33a81648a2",
+   "bytes": 213856,
+   "hash": "7b98cfff27",
    "tris": {
-    "LOD0": 5800,
-    "LOD1": 1160,
-    "LOD2": 208
+    "LOD0": 7533,
+    "LOD1": 1400,
+    "LOD2": 248
    },
    "ext": [
     "EXT_meshopt_compression",
@@ -224,12 +224,12 @@
   },
   "models/vegetation/small": {
    "url": "models/vegetation/small.glb",
-   "bytes": 208916,
-   "hash": "d6d0cc2c51",
+   "bytes": 260248,
+   "hash": "3b22723dce",
    "tris": {
-    "LOD0": 6788,
-    "LOD1": 1359,
-    "LOD2": 237
+    "LOD0": 8948,
+    "LOD1": 1779,
+    "LOD2": 301
    },
    "ext": [
     "EXT_meshopt_compression",
@@ -246,6 +246,60 @@
      9
     ]
    }
+  },
+  "textures/building/facade_a_256": {
+   "url": "textures/building/facade_a_256.ktx2",
+   "bytes": 284529,
+   "hash": "cc6a956edc",
+   "w": 256,
+   "h": 256,
+   "layers": 23,
+   "levels": 9
+  },
+  "textures/building/facade_a_512": {
+   "url": "textures/building/facade_a_512.ktx2",
+   "bytes": 917652,
+   "hash": "371d1b3ddc",
+   "w": 512,
+   "h": 512,
+   "layers": 23,
+   "levels": 10
+  },
+  "textures/building/facade_m_256": {
+   "url": "textures/building/facade_m_256.ktx2",
+   "bytes": 137961,
+   "hash": "9d6f0dfdcd",
+   "w": 256,
+   "h": 256,
+   "layers": 23,
+   "levels": 9
+  },
+  "textures/building/facade_m_512": {
+   "url": "textures/building/facade_m_512.ktx2",
+   "bytes": 359654,
+   "hash": "b2d937de8f",
+   "w": 512,
+   "h": 512,
+   "layers": 23,
+   "levels": 10
+  },
+  "textures/building/facade_n_256": {
+   "url": "textures/building/facade_n_256.ktx2",
+   "bytes": 112868,
+   "hash": "ea1cbd93ae",
+   "w": 256,
+   "h": 256,
+   "layers": 23,
+   "levels": 9
+  },
+  "textures/building/facade_n_512": {
+   "url": "textures/building/facade_n_512.ktx2",
+   "bytes": 604579,
+   "hash": "25b3072ddf",
+   "w": 512,
+   "h": 512,
+   "layers": 23,
+   "levels": 10
   },
   "textures/terrain/surface_a_1k": {
    "url": "textures/terrain/surface_a_1k.ktx2",
@@ -321,8 +375,8 @@
   },
   "textures/vegetation/imp_a_128": {
    "url": "textures/vegetation/imp_a_128.ktx2",
-   "bytes": 373125,
-   "hash": "3ccf7904fc",
+   "bytes": 382357,
+   "hash": "3868aa308a",
    "w": 128,
    "h": 128,
    "layers": 80,
@@ -330,8 +384,8 @@
   },
   "textures/vegetation/imp_a_256": {
    "url": "textures/vegetation/imp_a_256.ktx2",
-   "bytes": 1185372,
-   "hash": "c1e948c38e",
+   "bytes": 1213797,
+   "hash": "ec130b240a",
    "w": 256,
    "h": 256,
    "layers": 80,
@@ -339,8 +393,8 @@
   },
   "textures/vegetation/imp_n_128": {
    "url": "textures/vegetation/imp_n_128.ktx2",
-   "bytes": 409211,
-   "hash": "3499205409",
+   "bytes": 409713,
+   "hash": "f7a618201d",
    "w": 128,
    "h": 128,
    "layers": 80,
@@ -348,8 +402,8 @@
   },
   "textures/vegetation/imp_n_256": {
    "url": "textures/vegetation/imp_n_256.ktx2",
-   "bytes": 1285984,
-   "hash": "0e499919c8",
+   "bytes": 1282670,
+   "hash": "41cc27f5fa",
    "w": 256,
    "h": 256,
    "layers": 80,
@@ -357,8 +411,8 @@
   },
   "textures/vegetation/leaf_a_256": {
    "url": "textures/vegetation/leaf_a_256.ktx2",
-   "bytes": 535369,
-   "hash": "d931f62c0d",
+   "bytes": 543699,
+   "hash": "53f1577cc3",
    "w": 256,
    "h": 256,
    "layers": 30,
@@ -366,8 +420,8 @@
   },
   "textures/vegetation/leaf_a_512": {
    "url": "textures/vegetation/leaf_a_512.ktx2",
-   "bytes": 1698579,
-   "hash": "633c5ce428",
+   "bytes": 1696253,
+   "hash": "f472d91ebf",
    "w": 512,
    "h": 512,
    "layers": 30,
@@ -375,8 +429,8 @@
   },
   "textures/vegetation/leaf_n_256": {
    "url": "textures/vegetation/leaf_n_256.ktx2",
-   "bytes": 638133,
-   "hash": "c0232fa6ef",
+   "bytes": 623189,
+   "hash": "8f600edfa6",
    "w": 256,
    "h": 256,
    "layers": 30,
@@ -384,8 +438,8 @@
   },
   "textures/vegetation/leaf_n_512": {
    "url": "textures/vegetation/leaf_n_512.ktx2",
-   "bytes": 2135235,
-   "hash": "d261dec7f8",
+   "bytes": 2049207,
+   "hash": "b7cb5da48c",
    "w": 512,
    "h": 512,
    "layers": 30,

@@ -25,8 +25,9 @@ def rgb(p):  # vài bản đồ pháp tuyến của Poly Haven là EXR 16-bit d�
         import OpenEXR
         with OpenEXR.File(p) as f: c = f.channels(); a = c['RGB'].pixels if 'RGB' in c else c['RGBA'].pixels[..., :3] if 'RGBA' in c else np.dstack([c[k].pixels for k in 'RGB'])
         return Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8))
+rho = dict(leaf=[], imp=[])  # phần đặc của từng ảnh, để giữ độ thưa của tán khi nhìn xa
 def save(kind, i, pa, pn, size):
-    a = np.asarray(Image.open(pa).convert('RGBA')); Image.fromarray(fill(a)).resize((size, size), Image.LANCZOS).save(f'{OUT}/{kind}/A{i:02d}.png', compress_level=1)
+    a = np.asarray(Image.open(pa).convert('RGBA')); rho[kind].append(round(float((a[..., 3] > 115).mean()), 3)); Image.fromarray(fill(a)).resize((size, size), Image.LANCZOS).save(f'{OUT}/{kind}/A{i:02d}.png', compress_level=1)
     n = np.asarray(Image.open(pn).convert('RGBA')); m = fill(n)[..., :3]; Image.fromarray(m).resize((size, size), Image.LANCZOS).save(f'{OUT}/{kind}/N{i:02d}.png', compress_level=1)
 
 leaf, bark, names, nl, ni, meta, blob = {}, {}, [], 0, 0, [], None
@@ -65,4 +66,4 @@ for key in ORDER:
         aux = np.zeros((len(P), 4), np.uint8); aux[:, 0] = A; aux[:, 1] = np.clip(X[:, 1], 0, 1) * 255; aux[:, 2] = X[:, 2] * 255; aux[:, 3] = X[:, 0] * 255; idx = j.astype(np.uint32)
         lods.append(dict(nv=len(P), ni=len(idx), S=S, uvS=us, p=put(np.round(p).astype(np.int16)), n=put(np.round(n8).astype(np.int8)), u=put(u16), a=put(aux), i=put(idx), tris=len(idx) // 3)); print(key, 'mức', l, 'đỉnh', len(P), 'tam giác', len(idx) // 3, '(thân', nt // 3, ') uv x', us)
     m = dict(id=key, H=round(M['H'], 3), R=round(M['R'], 3), leaf=leaf[sh], imp=imp, bark=blay, tris=[l['tris'] for l in lods], src=FILE.get(key)); meta.append(m); json.dump(dict(m, lods=lods), open(f'{OUT}/glb/{key}.json', 'w')); open(f'{OUT}/glb/{key}.bin', 'wb').write(bytes(blob))
-json.dump(dict(plants=meta, leaf=nl, imp=ni, bark=len(bark), barks=names), open(f'{OUT}/plants.json', 'w'), ensure_ascii=False, indent=1); js = '// Tạo tự động bởi tools/pack_plants.py. Không sửa tay.\nexport const LAYERS = ' + json.dumps(dict(leaf=nl, imp=ni, bark=len(bark))) + ';\nexport const SPECIES = [\n' + ''.join('  ' + json.dumps({k: m[k] for k in ('id', 'H', 'R', 'leaf', 'imp', 'tris')}) + ',\n' for m in meta) + '];\n'; open(HERE + '/../web/js/world/plantlist.js', 'w').write(js); print('lá', nl, 'nhìn xa', ni, 'vỏ', len(bark), names)
+json.dump(dict(plants=meta, leaf=nl, imp=ni, bark=len(bark), barks=names), open(f'{OUT}/plants.json', 'w'), ensure_ascii=False, indent=1); js = '// Tạo tự động bởi tools/pack_plants.py. Không sửa tay.\nexport const LAYERS = ' + json.dumps(dict(leaf=nl, imp=ni, bark=len(bark))) + ';\nexport const RHO = ' + json.dumps(rho) + ';\nexport const SPECIES = [\n' + ''.join('  ' + json.dumps({k: m[k] for k in ('id', 'H', 'R', 'leaf', 'imp', 'tris')}) + ',\n' for m in meta) + '];\n'; open(HERE + '/../web/js/world/plantlist.js', 'w').write(js); print('lá', nl, 'nhìn xa', ni, 'vỏ', len(bark), names)
