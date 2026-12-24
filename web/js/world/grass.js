@@ -32,7 +32,7 @@ float le_=.10+.42*r2; // nghiêng ra xa mắt nhìn để thấy được mặt 
 float g1=textureLod(uNoise,Pw_*.021-uTime*vec2(.031,.012)*(.6+uWind),0.).r, w_=(g1-.32)*1.35*uWind+sin(uTime*(2.7+r2*2.)+r3*40.+position.x*1.3)*.06*uWind; vec2 b_=up_*le_+vec2(.92,.38)*w_*.55; vec2 pu_=Pw_-uPush.xy; float pd_=length(pu_); b_+=pu_/max(pd_,.05)*smoothstep(uPush.z,uPush.z*.25,pd_)*1.4; float bl_=length(b_); b_*=min(1.,1.2/max(bl_,.001));
 vec3 cr_=vec3(b_.x*t_*(.45+.55*t_),t_/sqrt(1.+dot(b_,b_)*.7*t_),b_.y*t_*(.45+.55*t_))*H_; transformed=vec3(P_.x,gm_.a+uGmY,P_.y)+cr_+vec3(sd_.x,0.,sd_.y)*position.x*Wd_; transformed.y-=(1.-on_)*4.+.012*H_/.125;
 vec2 ns_=(textureLod(uNrmT,((Pw_-uHg.xy)/uHg.z+.5)/uHs,0.).rg-.5)*2.56; vec3 gn_=normalize(vec3(-ns_.x,1.,-ns_.y)); objectNormal=normalize(gn_*1.25-vec3(up_.x,-.2,up_.y)*.55+vec3(sd_.x,0.,sd_.y)*position.x*.30);
-vec3 tc_=uTc[ti_].rgb, gc_=uGcol[c_]; float ma_=mix(.30,.72,smoothstep(uRg.z*.15,uRg.z,d_))*step(.99,cl_.x)+.12; vec3 tn_=mix(vec3(1.),clamp(gc_*1.35/tc_,vec3(.35),vec3(2.2)),ma_); tn_*=(.78+.32*nL_.g+.28*(r3-.5))*mix(vec3(1.),vec3(1.10,1.0,.80),dry_*.5);
+vec3 tc_=uTc[ti_].rgb, gc_=uGcol[c_]; float ma_=min(.95,mix(.42,.86,smoothstep(3.,uRg.z*.6,d_))*step(.99,cl_.x)+.14); vec3 tn_=mix(vec3(1.),clamp(gc_*1.06/tc_,vec3(.30),vec3(2.2)),ma_); tn_*=(.66+.26*nL_.g+.22*(r3-.5))*mix(vec3(1.),vec3(1.05,1.0,.86),dry_*.5);
 vGc=vec4(tn_,mix(1.,.72,smoothstep(.2,.8,gm_.b))); vGt=vec4((r2>.5?position.x:-position.x)*.5+.5,t_,H_,r1); vTi=float(ti_); vNormal=normalize(normalMatrix*objectNormal);
 `;
 const FS = `
@@ -44,8 +44,8 @@ float a=clamp((t.a-th)/max(fwidth(t.a),.05)+.5,0.,1.); if(a<.05) discard; diffus
 #else
 if(t.a<th) discard;
 #endif
-vec2 n=texture(uHN,q,-.8).ra*2.-1.; float lw=smoothstep(.10,.32,vGt.z), ao=mix(mix(.80,.40,lw),1.,smoothstep(0.,.55,vGt.y))*vGc.w; vec3 c=t.rgb*vGc.rgb*mix(mix(1.42,1.,lw),1.,smoothstep(.1,.7,vGt.y))*mix(1.,.80+.40*hn,smoothstep(.5,2.5,ml)); vec3 N0=normalize(vNormal), S=normalize(dFdx(vViewPosition)*dy.y-dFdy(vViewPosition)*dx.y+1e-9); normal=normalize(N0+S*n.x*.45*sign(dx.x*dy.y-dx.y*dy.x+1e-9));
-diffuseColor.rgb=c*mix(1.,.72,uWet); gAO=ao; roughnessFactor=mix(.74,.45,uWet); gSpecO=.35*vGt.y; gTrans=c*vec3(1.05,1.25,.55)*vGt.y*.75;`;
+vec2 n=texture(uHN,q,-.8).ra*2.-1.; float lw=smoothstep(.10,.32,vGt.z), ao=mix(mix(.80,.40,lw),1.,smoothstep(0.,.55,vGt.y))*vGc.w; vec3 c=t.rgb*vGc.rgb*mix(mix(.92,1.,lw),1.04,smoothstep(.1,.7,vGt.y))*mix(1.,.80+.40*hn,smoothstep(.5,2.5,ml)); vec3 N0=normalize(vNormal), S=normalize(dFdx(vViewPosition)*dy.y-dFdy(vViewPosition)*dx.y+1e-9); normal=normalize(N0+S*n.x*.45*sign(dx.x*dy.y-dx.y*dy.x+1e-9));
+diffuseColor.rgb=c*mix(1.,.72,uWet); gAO=ao; roughnessFactor=mix(.74,.45,uWet); gSpecO=.35*vGt.y; gTrans=c*vec3(.95,1.15,.60)*vGt.y*mix(.28,.62,lw);`;
 
 export class Grass {
   constructor(scene, terrain, tx, assets) {

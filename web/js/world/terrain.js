@@ -48,7 +48,7 @@ if(dst<14.){ float dk=1.-smoothstep(5.,14.,dst); vec2 p2=P*4.7+nS.rg*.3; vec4 a2
 #endif
 vec3 c=m.c; c*=.80+.42*nL.g; c*=mix(vec3(1.),mix(vec3(1.10,1.02,.86),vec3(.90,1.0,.94),nL.b),.7); c*=.86+.28*nM.g;
 if(ca==3||ca==8){ float r=sin((P.x*.55+P.y*.84+nM.r*1.5)*(ca==3?4.2:3.2)); c=mix(c,ca==8?c*.5:vec3(.05,.085,.022),smoothstep(.2,.9,r)*(ca==3?.55:.5)*(1.-smoothstep(160.,600.,dst))); }
-if(inF&&dst>420.){ vec2 fu=(P-uFr.xy)/uFr.zw; vec3 fc=texture2D(uFar,vec2(fu.x,1.-fu.y)).rgb; c=mix(c,fc*(.86+.28*nM.g),smoothstep(450.,1200.,dst)); }
+if(inF&&dst>250.){ vec2 fu=(P-uFr.xy)/uFr.zw; vec3 fc=texture2D(uFar,vec2(fu.x,1.-fu.y)).rgb; c=mix(c,fc*(.80+.40*nM.g),smoothstep(260.,760.,dst)); }
 float nk=1.-smoothstep(25.,140.,dst), pud=uWet*smoothstep(.62,.40,m.h*.35+nM.g*.8); c*=mix(1.,.46,uWet*.85); gAO=mix(1.,.5+.5*m.h,nk*.8); diffuseColor.rgb=c; roughnessFactor=mix(mix(m.r,.42,uWet*.7),.07,pud*step(sl,.12)); vec2 tn=m.n*(1.-pud*.9)*mix(.45,1.,nk); vec3 Nw=normalize(vec3(gN.x+tn.x,gN.y,gN.z+tn.y)); normal=normalize((viewMatrix*vec4(Nw,0.)).xyz);`,
     });
     this.mesh = new T.Mesh(g, mat); this.mesh.frustumCulled = false;  this.fr = new T.Frustum(); this.m4 = new T.Matrix4(); this.box = new T.Box3(); this.lod = 1;
