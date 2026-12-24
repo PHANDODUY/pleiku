@@ -6,19 +6,19 @@ Tệp này do `tools/asset_report.py` viết ra từ dữ liệu thật trong `t
 
 | Trạng thái | Nghĩa | Số tài nguyên nguồn |
 |---|---|---|
-| FOUND | Có trong danh mục, giấy phép rõ ràng, hoặc tìm thấy nhưng chưa dùng được | 256 |
-| DOWNLOADED | Đã tải tệp gốc | 242 |
+| FOUND | Có trong danh mục, giấy phép rõ ràng, hoặc tìm thấy nhưng chưa dùng được | 257 |
+| DOWNLOADED | Đã tải tệp gốc | 243 |
 | VALIDATED | Mở được, đủ ảnh, số liệu hợp lệ | 242 |
-| OPTIMIZED | Đã giảm lưới, nén GLB/KTX2 | 161 |
-| INTEGRATED | Nằm trong danh sách game nạp | 161 |
-| RENDER VERIFIED | Đã dựng hình thật và kiểm tra ảnh | 161 |
+| OPTIMIZED | Đã giảm lưới, nén GLB/KTX2 | 162 |
+| INTEGRATED | Nằm trong danh sách game nạp | 162 |
+| RENDER VERIFIED | Đã dựng hình thật và kiểm tra ảnh | 162 |
 
 ## Dung lượng
 
 | Phần | Tệp | Dung lượng |
 |---|---|---|
-| Tệp gốc đã tải (không đưa lên Git) | 1700 | 3314.1 MB |
-| Trong game, sau tối ưu | 193 | 115.3 MB |
+| Tệp gốc đã tải (không đưa lên Git) | 3277 | 3448.1 MB |
+| Trong game, sau tối ưu | 199 | 117.2 MB |
 | – Cây (GLB) | 23 | 5.0 MB |
 | – Đạo cụ phố (GLB) | 75 | 2.2 MB |
 | – Đá, cành, bụi (GLB) | 38 | 1.3 MB |
@@ -42,7 +42,7 @@ Mỗi máy chỉ tải một trong hai cỡ ảnh theo mức đồ họa, nên d
 | Hoa dại | 5 | 4 |
 | Cây cảnh | 5 | 10 |
 | Đá | 10 | 17 |
-| Đạo cụ đường phố | 50 | 91 |
+| Đạo cụ đường phố | 50 | 93 |
 
 ## Tìm thấy nhưng chưa dùng
 

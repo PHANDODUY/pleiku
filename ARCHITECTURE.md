@@ -33,6 +33,7 @@ Cuối cùng: generate_manifest.py ─► web/assets/manifests/assets.json (game
 | `web/js/gfx/` | Lõi đồ họa HDR |
 | `web/js/assets/` | Nạp GLB, KTX2; đếm tham chiếu; bản thay thế khi tệp lỗi |
 | `web/js/world/` | Địa hình, đường, nhà, cây, cỏ, đạo cụ, lớp dán, hồ, nạp ô bản đồ |
+| `web/js/actors/` | Nhân vật: vật liệu da, vải, tóc; bộ xương, IK, tư thế, vẻ ngoài |
 | `web/js/vehicles/` | Xe lúc chạy: mẫu, sơn, đèn, vật lý, vật cản, âm thanh |
 | `web/assets/` | Mô hình, texture, danh mục, ảnh nhỏ |
 | `web/data/vehicles/` | Danh mục phương tiện, mỗi hãng một tệp |
@@ -77,6 +78,14 @@ Mẫu xe dựng bằng mã trong `tools/vehicles/<mẫu>.mjs`, đóng gói bằn
 - Nút con `<bộ phận>@0`, `<bộ phận>@1` là hai mức chi tiết; nút `gop@2` là cả xe gộp một lưới cho cự ly xa.
 - Thuộc tính `_VM` của đỉnh: mã vật liệu, độ che khuất, cao độ điểm quay (cm), 1 nếu là bánh xe. Bảng vật liệu ở `web/js/vehicles/model.js`.
 - `check.mjs` phát hiện tấm vỏ bị lật mặt; phải đạt trước khi đóng gói.
+
+## Người `tools/characters/`, `web/js/actors/`
+
+- `human.py`: thân từ bộ mẫu MakeHuman (CC0), nặn dáng và nét mặt, gộp 163 xương thành 47 khớp. `outfit.py`: quần áo, giày, kính, đồng hồ, balo, mũ. `head.py`: vẽ da theo vị trí 3D, tóc bằng thẻ. `build.py` ghép từng nhân vật, `pack.mjs` tính độ che khuất, giảm lưới ba mức, ghi GLB.
+- Ảnh da của mọi người nằm trong một mảng `textures/characters/skin_a_*`; thứ tự lớp là `LAYER` trong `build.py`, `lop` trong `looks.js`.
+- Biến dạng theo xương tự viết (`skin.js`): ma trận xương nằm trong ảnh dữ liệu, mỗi người một hàng, nên sau này vẽ đám đông bằng instancing được.
+- Mọi khớp ở tư thế gốc trùng trục thế giới. `actor.js` có IK hai đoạn; `poses.js` chứa các tư thế.
+- Thuộc tính `_VM`: mã vật liệu, độ che khuất, độ nhăn, độ dày tóc (để ép tóc khi đội mũ).
 
 ## Dữ liệu thế giới
 
@@ -145,7 +154,7 @@ Link share.google người dùng gửi mở ra bản đồ Google của thành p
 | Sentinel-2 L2A, cảnh S2B_48PZA_20250131 | Phân loại đất, rừng | Có dữ liệu Copernicus Sentinel 2025 đã chỉnh sửa |
 | [Poly Haven](https://polyhaven.com/license) | Vật liệu, cây, cỏ, đạo cụ, đá, lớp dán. Danh sách từng mục: `ASSET_LICENSES.md` | CC0 |
 | [ambientCG](https://docs.ambientcg.com/license/) | Mặt cỏ, đất, bộ lá LeafSet và Foliage, lớp dán | CC0 |
-| MakeHuman (phần asset) | Người mẫu 3D, chưa dùng | CC0 1.0. Mã nguồn MakeHuman là AGPL, không chép vào dự án |
+| MakeHuman (phần dữ liệu) | Thân người, bộ xương, các bản nặn | CC0 1.0. Mã nguồn MakeHuman là AGPL, không chép vào dự án |
 
 ## Thư viện
 

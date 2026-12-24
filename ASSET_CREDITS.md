@@ -21,6 +21,7 @@ Các tài nguyên CC0 không bắt buộc ghi công. Dự án vẫn ghi để c�
 - **Sergej Majboroda**: [Asphalt 04](https://polyhaven.com/a/asphalt_04), [Long White Tiles](https://polyhaven.com/a/long_white_tiles)
 - **Rahul Chaudhary**: [Cardboard Box 01](https://polyhaven.com/a/cardboard_box_01), [Plastic Bottle Gallon](https://polyhaven.com/a/plastic_bottle_gallon)
 - **Christopher Melani**: [Park Dirt](https://polyhaven.com/a/park_dirt)
+- **MakeHuman Community**: [MakeHuman – phần dữ liệu (base mesh, targets, rig)](https://github.com/makehumancommunity/makehuman)
 - **Jorge Camacho**: [Barrel_01](https://polyhaven.com/a/Barrel_01)
 - **Joe Seabuhr**: [Coffee Cart 01](https://polyhaven.com/a/CoffeeCart_01)
 - **Gabriel Radić**: [Television 01](https://polyhaven.com/a/Television_01)

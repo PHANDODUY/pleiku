@@ -2,7 +2,7 @@
 
 Cập nhật 24/12/2026, buổi tối, giờ Việt Nam.
 
-**Chơi được ở mức khám phá tự do: lái xe ga hoặc ô tô khắp bản đồ Pleiku bằng nút cảm ứng, đổi giờ, thời tiết, đi nhanh tới địa danh. Chưa có nhân vật, người đi đường, nhiệm vụ.**
+**Chơi được ở mức khám phá tự do: lái xe ga hoặc ô tô khắp bản đồ Pleiku bằng nút cảm ứng, đổi giờ, thời tiết, đi nhanh tới địa danh. Có bốn nhân vật để chọn. Chưa đi bộ được, chưa có người đi đường, giao thông, nhiệm vụ.**
 
 "Xong" nghĩa là đã chạy thật và có kết quả kiểm tra. "Một phần" là đã có trong game nhưng còn thiếu. "Chưa làm" là chưa có mã.
 
@@ -11,7 +11,7 @@ Cập nhật 24/12/2026, buổi tối, giờ Việt Nam.
 | # | Hạng mục | Trạng thái | Đã có | Còn thiếu |
 |---|---|---|---|---|
 | 1 | Dữ liệu bản đồ thật | Xong cho bản web | Bản đồ 1:1, gói `web/data/world.bin` | Gói cho Unreal |
-| 2 | Nhân vật 3D | Chưa làm | Bộ người mẫu CC0 đã tải | Mô hình, tóc, trang phục, khung xương, animation |
+| 2 | Nhân vật 3D | Một phần | Bốn nhân vật có mặt, tóc, trang phục riêng, bộ xương 47 khớp, IK tay chân; tư thế đứng, lái xe máy, lái ô tô; mũ bảo hiểm | Đi, chạy, nhảy, ngồi, leo; biểu cảm; đổi trang phục, kiểu tóc; NPC |
 | 3 | Đồ họa thế giới | Một phần | Xem `GRAPHICS_ROADMAP.md` | Phản chiếu, nước, địa danh, đo trên điện thoại |
 | 4 | Địa danh | Chưa làm | Toạ độ 16 địa danh và 7 quán; 3 nơi cần xác minh | Mô hình từng nơi |
 | 5 | Gameplay trên điện thoại | Bắt đầu | Menu, cần lái, ga, phanh, còi, đèn, ba góc nhìn, bản đồ nhỏ, đồng hồ tốc độ, cài đặt, đi nhanh | Đi bộ, giao thông, NPC, chuyển nhân vật, chỉ số, kinh tế, điện thoại, GPS chỉ đường |
@@ -54,7 +54,7 @@ Cập nhật 24/12/2026, buổi tối, giờ Việt Nam.
 | Vật lý | Xong cho hai xe | `node tests/physics.mjs`: 42 phép đo đạt (tăng tốc, phanh khô và ướt, quay đầu, dốc, va chạm, bùn) |
 | Lái bằng nút chạm | Xong trên trình duyệt giả lập | `node tests/play.cjs` |
 | Âm thanh máy | Có, chưa nghe thử được trong container | `web/js/vehicles/audio.js` |
-| Người lái trên xe máy | Chưa làm | Chờ nhân vật |
+| Người lái | Xong cho bốn nhân vật | Tay theo tay lái, chân trên sàn, người nghiêng theo cua, đội mũ bảo hiểm khi đi xe máy; ảnh từ `tests/play.cjs --steps=canh` |
 
 ## Chưa đo được
 

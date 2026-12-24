@@ -1139,6 +1139,30 @@
 "license": "CC0 1.0",
 "url": "https://polyhaven.com/a/grass_medium_01"
 },
+"characters/duccong": {
+"title": "Thân từ MakeHuman; mặt, da, tóc, quần áo, phụ kiện dựng cho dự án",
+"author": "MakeHuman Community",
+"license": "CC0 1.0",
+"url": "https://github.com/makehumancommunity/makehuman"
+},
+"characters/duyno": {
+"title": "Thân từ MakeHuman; mặt, da, tóc, quần áo, phụ kiện dựng cho dự án",
+"author": "MakeHuman Community",
+"license": "CC0 1.0",
+"url": "https://github.com/makehumancommunity/makehuman"
+},
+"characters/rom": {
+"title": "Thân từ MakeHuman; mặt, da, tóc, quần áo, phụ kiện dựng cho dự án",
+"author": "MakeHuman Community",
+"license": "CC0 1.0",
+"url": "https://github.com/makehumancommunity/makehuman"
+},
+"characters/tienno": {
+"title": "Thân từ MakeHuman; mặt, da, tóc, quần áo, phụ kiện dựng cho dự án",
+"author": "MakeHuman Community",
+"license": "CC0 1.0",
+"url": "https://github.com/makehumancommunity/makehuman"
+},
 "models/vietnam/ban_inox": {
 "title": "Tự dựng cho dự án",
 "author": "Dự án Pleiku – Phố Núi Stories",
@@ -1230,6 +1254,18 @@
 "url": ""
 },
 "models/vietnam/xe_so": {
+"title": "Tự dựng cho dự án",
+"author": "Dự án Pleiku – Phố Núi Stories",
+"license": "Thuộc dự án",
+"url": ""
+},
+"vehicles/cars/suv_c": {
+"title": "Tự dựng cho dự án",
+"author": "Dự án Pleiku – Phố Núi Stories",
+"license": "Thuộc dự án",
+"url": ""
+},
+"vehicles/motorcycles/xe_ga_160": {
 "title": "Tự dựng cho dự án",
 "author": "Dự án Pleiku – Phố Núi Stories",
 "license": "Thuộc dự án",

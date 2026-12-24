@@ -5,6 +5,7 @@ import { COVER } from '../world/data.js';
 import { VehicleModel, dashCanvas } from './model.js';
 import { Car, Bike } from './physics.js';
 import { SPECS } from './specs.js';
+import * as POSE from '../actors/poses.js';
 
 const COV = { [COVER.RED]: 'dat_do', [COVER.COFFEE]: 'ruong', [COVER.CROP]: 'ruong', [COVER.PADDY]: 'ruong', [COVER.TEA]: 'dat_do', [COVER.URBAN]: 'duong_mon', [COVER.PLAZA]: 'via_he', [COVER.ROCK]: 'cat_da', [COVER.PINE]: 'duong_mon' };
 const TRUNK = { 0: .28, 1: .26, 2: .16, 4: .10, 5: .15, 6: .20, 10: .3, 15: .15 }, POLE = { pole: .17, poleT: .19, lamp: .11, lampT: .11, signal: .10 };
@@ -36,6 +37,7 @@ export class Vehicle {
   update(dt, inp, cam) {
     const b = this.b, S = this.S; this.t += dt; b.update(dt, this.active ? inp : {}); this.brake = this.active ? inp.brake > .05 && !b.rev || inp.hand ? 1 : 0 : 0; if (this.P.chong) this.goal.chong = this.active ? 0 : 1; for (const k in this.goal) if (this.open[k] !== this.goal[k]) { const d = this.goal[k] - this.open[k]; this.open[k] = Math.abs(d) < .004 ? this.goal[k] : this.open[k] + Math.sign(d) * Math.min(Math.abs(d), dt * (k === 'chong' ? 3.2 : 1.7)); } this.pose(dt);
     const d = cam ? cam.position.distanceTo(this.root.position) : 0, k = Math.max(1, cam ? Math.tan(cam.fov * Math.PI / 360) * 1.7 : 1); this.m.setLod(d * k < (S.kind === 'car' ? 16 : 10) ? 0 : d * k < 55 ? 1 : 2); const on = this.active, bl = this.sig && (this.t * 1.45 % 1) < .55 ? 1 : 0; this.m.lights({ head: this.head && on ? 1 : 0, drl: on ? 1 : 0, left: this.sig < 0 ? bl : 0, right: this.sig > 0 ? bl : 0, tail: on && this.head ? 1 : 0, brake: this.brake, reverse: b.rev && on ? 1 : 0, dash: on ? 1 : 0 }); this.m.u.uDirt.value = .04 + .96 * b.dirt;
+    if (this.rider) { this.rider.root.visible = d < 90; if (d < 90) { this.rider.setLod(d * k < 9 ? 0 : d * k < 28 ? 1 : 2); this.drivePose(dt, -b.steer * (S.kind === 'car' ? .9 : 0) + (b.lean || 0) * -.35); } }
     if (on && (this.tDash -= dt) < 0 && d < 9) { this.tDash = .12; this.dash.draw(b.kmh, b.fuel, b.drive.rpm / S.drive.rpmP, 1); }
   }
   pose(dt) {
@@ -45,6 +47,11 @@ export class Vehicle {
       r.rotation.set(b.pitch, b.yaw, b.roll); const N = { 0: 'banh_tt', 1: 'banh_tp', 2: 'banh_st', 3: 'banh_sp' }; W.forEach((w, i) => { const p = P[N[i]]; if (!p) return; p.rotation.order = 'YXZ'; p.position.y = p.userData.home.y + Math.max(-S.travel, Math.min(S.travel, w.c)); p.rotation.set(w.spin, w.d || 0, 0); }); if (P.vo_lang) P.vo_lang.quaternion.setFromAxisAngle(WHEEL, b.steer * 13); for (const k of ['cua_tp', 'cua_tt', 'cua_sp', 'cua_st']) if (P[k]) P[k].rotation.y = (P[k].userData.hinge || 1) * ease(this.open[k]) * 1.15; if (P.cop) P.cop.rotation.x = -ease(this.open.cop) * 1.32;
       const rain = this.V.env.w.rain; this.wipe += dt * (this.active && rain > .05 ? 1.6 + rain * 2.6 : 0); if (rain <= .05 && this.wipe % Math.PI > .05) this.wipe += dt * 2; const a = Math.sin(this.wipe % Math.PI) ** 1.2 * 1.45; for (const k of ['gat_1', 'gat_2']) if (P[k]) P[k].quaternion.setFromAxisAngle(GLASSN, a);
     }
+  }
+  // người lái ngồi theo xe: tay bám tay nắm đang xoay, người nghiêng nhẹ ngược với xe
+  seat(actor) { if (this.rider && this.rider !== actor) this.rider.root.removeFromParent(); this.rider = actor; if (!actor) return; this.root.add(actor.root); actor.root.position.set(0, 0, 0); actor.root.rotation.set(0, 0, 0); actor.u.uHel.value = this.S.kind === 'bike' ? 1 : 0; }
+  drivePose(dt, look = 0) {
+    const a = this.rider, R = this.S.rider, b = this.b; if (!a || !R) return; this.lk = (this.lk || 0) + (look - (this.lk || 0)) * Math.min(1, dt * 6); const o = this.ro ||= { seat: R.seat, feet: R.feet, grip: [[0, 0, 0], [0, 0, 0]], wheel: R.wheel }; o.look = this.lk; if (this.S.kind === 'bike') { const L = this.P.lai; for (let i = 0; i < 2; i++) { TMP.set(...R.grip[i]).sub(L.userData.rest).applyQuaternion(L.quaternion).add(L.position); o.grip[i][0] = TMP.x; o.grip[i][1] = TMP.y; o.grip[i][2] = TMP.z; } o.sway = b.lean * .16; o.crouch = Math.min(1, Math.max(0, (b.speed - 16) / 16)); o.bump = Math.max(-.02, Math.min(.03, -b.vy * .02)); POSE.ride(a.rig, this.t, o); } else { o.steer = b.steer * 1.9; POSE.drive(a.rig, this.t, o); } a.apply();
   }
   // đèn pha chiếu xuống đường: chỉ xe đang lái mới chiếu sáng thật
   beam() { const b = this.b, u = G.uHlP.value, d = G.uHlD.value; if (!this.head || !this.active) { u.w = 0; return; } const c = this.S.kind === 'car', f = this.root.localToWorld(TMP.set(0, c ? .82 : .80, c ? 2.25 : .62)); u.set(f.x, f.y, f.z, c ? 95 : 52); const y = b.yaw - (c ? 0 : b.lean * .1), p = -b.pitch - .020; d.set(Math.sin(y), p, Math.cos(y), c ? .55 : .42); }

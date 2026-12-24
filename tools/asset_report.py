@@ -37,10 +37,13 @@ for k, v in GEN.items():
 for p in props: link(('models/nature/' if p.get('g') == 'nature' else 'models/props/') + p['id'], ['polyhaven/' + p['m']], None)
 for m in mats: link('mat/' + m['id'], [('polyhaven/' if m['src'] == 'ph' else 'ambientcg/') + m['name']], None)
 for k, v in HERB.items(): link('herb/' + k, v, None)
-own = [k for k in man if k.startswith('models/vietnam/')]
+if 'makehuman/makehuman' not in lock and os.path.isdir(RAW + '/makehuman/data'): lock['makehuman/makehuman'] = dict(status='DOWNLOADED', type='model', bytes=size(RAW + '/makehuman'), files=sum(len(f) for _, _, f in os.walk(RAW + '/makehuman')), date=day, res='', use='thân người, bộ xương, các bản nặn dáng và nét mặt', title='MakeHuman – phần dữ liệu (base mesh, targets, rig)', author='MakeHuman Community', url='https://github.com/makehumancommunity/makehuman', license='CC0 1.0')
+for k in man:
+    if k.startswith('characters/'): link(k, ['makehuman/makehuman'], 'Thân từ MakeHuman; mặt, da, tóc, quần áo, phụ kiện dựng cho dự án')
+own = [k for k in man if k.startswith(('models/vietnam/', 'vehicles/'))]
 for k in own: cred[k] = dict(title='Tự dựng cho dự án', author='Dự án Pleiku – Phố Núi Stories', license='Thuộc dự án', url='')
 json.dump(cred, open(R + '/web/assets/manifests/credits.json', 'w', encoding='utf8'), ensure_ascii=False, indent=0)
-RK = {'mat/': 'vl:', 'herb/': 'co:', 'models/vegetation/': 'cay:', 'models/': 'do:'}
+RK = {'mat/': 'vl:', 'herb/': 'co:', 'models/vegetation/': 'cay:', 'models/': 'do:', 'characters/': 'nguoi:', 'vehicles/': 'xe:'}
 def rendered(a): p = next(p for p in RK if a.startswith(p)); return ren.get(RK[p] + a.split('/')[-1], {}).get('ok')
 for k, e in lock.items():
     s = ['FOUND'] + (['DOWNLOADED'] if e['status'] != 'FAILED' else [])

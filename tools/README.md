@@ -28,7 +28,9 @@ Lệnh thứ hai tải lại đúng các tài nguyên ghi trong `tools/lock.json
 | Lớp dán | `build_decals.py` → `compress_textures.py decal` |
 | Ảnh mặt tiền nhà cho cự ly xa | `node bake_facades.cjs` → `compress_textures.py facade` |
 | Xe | `node vehicles/check.mjs <mẫu>` → `node vehicles/build.mjs <mẫu>` |
+| Nhân vật | `characters/build.py <mã>` → `node characters/pack.mjs <mã>` → `compress_textures.py skin`. Cần `cache/raw/makehuman` (thư mục `data` trong kho makehumancommunity/makehuman) |
 | Danh mục xe | `vehicle_registry.py` |
+| Bản phát hành gọn | `node release.mjs` |
 
 `MESH_ONLY=1` trước lệnh dựng cây: chỉ dựng lại lưới, giữ ảnh đã chụp.
 

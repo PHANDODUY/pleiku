@@ -1343,6 +1343,32 @@
   ],
   "used_by": []
  },
+ "makehuman/makehuman": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 134051446,
+  "files": 1577,
+  "date": "2026-12-24",
+  "res": "",
+  "use": "thân người, bộ xương, các bản nặn dáng và nét mặt",
+  "title": "MakeHuman – phần dữ liệu (base mesh, targets, rig)",
+  "author": "MakeHuman Community",
+  "url": "https://github.com/makehumancommunity/makehuman",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "characters/duccong",
+   "characters/duyno",
+   "characters/rom",
+   "characters/tienno"
+  ]
+ },
  "polyhaven/Barrel_01": {
   "status": "RENDER VERIFIED",
   "type": "model",

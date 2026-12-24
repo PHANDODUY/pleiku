@@ -169,6 +169,10 @@
 "lau:5":{"ok":1,"px":10529,"tris":256,"err":0},
 "lau:6":{"ok":1,"px":11098,"tris":350,"err":0},
 "lau:7":{"ok":1,"px":11203,"tris":296,"err":0},
+"nguoi:duccong":{"ok":1,"px":7088,"tris":25999,"err":0},
+"nguoi:duyno":{"ok":1,"px":6894,"tris":26000,"err":0},
+"nguoi:rom":{"ok":1,"px":7093,"tris":25999,"err":0},
+"nguoi:tienno":{"ok":1,"px":7016,"tris":26000,"err":0},
 "nha:Biệt thự mái ngói":{"ok":1,"px":9355,"tris":7012,"err":0},
 "nha:Khách sạn":{"ok":1,"px":9432,"tris":22828,"err":0},
 "nha:Nhà cấp 4":{"ok":1,"px":9021,"tris":2636,"err":0},
@@ -235,5 +239,5 @@
 "vl:TINRUST":{"ok":1,"px":13975,"tris":12108,"err":0},
 "vl:WALLTILE":{"ok":1,"px":13963,"tris":12108,"err":0},
 "vl:WOOD":{"ok":1,"px":13970,"tris":12108,"err":0},
-"xe:suv_c":{"ok":1,"px":8968,"tris":94992,"err":0},
-"xe:xe_ga_160":{"ok":1,"px":7851,"tris":50590,"err":0}}
+"xe:suv_c":{"ok":1,"px":8975,"tris":94998,"err":0},
+"xe:xe_ga_160":{"ok":1,"px":8137,"tris":50033,"err":0}}

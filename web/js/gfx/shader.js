@@ -136,6 +136,9 @@ RE_Direct(gL,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNo
 #ifdef PLK_FOLIAGE
 { float bk=clamp(dot(-gNw,uKeyDir),0.,1.), fw=pow(clamp(dot(-gVw,uKeyDir),0.,1.),4.); reflectedLight.directDiffuse+=gTrans*uKeyE*gSun*(bk*.75+fw*.55*(.4+.6*bk)+.06)*RECIPROCAL_PI; }
 #endif
+#ifdef PLK_SKIN
+if(vK==0){ float nl=dot(gNw,uKeyDir), wr=clamp((nl+.32)/1.32,0.,1.); reflectedLight.directDiffuse+=diffuseColor.rgb*uKeyE*gSun*max(wr*wr-max(nl,0.),0.)*vec3(1.05,.34,.18)*RECIPROCAL_PI; }   // da: ánh sáng thấm qua viền tối, ngả đỏ
+#endif
 #if LAMPS > 0
 if(uLampOn>.004){ vec2 lc=(vW.xz-uLampO.xy)*uLampO.z; if(lc.x>=0.&&lc.y>=0.&&lc.x<uLampO.w&&lc.y<uLampO.w){ ivec4 id=ivec4(texelFetch(uLampG,ivec2(lc),0)*255.+.5);
   for(int i=0;i<LAMPS;i++){ int k=id[i]; if(k==0) break; vec4 a=texelFetch(uLampD,ivec2(k-1,0),0), b=texelFetch(uLampD,ivec2(k-1,1),0), c=texelFetch(uLampD,ivec2(k-1,2),0); vec3 L=a.xyz-vW; float d2=dot(L,L), r2=a.w*a.w; if(d2<r2){ vec3 l=L/sqrt(d2); float w=1.-d2/r2, at=w*w/(1.+d2)*smoothstep(c.w,c.w+.35,dot(-l,c.xyz));
