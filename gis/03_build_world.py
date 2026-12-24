@@ -184,6 +184,61 @@ def build_roads(bld_tree, bld):
     return E, pos
 
 
+def mark_median(E):
+    """Đường đôi: hai chiều là hai cạnh một chiều ngược hướng. Xe đi bên phải nên chiều ngược lại nằm bên trái.
+    Ghi e["m"] = bề rộng dải phân cách (m), -1 nếu không phải đường đôi; thu hẹp lòng đường nếu hai chiều chồng nhau."""
+    I = [i for i, e in enumerate(E) if e["ow"] and e["c"] <= 3 and e["L"] > 6]
+    A, B, own = [], [], []
+    for i in I:
+        A.append(E[i]["p"][:-1]); B.append(E[i]["p"][1:]); own += [i] * (len(E[i]["p"]) - 1)
+    A, B, own = np.concatenate(A), np.concatenate(B), np.array(own)
+    d = B - A; d /= np.maximum(np.hypot(*d.T), 1e-9)[:, None]
+    tree = shapely.STRtree(shapely.linestrings(np.stack([A, B], 1)))
+    found = {}
+    for i in I:
+        e = E[i]; ls = shapely.LineString(e["p"]); ts = np.linspace(.12, .88, max(3, int(e["L"] / 14))); hit = []
+        for t in ts:
+            q = np.array(shapely.line_interpolate_point(ls, t, normalized=True).coords[0]); q2 = np.array(shapely.line_interpolate_point(ls, min(t + .05, 1), normalized=True).coords[0])
+            u = q2 - q; u /= max(np.hypot(*u), 1e-9); left = np.array([u[1], -u[0]])
+            best = None
+            for k in tree.query(shapely.Point(q).buffer(30)):
+                if own[k] == i or d[k] @ u > -.85:
+                    continue
+                f = A[k] + d[k] * np.clip((q - A[k]) @ d[k], 0, np.hypot(*(B[k] - A[k]))); s_ = (f - q) @ left
+                if 3 < s_ < 30 and abs((f - q) @ u) < 4 and (best is None or s_ < best[0]):
+                    best = (s_, own[k])
+            if best:
+                hit.append(best)
+        if len(hit) >= .6 * len(ts):
+            found[i] = (float(np.median([h[0] for h in hit])), max({h[1] for h in hit}, key=lambda j: E[j]["w"]))
+    for e in E:
+        e["m"] = -1.0
+    for i, (D, j) in found.items():
+        w = min(E[i]["w"], D - 1.2); E[i]["w"] = max(w, 4.2)
+    for i, (D, j) in found.items():
+        E[i]["m"] = max(D - (E[i]["w"] + E[j]["w"]) / 2, .6)
+    log(f"đường đôi: {len(found)} cạnh, dải phân cách TB {np.mean([E[i]['m'] for i in found]):.1f} m")
+
+
+def guess_signals(E, pos, real):
+    """OSM chỉ có đèn ở 3 giao lộ. Thêm đèn ở ngã tư lớn trong nội thành; danh sách này là ƯỚC ĐOÁN."""
+    inc = [[] for _ in pos]
+    for i, e in enumerate(E):
+        inc[e["a"]].append(i); inc[e["b"]].append(i)
+    cand = []
+    for v, ii in enumerate(inc):
+        c = sorted(E[i]["c"] for i in ii); nm = {E[i]["n"] for i in ii if E[i]["n"] and E[i]["c"] <= 3}
+        if len(ii) >= 4 and len(nm) >= 2 and c[3] <= 3 and np.hypot(pos[v][0] + 500, pos[v][1] - 400) < 3600:
+            cand.append((sum(c[:4]), v))
+    keep = []
+    taken = [pos[v] for v in real] + [LM["hoa_lu"], LM["phu_dong"]]
+    for _, v in sorted(cand):
+        if all(np.hypot(*(pos[v] - q)) > 170 for q in taken):
+            keep.append(v); taken.append(pos[v])
+    log(f"đèn giao thông ước đoán: {len(keep)} nút")
+    return keep
+
+
 def merge_deg2(E, n):
     inc = [[] for _ in range(n)]
     for i, e in enumerate(E):
@@ -247,17 +302,17 @@ def build_cover(lakes):
     for g_ in geo:
         for p in polys(g_):
             sel, _, ins = in_poly(game_poly(p), XX, ZZ); c.ravel()[sel[ins]] = C_TEA
-    c[(D("bien_ho_che") < 330) & (wc != 80) & (wc != 50)] = C_TEA
     d = D("nui_da"); c[(d < 330) & (noise > -.3) & (wc != 50)] = C_DAQUY; c[d < 95] = C_ROCK
     d = D("chu_dang_ya")
     c[(d < 900) & (wc != 80) & (wc != 50)] = C_CROP
     c[(d < 850) & (noise > .15)] = C_DAQUY
     c[(d < 520) & (noise < -.7)] = C_RED
     nm, cl, geo = table("land_use", "names.primary, class", "class in ('park','plaza','pitch','stadium','cemetery','grass')")
-    for k, cc, g_ in zip(nm, cl, geo):
+    # lỗi 1: quảng trường tô sau cùng; ô ít cây trên ảnh vệ tinh là mặt lát, còn lại là cỏ
+    for k, cc, g_ in sorted(zip(nm, cl, geo), key=lambda t: t[1] == "plaza"):
         for p in polys(g_):
-            sel, _, ins = in_poly(game_poly(p), XX, ZZ)
-            c.ravel()[sel[ins]] = C_PLAZA if cc == "plaza" else C_LAWN
+            sel, _, ins = in_poly(game_poly(p), XX, ZZ); i = sel[ins]
+            c.ravel()[i] = np.where(ndvi.ravel()[i] < .45, C_PLAZA, C_LAWN) if cc == "plaza" else C_LAWN
     for L in lakes:
         sel, _, ins = in_poly(L["poly"], XX, ZZ); c.ravel()[sel[ins]] = C_WATER
     v, k = np.unique(c, return_counts=True)
@@ -370,34 +425,43 @@ def main():
     y = build_height(lakes); H = cubic_sampler(y)
     P, R = read_buildings(); log(f"{len(P)} dấu chân nhà gốc")
     E, npos = build_roads(shapely.STRtree(P), P)
+    mark_median(E)
     cover = build_cover(lakes)
     B, named = build_buildings(P, R, E, H, lakes)
     _, geo = table("infrastructure", "class", "class='traffic_signals'")
     sig = ll2g(*shapely.get_coordinates(shapely.centroid(geo)).T); d, i = cKDTree(npos).query(sig)
     nodes = sorted({int(a) for a, b in zip(i, d) if b < 20}); log(f"đèn giao thông thật: {len(sig)} điểm -> {len(nodes)} nút")
+    guess = guess_signals(E, npos, nodes)
     labels = []
     for tn, wh in (("land_use", "names.primary is not null and class in ('school','hospital','park','university','college','stadium','plaza','theme_park')"),
                    ("infrastructure", "names.primary is not null and class in ('viewpoint','airport','dam','information','bus_station')"),
                    ("land", "names.primary is not null and class='peak'"), ("water", "names.primary is not null and subtype in ('lake','reservoir')")):
         n, c, geo = table(tn, "names.primary, class", wh); q = ll2g(*shapely.get_coordinates(shapely.point_on_surface(geo)).T)
         labels += [dict(n=a, c=b, x=round(float(p[0])), z=round(float(p[1]))) for a, b, p in zip(n, c, q) if X0 < p[0] < X1 and Z0 < p[1] < Z1]
-    cat, nm, geo = table("place", "basic_category, names.primary", "confidence>0.6 and basic_category in ('gas_station','christian_place_of_worship','buddhist_place_of_worship','museum')")
+    cat, nm, geo = table("place", "basic_category, names.primary", "confidence>0.6 and basic_category in ('gas_station','christian_place_of_worship','buddhist_place_of_worship','museum','jail_or_prison')")
     q = ll2g(*shapely.get_coordinates(geo).T)
     pub = [dict(n=n, c=c, x=round(float(p[0])), z=round(float(p[1]))) for c, n, p in zip(cat, nm, q) if X0 < p[0] < X1 and Z0 < p[1] < Z1]
+    air = []
+    cl, geo = table("infrastructure", "class", "class in ('runway','taxiway','apron','stopway')")
+    for c, g in zip(cl, geo):
+        if g.geom_type == "LineString":
+            air.append(dict(c=c, w=45 if c in ("runway", "stopway") else 16, line=ll2g(*np.array(g.coords).T).round(1).tolist()))
+        else:
+            air += [dict(c=c, p=np.array(game_poly(p).simplify(1).exterior.coords).round(1).tolist()) for p in polys(g)]
     areas = []
     nm, cl, geo = table("land_use", "names.primary, class", "class in ('park','plaza','pitch','stadium','school','hospital','cemetery','university')")
     for n, c, g in zip(nm, cl, geo):
         for p in polys(g):
             areas.append(dict(n=n or "", c=c, p=np.array(game_poly(p).simplify(1.2).exterior.coords).round(1).tolist() if game_poly(p).geom_type == "Polygon" else []))
     names = sorted({e["n"] for e in E}); nid = {n: i for i, n in enumerate(names)}
-    meta = dict(x0=X0, x1=X1, z0=Z0, z1=Z1, hx0=HX0, hz0=HZ0, cellH=CH, cellC=CC, base=BASE, classes=CLS, streets=names, signals=nodes, labels=labels, places=pub, areas=areas,
+    meta = dict(x0=X0, x1=X1, z0=Z0, z1=Z1, hx0=HX0, hz0=HZ0, cellH=CH, cellC=CC, base=BASE, classes=CLS, streets=names, signals=nodes, signals_guess=guess, air=air, labels=labels, places=pub, areas=areas,
                 named={str(k): v for k, v in named.items()}, lon0=LON0, lat0=LAT0,
                 landmarks={k: dict(name=v[0], lon=v[1], lat=v[2], x=round(float(LM[k][0]), 1), z=round(float(LM[k][1]), 1), conf=v[3], src=v[4]) for k, v in LANDMARKS.items()},
                 lakes=[dict(name=L["name"], level=round(L["level"], 2), poly=np.array(L["poly"].exterior.coords).round(1).tolist()) for L in lakes])
     os.makedirs(OUT, exist_ok=True)
     json.dump(meta, open(f"{OUT}/world.json", "w"), ensure_ascii=False)
     np.savez_compressed(f"{OUT}/world.npz", height=y, cover=cover, node=npos, eA=[e["a"] for e in E], eB=[e["b"] for e in E], eC=[e["c"] for e in E], eN=[nid[e["n"]] for e in E],
-                        eO=[e["ow"] for e in E], eR=[e["br"] for e in E], eW=[e["w"] for e in E], eS=[e["sw"] for e in E], ePtr=np.r_[0, np.cumsum([len(e["p"]) for e in E])],
+                        eO=[e["ow"] for e in E], eR=[e["br"] for e in E], eW=[e["w"] for e in E], eS=[e["sw"] for e in E], eM=[e["m"] for e in E], ePtr=np.r_[0, np.cumsum([len(e["p"]) for e in E])],
                         eP=np.concatenate([e["p"] for e in E]), **{"b_" + k: v for k, v in B.items()})
     log("xong", {f: f"{os.path.getsize(f'{OUT}/{f}')/1e6:.2f} MB" for f in ("world.json", "world.npz")})
 

@@ -37,6 +37,8 @@ LANDMARKS = {
     "dien_hong": ("Công viên Diên Hồng", 107.99794, 13.96873, "chắc chắn", "OSM: park"),
     "bien_ho": ("Biển Hồ T'Nưng", 107.99950, 14.03955, "chắc chắn", "OSM: viewpoint + lake"),
     "bien_ho_che": ("Biển Hồ Chè", 108.00990, 14.06250, "chắc chắn", "OSM: vườn Chè Biển Hồ; Overture: Hàng Thông Trăm Tuổi"),
+    "chuyen_hung_vuong": ("THPT Chuyên Hùng Vương", 107.99953, 13.97599, "chắc chắn", "OSM: school"),
+    "thpt_pleiku": ("THPT Pleiku", 108.01598, 13.99041, "chắc chắn", "Overture place: Trường THPT Pleiku"),
     "nui_da": ("Núi Đá", 107.97710, 13.97020, "cần xác minh", "Suy ra từ mô tả báo chí + đỉnh đồi hình nón 859 m trên DEM cạnh đường Nguyễn Văn Cừ"),
     "doi_thong": ("Đồi Thông Diên Phú", 107.99900, 13.93050, "cần xác minh", "Chọn trong 3 đồi thông trùng tên; mảng rừng trên ảnh Sentinel-2 dọc đường Trường Sa"),
     "chu_dang_ya": ("Núi lửa Chư Đang Ya", 108.05441, 14.12954, "chắc chắn", "OSM: peak"),

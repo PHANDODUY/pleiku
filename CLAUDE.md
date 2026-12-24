@@ -53,12 +53,12 @@ Trả lời người dùng bằng tiếng Việt, ngắn gọn, ít thuật ng�
 | Phím trên PC | Đúng bộ phím ở mục 13 | 13 |
 | Giai đoạn | Prototype → Playable Demo → Open World → Polish | 14 |
 
-| Nhân vật | Vai trò | Trang phục | Kỹ năng | Màu | Ảnh tham chiếu |
-|---|---|---|---|---|---|
-| Tienno | The Leader | Áo thun đen, quần cargo, sneaker | Phản xạ nhanh khi lái xe | Đỏ | Lần gửi 1, người bên phải |
-| Duyno | The Speedster | Áo khoác racing, quần jeans | Xe máy và drift | Xanh dương | Lần gửi 1, người bên trái |
-| Duccong | The Strategist | Áo sơ mi hoặc hoodie tối màu | Thương lượng, sửa chữa, kinh doanh | Xanh lá | Lần gửi 2, người bên trái |
-| Rom (Ròm) | The Explorer | Áo khoác rộng, balo, giày trekking | Leo núi, chạy bền, tìm địa điểm bí mật | Vàng | Lần gửi 2, người bên phải |
+| Nhân vật | Vai trò | Trang phục | Kỹ năng | Màu | Trường cũ | Ảnh tham chiếu |
+|---|---|---|---|---|---|---|
+| Tienno | The Leader | Áo thun đen, quần cargo, sneaker | Phản xạ nhanh khi lái xe | Đỏ | THPT Chuyên Hùng Vương | Lần gửi 1, người bên phải |
+| Duyno | The Speedster | Áo khoác racing, quần jeans | Xe máy và drift | Xanh dương | THPT Chuyên Hùng Vương | Lần gửi 1, người bên trái |
+| Duccong | The Strategist | Áo sơ mi hoặc hoodie tối màu | Thương lượng, sửa chữa, kinh doanh | Xanh lá | THPT Pleiku | Lần gửi 2, người bên trái |
+| Rom (Ròm) | The Explorer | Áo khoác rộng, balo, giày trekking | Leo núi, chạy bền, tìm địa điểm bí mật | Vàng | THPT Chuyên Hùng Vương | Lần gửi 2, người bên phải |
 
 ## 3. Chỗ đang khác yêu cầu gốc
 
@@ -97,6 +97,8 @@ Giờ Việt Nam, ngày 24/12/2026. Phần trong ngoặc kép là nguyên văn.
 5. 14:48: tạo checkpoint gồm `CLAUDE.md`, `PROGRESS.md`, `ARCHITECTURE.md`, `HANDOFF.md`, kiểm tra trạng thái thật trước khi ghi.
 6. 15:00: "Tiếp tục triển khai dự án Pleiku – Phố Núi Stories từ đúng vị trí đã dừng. Không làm lại những phần đã hoàn thành. Không tự ý giảm phạm vi hoặc đơn giản hóa yêu cầu. Giữ nguyên toàn bộ mục tiêu và kế hoạch ban đầu. Tiếp tục xử lý các lỗi còn tồn tại và hoàn thành các công việc còn lại theo kế hoạch. Cập nhật PROGRESS.md và HANDOFF.md sau mỗi giai đoạn lớn để phục vụ những lần compact tiếp theo."
 7. Sau đó: "tiếp tục dự án đi, làm xong cái nào lưu vào github cái đó để sau này dễ sửa". Repo dùng cho việc này là `PHANDODUY/pleiku`.
+8. 15:15: "duyno, ròm, tienno là học THPT Chuyên Hùng Vương nha, Duccong học THPT Pleiku". Bốn nhân vật vẫn là người trưởng thành như yêu cầu gốc, nên trong truyện họ là cựu học sinh của hai trường này.
+9. 15:20: "nhớ reasearch các địa điểm đó và làm y hệt details nhé. Thêm V7 coffee, Uories Coffee, Lalaland,... Net bảo an hồi xưa, cyber game,....". Dùng tên thật cho các quán người dùng nêu; chữ biển hiệu tự vẽ, không chép logo.
 
 ## 6. Nguyên văn yêu cầu gốc
 
