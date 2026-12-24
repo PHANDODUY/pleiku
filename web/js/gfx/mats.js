@@ -1,6 +1,5 @@
 // Vật liệu quét thật (Poly Haven, ambientCG; CC0) nạp thành hai mảng texture nén KTX2, dùng chung cho đất, đường, tường, vỏ cây.
 import { T } from './shader.js';
-import { KTX2Loader } from '../../lib/ktx2/KTX2Loader.js';
 import { M, TILE, TILEY, AVG, RGH } from './matlist.js';
 export { M, TILE, TILEY, AVG, RGH };
 
@@ -12,13 +11,11 @@ export const MU = {
 };
 export const mcol = id => { const a = AVG[M[id]]; return new T.Color(a[0], a[1], a[2]); };
 
-let loader;
-export function ktx(r) { if (!loader) { loader = new KTX2Loader().setTranscoderPath(new URL('../../lib/ktx2/', import.meta.url).href).setWorkerLimit(Math.min(4, navigator.hardwareConcurrency || 2)); loader.detectSupport(r); } return loader; }
-export async function loadTex(r, file, { aniso = 4, wrap = T.RepeatWrapping } = {}) { const t = await ktx(r).loadAsync(new URL('../../tex/' + file, import.meta.url).href); t.wrapS = t.wrapT = wrap; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.anisotropy = Math.min(aniso, r.capabilities.getMaxAnisotropy()); t.needsUpdate = true; return t; }
-// size: 512 hoặc 1024. Đổi mức texture lúc đang chơi cũng dùng hàm này.
-export async function loadMats(r, size, aniso) {
-  const s = size >= 1024 ? '1k' : '512'; if (MU.size !== s) { const [a, n] = await Promise.all([loadTex(r, `mat_a_${s}.ktx2`, { aniso }), loadTex(r, `mat_n_${s}.ktx2`, { aniso })]); for (const k of ['uMA', 'uMN']) MU[k].value.dispose(); MU.uMA.value = a; MU.uMN.value = n; MU.size = s; }
-  for (const k of ['uMA', 'uMN']) { const t = MU[k].value, v = Math.min(aniso, r.capabilities.getMaxAnisotropy()); if (t.anisotropy !== v) { t.anisotropy = v; t.needsUpdate = true; } }
+// size: 512 hoặc 1024. Đổi mức texture lúc đang chơi cũng dùng hàm này. Ảnh lỗi thì dùng màu trung bình thật của từng vật liệu.
+const avgTex = () => { const d = new Uint8Array(4 * N), g = v => Math.round(255 * (v <= .0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - .055)); AVG.forEach((a, i) => d.set([g(a[0]), g(a[1]), g(a[2]), 128], i * 4)); const t = new T.DataArrayTexture(d, 1, 1, N); t.colorSpace = T.SRGBColorSpace; t.needsUpdate = true; return t; };
+export async function loadMats(assets, size, aniso) {
+  const s = size >= 1024 ? '1k' : '512', old = MU.size; if (old !== s) { const id = c => `textures/terrain/surface_${c}_`, [a, n] = await Promise.all([assets.texture(id('a') + s, { aniso, pri: 1, fb: avgTex }), assets.texture(id('n') + s, { aniso, pri: 1, fb: () => dummy([128, 128, 128, 128], N) })]); MU.uMA.value = a; MU.uMN.value = n; MU.size = s; if (old) for (const c of 'an') assets.release(id(c) + old); }
+  for (const k of ['uMA', 'uMN']) { const t = MU[k].value, v = Math.min(aniso, assets.aniso); if (t.anisotropy !== v) { t.anisotropy = v; t.needsUpdate = true; } }
 }
 
 const D = Object.entries(M).map(([k, i]) => `#define M_${k} ${i}`).join('\n');

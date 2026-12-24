@@ -1,0 +1,13 @@
+#!/usr/bin/env node
+// Xuất GLB nén meshopt từ lưới do pack_plants.py tạo. node build_glb.mjs <thư mục .json/.bin> <thư mục ra>
+import fs from 'fs'; import path from 'path'; import { createRequire } from 'module';
+const HERE = path.dirname(new URL(import.meta.url).pathname), req = createRequire(HERE + '/cache/'); const load = n => import(req.resolve(n));
+const { Document, NodeIO } = await load('@gltf-transform/core'), { EXTMeshoptCompression, KHRMeshQuantization } = await load('@gltf-transform/extensions'), { reorder } = await load('@gltf-transform/functions'), { MeshoptEncoder, MeshoptDecoder } = await load('meshoptimizer');
+await MeshoptEncoder.ready; await MeshoptDecoder.ready; const [src = HERE + '/cache/pack/plants/glb', out = HERE + '/../web/assets/models/vegetation'] = process.argv.slice(2); fs.mkdirSync(out, { recursive: true });
+const io = new NodeIO().registerExtensions([EXTMeshoptCompression, KHRMeshQuantization]).registerDependencies({ 'meshopt.encoder': MeshoptEncoder, 'meshopt.decoder': MeshoptDecoder });
+for (const f of fs.readdirSync(src).filter(f => f.endsWith('.json')).sort()) {
+  const m = JSON.parse(fs.readFileSync(`${src}/${f}`)), b = fs.readFileSync(`${src}/${m.id}.bin`), D = new Document(), buf = D.createBuffer(), S = D.createScene(m.id); D.createExtension(KHRMeshQuantization).setRequired(true); D.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.QUANTIZE });
+  const cut = (T, o, n) => new T(b.buffer.slice(b.byteOffset + o, b.byteOffset + o + n * T.BYTES_PER_ELEMENT)), mat = D.createMaterial('plant').setDoubleSided(true).setRoughnessFactor(.7).setMetallicFactor(0); S.setExtras({ id: m.id, H: m.H, R: m.R, leaf: m.leaf, imp: m.imp, bark: m.bark });
+  m.lods.forEach((l, i) => { const A = (n, t, a, k = true) => D.createAccessor(n).setBuffer(buf).setType(t).setArray(a).setNormalized(k), P = D.createPrimitive().setMaterial(mat).setAttribute('POSITION', A('p', 'VEC3', cut(Int16Array, l.p, l.nv * 3))).setAttribute('NORMAL', A('n', 'VEC3', cut(Int8Array, l.n, l.nv * 3))).setAttribute('TEXCOORD_0', A('u', 'VEC2', cut(Int16Array, l.u, l.nv * 2))).setAttribute('_AUX', A('a', 'VEC4', cut(Uint8Array, l.a, l.nv * 4))); const ix = cut(Uint32Array, l.i, l.ni); P.setIndices(A('i', 'SCALAR', l.nv < 65536 ? Uint16Array.from(ix) : ix, false)); S.addChild(D.createNode('LOD' + i).setMesh(D.createMesh('LOD' + i).addPrimitive(P)).setScale([l.S, l.S, l.S]).setExtras({ uvS: l.uvS })); });
+  await D.transform(reorder({ encoder: MeshoptEncoder, target: 'size' })); const g = await io.writeBinary(D); fs.writeFileSync(`${out}/${m.id}.glb`, g); console.log(m.id, 'thô', (b.length / 1024 | 0) + ' KB', '-> GLB', (g.length / 1024 | 0) + ' KB', m.tris.join('/'));
+}

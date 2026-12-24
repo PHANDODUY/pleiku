@@ -1,0 +1,395 @@
+{
+ "version": 2,
+ "files": {
+  "models/vegetation/broad": {
+   "url": "models/vegetation/broad.glb",
+   "bytes": 447896,
+   "hash": "5350077637",
+   "tris": {
+    "LOD0": 13916,
+    "LOD1": 2819,
+    "LOD2": 460
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "broad",
+    "H": 11.887,
+    "R": 7.647,
+    "leaf": 6,
+    "imp": 24,
+    "bark": [
+     3
+    ]
+   }
+  },
+  "models/vegetation/bush_a": {
+   "url": "models/vegetation/bush_a.glb",
+   "bytes": 96636,
+   "hash": "907bf43c5a",
+   "tris": {
+    "LOD0": 2700,
+    "LOD1": 620,
+    "LOD2": 112
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "bush_a",
+    "H": 1.895,
+    "R": 0.847,
+    "leaf": 24,
+    "imp": 64,
+    "bark": [
+     10
+    ]
+   }
+  },
+  "models/vegetation/bush_b": {
+   "url": "models/vegetation/bush_b.glb",
+   "bytes": 48680,
+   "hash": "8f57caf0a8",
+   "tris": {
+    "LOD0": 1236,
+    "LOD1": 300,
+    "LOD2": 40
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "bush_b",
+    "H": 0.925,
+    "R": 0.578,
+    "leaf": 24,
+    "imp": 72,
+    "bark": [
+     10
+    ]
+   }
+  },
+  "models/vegetation/ficus1": {
+   "url": "models/vegetation/ficus1.glb",
+   "bytes": 357396,
+   "hash": "60fa071148",
+   "tris": {
+    "LOD0": 10240,
+    "LOD1": 2000,
+    "LOD2": 320
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "ficus1",
+    "H": 4.927,
+    "R": 2.51,
+    "leaf": 12,
+    "imp": 32,
+    "bark": [
+     4,
+     5
+    ]
+   }
+  },
+  "models/vegetation/ficus2": {
+   "url": "models/vegetation/ficus2.glb",
+   "bytes": 345012,
+   "hash": "3903e7a2fb",
+   "tris": {
+    "LOD0": 9760,
+    "LOD1": 1940,
+    "LOD2": 311
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "ficus2",
+    "H": 3.309,
+    "R": 3.122,
+    "leaf": 12,
+    "imp": 40,
+    "bark": [
+     5,
+     6
+    ]
+   }
+  },
+  "models/vegetation/ficus3": {
+   "url": "models/vegetation/ficus3.glb",
+   "bytes": 336560,
+   "hash": "702322041f",
+   "tris": {
+    "LOD0": 9519,
+    "LOD1": 1880,
+    "LOD2": 303
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "ficus3",
+    "H": 2.516,
+    "R": 1.92,
+    "leaf": 12,
+    "imp": 48,
+    "bark": [
+     5,
+     7
+    ]
+   }
+  },
+  "models/vegetation/pine_a": {
+   "url": "models/vegetation/pine_a.glb",
+   "bytes": 346484,
+   "hash": "ee29ee9650",
+   "tris": {
+    "LOD0": 10645,
+    "LOD1": 2108,
+    "LOD2": 304
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "pine_a",
+    "H": 20.157,
+    "R": 4.344,
+    "leaf": 0,
+    "imp": 0,
+    "bark": [
+     0,
+     1
+    ]
+   }
+  },
+  "models/vegetation/pine_c": {
+   "url": "models/vegetation/pine_c.glb",
+   "bytes": 305908,
+   "hash": "1ca87baab0",
+   "tris": {
+    "LOD0": 9543,
+    "LOD1": 1699,
+    "LOD2": 284
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "pine_c",
+    "H": 17.311,
+    "R": 4.031,
+    "leaf": 0,
+    "imp": 8,
+    "bark": [
+     0,
+     2
+    ]
+   }
+  },
+  "models/vegetation/pine_s": {
+   "url": "models/vegetation/pine_s.glb",
+   "bytes": 176424,
+   "hash": "33a81648a2",
+   "tris": {
+    "LOD0": 5800,
+    "LOD1": 1160,
+    "LOD2": 208
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "pine_s",
+    "H": 9.013,
+    "R": 2.727,
+    "leaf": 0,
+    "imp": 16,
+    "bark": [
+     0
+    ]
+   }
+  },
+  "models/vegetation/small": {
+   "url": "models/vegetation/small.glb",
+   "bytes": 208916,
+   "hash": "d6d0cc2c51",
+   "tris": {
+    "LOD0": 6788,
+    "LOD1": 1359,
+    "LOD2": 237
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "small",
+    "H": 4.464,
+    "R": 2.83,
+    "leaf": 18,
+    "imp": 56,
+    "bark": [
+     8,
+     9
+    ]
+   }
+  },
+  "textures/terrain/surface_a_1k": {
+   "url": "textures/terrain/surface_a_1k.ktx2",
+   "bytes": 17467673,
+   "hash": "21477c3adf",
+   "w": 1024,
+   "h": 1024,
+   "layers": 42,
+   "levels": 11
+  },
+  "textures/terrain/surface_a_512": {
+   "url": "textures/terrain/surface_a_512.ktx2",
+   "bytes": 4433443,
+   "hash": "8076cc2092",
+   "w": 512,
+   "h": 512,
+   "layers": 42,
+   "levels": 10
+  },
+  "textures/terrain/surface_n_1k": {
+   "url": "textures/terrain/surface_n_1k.ktx2",
+   "bytes": 15266251,
+   "hash": "14de3db22c",
+   "w": 1024,
+   "h": 1024,
+   "layers": 42,
+   "levels": 11
+  },
+  "textures/terrain/surface_n_512": {
+   "url": "textures/terrain/surface_n_512.ktx2",
+   "bytes": 3631532,
+   "hash": "bde4f658f6",
+   "w": 512,
+   "h": 512,
+   "layers": 42,
+   "levels": 10
+  },
+  "textures/vegetation/bark_a_1k": {
+   "url": "textures/vegetation/bark_a_1k.ktx2",
+   "bytes": 2268444,
+   "hash": "808a13c4a9",
+   "w": 1024,
+   "h": 1024,
+   "layers": 11,
+   "levels": 11
+  },
+  "textures/vegetation/bark_a_512": {
+   "url": "textures/vegetation/bark_a_512.ktx2",
+   "bytes": 606206,
+   "hash": "abe596e083",
+   "w": 512,
+   "h": 512,
+   "layers": 11,
+   "levels": 10
+  },
+  "textures/vegetation/bark_n_1k": {
+   "url": "textures/vegetation/bark_n_1k.ktx2",
+   "bytes": 4435636,
+   "hash": "a87d4a58b3",
+   "w": 1024,
+   "h": 1024,
+   "layers": 11,
+   "levels": 11
+  },
+  "textures/vegetation/bark_n_512": {
+   "url": "textures/vegetation/bark_n_512.ktx2",
+   "bytes": 1160236,
+   "hash": "afab9ea71b",
+   "w": 512,
+   "h": 512,
+   "layers": 11,
+   "levels": 10
+  },
+  "textures/vegetation/imp_a_128": {
+   "url": "textures/vegetation/imp_a_128.ktx2",
+   "bytes": 373125,
+   "hash": "3ccf7904fc",
+   "w": 128,
+   "h": 128,
+   "layers": 80,
+   "levels": 8
+  },
+  "textures/vegetation/imp_a_256": {
+   "url": "textures/vegetation/imp_a_256.ktx2",
+   "bytes": 1185372,
+   "hash": "c1e948c38e",
+   "w": 256,
+   "h": 256,
+   "layers": 80,
+   "levels": 9
+  },
+  "textures/vegetation/imp_n_128": {
+   "url": "textures/vegetation/imp_n_128.ktx2",
+   "bytes": 409211,
+   "hash": "3499205409",
+   "w": 128,
+   "h": 128,
+   "layers": 80,
+   "levels": 8
+  },
+  "textures/vegetation/imp_n_256": {
+   "url": "textures/vegetation/imp_n_256.ktx2",
+   "bytes": 1285984,
+   "hash": "0e499919c8",
+   "w": 256,
+   "h": 256,
+   "layers": 80,
+   "levels": 9
+  },
+  "textures/vegetation/leaf_a_256": {
+   "url": "textures/vegetation/leaf_a_256.ktx2",
+   "bytes": 535369,
+   "hash": "d931f62c0d",
+   "w": 256,
+   "h": 256,
+   "layers": 30,
+   "levels": 9
+  },
+  "textures/vegetation/leaf_a_512": {
+   "url": "textures/vegetation/leaf_a_512.ktx2",
+   "bytes": 1698579,
+   "hash": "633c5ce428",
+   "w": 512,
+   "h": 512,
+   "layers": 30,
+   "levels": 10
+  },
+  "textures/vegetation/leaf_n_256": {
+   "url": "textures/vegetation/leaf_n_256.ktx2",
+   "bytes": 638133,
+   "hash": "c0232fa6ef",
+   "w": 256,
+   "h": 256,
+   "layers": 30,
+   "levels": 9
+  },
+  "textures/vegetation/leaf_n_512": {
+   "url": "textures/vegetation/leaf_n_512.ktx2",
+   "bytes": 2135235,
+   "hash": "d261dec7f8",
+   "w": 512,
+   "h": 512,
+   "layers": 30,
+   "levels": 10
+  }
+ }
+}

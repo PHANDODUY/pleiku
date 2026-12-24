@@ -67,10 +67,10 @@ Các dòng ghi "chưa hỏi" chưa phải là chốt. Báo cho người dùng kh
 | Yêu cầu gốc | Đang làm hoặc dự kiến | Lý do | Người dùng đã đồng ý? |
 |---|---|---|---|
 | Nền tảng chính: PC | Điện thoại | Người dùng yêu cầu (mục 5, tin 1) | Có |
-| Engine ưu tiên: Unreal Engine 5, C++ kết hợp Blueprint | Bản chơi được làm bằng web (three.js, WebGL2). Bản Unreal là mã nguồn và dữ liệu, chưa biên dịch | Container không có Unreal, không có GPU; mã nguồn Unreal trên GitHub trả lỗi 403 | Chưa hỏi |
+| Engine ưu tiên: Unreal Engine 5, C++ kết hợp Blueprint | Bản chơi được làm bằng web (three.js r170, WebGL2). Bản Unreal là mã nguồn và dữ liệu, chưa biên dịch | Container không có Unreal, không có GPU; mã nguồn Unreal trên GitHub trả lỗi 403 | Có: mục 5, tin 13 (giữ three.js) |
 | Có thể thu nhỏ khoảng cách | Giữ tỷ lệ 1:1 | Hiểu theo tin "làm bản đồ giống trên maps nè"; link đi kèm chưa mở được | Chưa hỏi |
 | Mini map góc dưới bên trái | Trên cảm ứng: góc trên bên trái. Trên PC: góc dưới bên trái như yêu cầu | Góc dưới trái trên điện thoại là chỗ của cần xoay di chuyển | Chưa hỏi |
-| Photorealistic, Nanite, Lumen, texture 2K–4K, ray tracing | Ánh sáng và chất liệu ở mức trình duyệt điện thoại chạy được | Trình duyệt trên điện thoại không có các công nghệ này | Chưa hỏi |
+| Photorealistic, Nanite, Lumen, texture 2K–4K, ray tracing | Vật liệu và cây quét thật (texture 512 và 1K), lõi HDR tự viết. Không có ray tracing phần cứng | Trình duyệt không có các công nghệ này | Có một phần: người dùng chọn three.js; mức texture chưa hỏi |
 | Đóng gói bản Windows | Chưa có phương án | Cần máy Windows có Unreal | Chưa hỏi |
 
 ## 4. Công nghệ sử dụng
@@ -108,6 +108,19 @@ Giờ Việt Nam, ngày 24/12/2026. Phần trong ngoặc kép là nguyên văn.
     - Dùng vật liệu và mô hình thật có giấy phép (Poly Haven, ambientCG). Thiếu gì phải báo, không coi hình tạm là sản phẩm cuối.
     - Bắt buộc chụp ảnh trước và sau ở 8 vị trí cố định (`docs/so_sanh/`).
     - Mặc định vào game lúc 16:45. Có menu cài đặt đồ họa và bảng F3 chạy thật.
+12. Hỏi game dùng engine gì, thư viện gì, pipeline nào, model và texture lấy từ đâu; đã báo cáo.
+13. Trả lời "Làm tiếp three.js" khi được hỏi giữ three.js hay chuyển sang Unreal.
+14. Ngay sau đó, bản yêu cầu **GRAPHICS OVERHAUL V2 – REALISTIC PLEIKU**, nguyên văn ở `docs/YEU_CAU_DO_HOA_V2.md`. **Đọc tệp này trước khi làm bất cứ việc gì về hình ảnh.** Điểm chính:
+    - Giữ three.js r170 và WebGL2, làm tiếp trên nhánh `claude/pho-nui-stories`, không khởi tạo lại dự án.
+    - 13 phase (0–12), tiến độ ghi ở `GRAPHICS_ROADMAP.md`. Lượt đầu: phase 0, hệ thống asset, cây Poly Haven, cỏ 3D, terrain, một khu phố mẫu, ảnh trước và sau.
+    - **Chỉ commit bản đã kiểm tra chạy được.** Bản checkout sạch phải có đủ dữ liệu, không phụ thuộc thư mục tạm.
+    - Một asset lỗi thì game vẫn phải khởi động được.
+    - Không giả lập nút Ray Tracing. Không tuyên bố FPS khi chưa đo.
+15. Tiếp theo, yêu cầu **tìm và tích hợp tài nguyên**, nguyên văn ở `docs/YEU_CAU_TAI_NGUYEN.md`, làm gộp với lượt đầu của V2. Điểm chính:
+    - Tự tìm, kiểm tra giấy phép, tải, tối ưu, tích hợp. Không cần chờ xác nhận từng tài nguyên miễn phí có giấy phép rõ ràng.
+    - Không mua, không vượt đăng nhập; thứ gì cần tài khoản thì ghi vào danh sách bổ sung sau.
+    - Phải có: `ASSET_LICENSES.md`, `RESOURCE_REPORT.md` (phân biệt FOUND, DOWNLOADED, VALIDATED, OPTIMIZED, INTEGRATED, RENDER VERIFIED), `tools/`, `web/asset-viewer.html`.
+    - Không commit tệp vượt giới hạn GitHub.
 
 ## 6. Nguyên văn yêu cầu gốc
 
