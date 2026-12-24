@@ -25,7 +25,7 @@ export class Stream {
     const L = this.want(cam), seen = new Set(), pend = new Set([...this.wait.values()].map(q => q.lm ? 'L' + q.lm : q.c)); for (const [d, c] of L) { const h = this.map.get(c), near = d < this.rn || (h && h.near && d < this.rn + 70); if (d < this.rf || h) seen.add(c); if ((!h || h.near !== near) && d < this.rf && this.wait.size < this.max && !pend.has(c)) { this.ask({ c, near }); pend.add(c); } }
     for (const [c, h] of this.map) if (!seen.has(c)) { this.drop(h); this.map.delete(c); this.dirty = true; }
     for (const l of LANDMARK_LIST) { const d = Math.hypot(l.x - cam.x, l.z - cam.z), h = this.lm.get(l.id); if (!h && d < l.range && this.wait.size < this.max + 1 && !pend.has('L' + l.id)) this.ask({ lm: l.id }); else if (h && d > l.range + 300) { this.drop(h); this.lm.delete(l.id); this.dirty = true; } }
-    const mv = this.last.distanceTo(cam), A = this.dirty || mv > 45, vals = () => [...this.map.values(), ...this.lm.values()]; if (A) { this.last.copy(cam); this.dirty = false; const v = vals(); this.trees.refillFar(v, cam); this.props.refill(v, cam); this.trees.refillNear(v, cam); this.lastN.copy(cam); } else if (this.lastN.distanceTo(cam) > 9) { this.lastN.copy(cam); this.trees.refillNear(vals(), cam); }
+    const mv = this.last.distanceTo(cam), A = this.dirty || mv > 45, vals = () => [...this.map.values(), ...this.lm.values()]; if (A) { this.last.copy(cam); this.dirty = false; const v = vals(); this.trees.refill(v, cam); this.props.refill(v, cam); }
   }
   get busy() { return this.wait.size + this.inbox.length; }
   get progress() { return this.map.size; }

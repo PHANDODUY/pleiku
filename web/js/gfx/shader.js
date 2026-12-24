@@ -169,7 +169,7 @@ RE_IndirectSpecular(radiance,gE,clearcoatRadiance,geometryPosition,geometryNorma
 // Đầu ra: rgb là ánh sáng tuyến tính HDR; a là tỷ lệ ánh sáng gián tiếp, để hậu kỳ chỉ làm tối phần đó khi tính AO
 const OUT_MAIN = kind => /* glsl */`
 vec3 gTr,gIn; airTI(vW,cameraPosition,uKeyE,uKeyDir,gTr,gIn); vec3 gCol=outgoingLight*gTr+gIn;
-${kind === 'blend' ? 'gl_FragColor=vec4(gCol,diffuseColor.a);' : kind === 'a2c' ? 'gl_FragColor=vec4(gCol,diffuseColor.a);' : 'float gInd=dot((reflectedLight.indirectDiffuse+reflectedLight.indirectSpecular)*gTr,vec3(.3,.6,.1))/max(dot(gCol,vec3(.3,.6,.1)),1e-5); gl_FragColor=vec4(gCol,clamp(gInd,0.,1.));'}
+${kind === 'blend' ? 'gl_FragColor=vec4(gCol,diffuseColor.a);' : kind === 'a2c' ? 'gl_FragColor=vec4(gCol,diffuseColor.a);' : '\n#ifdef PLK_A2C\ngl_FragColor=vec4(gCol,diffuseColor.a);\n#else\nfloat gInd=dot((reflectedLight.indirectDiffuse+reflectedLight.indirectSpecular)*gTr,vec3(.3,.6,.1))/max(dot(gCol,vec3(.3,.6,.1)),1e-5); gl_FragColor=vec4(gCol,clamp(gInd,0.,1.));\n#endif\n'}
 gl_FragColor.rgb=min(gl_FragColor.rgb,vec3(600.));
 `;
 
