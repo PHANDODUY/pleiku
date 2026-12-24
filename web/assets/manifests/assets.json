@@ -4179,28 +4179,28 @@
   },
   "vehicles/motorcycles/xe_ga_160": {
    "url": "vehicles/motorcycles/xe_ga_160.glb",
-   "bytes": 890024,
-   "hash": "b56736e39e",
+   "bytes": 889092,
+   "hash": "e846b3c80d",
    "tris": {
-    "than@0": 22673,
-    "than@1": 7163,
-    "lai@0": 6172,
-    "lai@1": 1534,
-    "phuoc@0": 3771,
-    "phuoc@1": 1044,
-    "banh_truoc@0": 3674,
-    "banh_truoc@1": 807,
-    "gap@0": 6891,
+    "than@0": 22738,
+    "than@1": 7164,
+    "lai@0": 6044,
+    "lai@1": 1516,
+    "phuoc@0": 3781,
+    "phuoc@1": 1043,
+    "banh_truoc@0": 3685,
+    "banh_truoc@1": 810,
+    "gap@0": 6873,
     "gap@1": 1497,
-    "banh_sau@0": 3273,
-    "banh_sau@1": 720,
-    "giam_xoc@0": 1690,
-    "giam_xoc@1": 372,
-    "chong@0": 272,
+    "banh_sau@0": 3282,
+    "banh_sau@1": 721,
+    "giam_xoc@0": 1696,
+    "giam_xoc@1": 370,
+    "chong@0": 274,
     "chong@1": 60,
-    "yen@0": 1656,
+    "yen@0": 1660,
     "yen@1": 364,
-    "gop@2": 2685
+    "gop@2": 2674
    },
    "ext": [
     "EXT_meshopt_compression",
@@ -4236,9 +4236,9 @@
     "forkTravel": 0.09,
     "lean": 42,
     "tris": [
-     50072,
-     13561,
-     2685
+     50033,
+     13545,
+     2674
     ]
    }
   }

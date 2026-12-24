@@ -5,7 +5,8 @@ Cập nhật 24/12/2026, buổi tối, giờ Việt Nam. Đọc sau `CLAUDE.md`.
 ## 1. Đang ở đâu
 
 - Repo `PHANDODUY/pleiku` (công khai), nhánh `claude/pho-nui-stories`. Engine: three.js r170, WebGL2; người dùng đã chốt giữ engine này.
-- Đã có thế giới 3D của Pleiku chạy trên trình duyệt. Trang hiện tại (`web/index.html`) là trang thử, **chưa phải game**: chưa có giao diện, nhân vật, nhiệm vụ.
+- `web/index.html` là game: menu, khám phá tự do bằng xe ga hoặc SUV, nút cảm ứng, bản đồ nhỏ, cài đặt. **Chưa có** nhân vật, giao thông, nhiệm vụ; các mục đó trong menu ghi "Đang làm".
+- `web/index.html?dev` là trang thử cho các bài kiểm tra hình ảnh, không có giao diện.
 - Lượt 1 của GRAPHICS OVERHAUL V2 đã xong; bảng từng phase ở `GRAPHICS_ROADMAP.md`.
 - Đang làm: phương tiện bước 1, hai xe mẫu lái được (`VEHICLE_ROADMAP.md`, mục 5 bên dưới).
 
@@ -29,6 +30,8 @@ Rồi vào `http://localhost:8080/` (thế giới) hoặc `http://localhost:8080
 | Chụp một tài nguyên | `node tests/viewer.cjs --out=a --ids="xe:suv_c@0"` |
 | Kiểm tra dựng hình mọi tài nguyên | `node tests/thumbs.cjs --part=1/3` (chạy đủ ba phần), rồi `node tests/thumbs.cjs --join` |
 | Tấm vỏ xe bị lật mặt | `node tools/vehicles/check.mjs suv_c` |
+| Vật lý xe | `node tests/physics.mjs` |
+| Chơi thử bằng chạm, chụp ảnh | `node tests/play.cjs --veh=suv_c --steps=menu,lai,nhat,dem,mua` |
 
 Container không có GPU, mỗi ảnh mất 8 đến 35 giây. **Không có con số FPS nào** cho tới khi đo trên máy thật.
 
@@ -62,13 +65,15 @@ Yêu cầu: hoàn thiện một xe ga cỡ Air Blade và một SUV cỡ CR-V, l�
 - Không tìm được mẫu có giấy phép phù hợp, nên hai xe là **thiết kế nguyên bản** cùng phân khúc, không mang logo hãng. Kích thước lấy theo thông số công khai, nguồn ghi ở `web/data/vehicles/honda.json`.
 - Mã dựng: `tools/vehicles/scooter160.mjs`, `tools/vehicles/suv_c.mjs`. Đóng gói: `node tools/vehicles/build.mjs`.
 - Bộ phận chuyển động đã tách sẵn: bánh, tay lái, phuộc, gắp, giảm xóc, chân chống, yên (xe ga); bốn cửa, cửa cốp, vô lăng, hai cần gạt mưa, bốn bánh (SUV).
+- Trong mã dựng, x là bên phải xe; khi đóng gói `build.mjs` lấy đối xứng vì GLB dùng hệ trục tay phải (bên phải là −x). Vô lăng phải nằm bên trái.
+- Lúc chạy: `web/js/vehicles/physics.js` (không dùng three.js), `specs.js` (thông số, ghi rõ số nào có nguồn, số nào ước lượng), `vehicle.js` (ghép mẫu, vật lý, vật cản), `audio.js` (tiếng máy tự tổng hợp), `web/js/game/camera.js`, `web/js/ui/`.
 
 ## 6. Bước tiếp theo
 
-1. Vật lý và điều khiển cho hai xe mẫu; nút cảm ứng gọn; ghế lái cần nhân vật (việc #2) hoặc người lái tạm.
-2. Quảng trường Đại Đoàn Kết (phase 11), rồi phản chiếu và nước (phase 8, 9).
-3. Bốn nhân vật từ bộ người mẫu MakeHuman (CC0).
-4. Giao diện game, nhiệm vụ 1.
+1. Bốn nhân vật từ bộ người mẫu MakeHuman (CC0), trước hết là người ngồi trên xe máy.
+2. Người dùng thử trên điện thoại: FPS, cảm giác nút, âm thanh; chỉnh theo phản hồi.
+3. Quảng trường Đại Đoàn Kết (phase 11), rồi phản chiếu và nước (phase 8, 9).
+4. Đi bộ, giao thông, nhiệm vụ 1; 10 xe ưu tiên còn lại.
 
 ## 7. Những thứ người dùng chưa xác nhận
 

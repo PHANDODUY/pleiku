@@ -14,6 +14,8 @@ export class Ground {
   constructor(V) { this.V = V; this.W = V.W; this.o = {}; this.wet = 0; this.rain = 0; this.cell = ''; this.L = []; }
   tick() { const w = this.V.env.w; this.wet = w.wet; this.rain = w.rain; }
   ground(x, z, g) { const s = surfaceAt(this.W, x, z, this.o); g.y = s.y; g.k = s.kind === SURF.ROAD ? 'nhua' : s.kind === SURF.WALK || s.kind === SURF.MEDIAN ? 'via_he' : s.kind === SURF.DIRT ? 'dat_do' : s.kind === SURF.PATH ? 'duong_mon' : COV[this.W.coverAt(x, z)] || 'co'; return g; }
+  // xe khác đang ở gần, tính như các vòng tròn dọc thân
+  movers(me) { const L = []; for (const v of this.cars || []) { const b = v.b; if (b === me || Math.hypot(b.x - me.x, b.z - me.z) > b.p.reach + me.p.reach + 1) continue; for (const [z, r] of b.p.circles) { const [x, q] = b.at(0, z); L.push({ x, z: q, r }); } } return L; }
   // vật cản trong bán kính r: nhà là hộp xoay, cây và cột là vòng tròn. Gom lại mỗi khi xe đi hết 6 m
   solids(x, z, r) {
     const V = this.V, W = this.W, k = Math.round(x / 6) + ',' + Math.round(z / 6) + ',' + V.stream.map.size; if (k === this.cell) return this.L; this.cell = k; const L = this.L = [], R = r + 7, i0 = Math.floor((x - R - 24 - W.x0) / W.chunk), i1 = Math.floor((x + R + 24 - W.x0) / W.chunk), j0 = Math.floor((z - R - 24 - W.z0) / W.chunk), j1 = Math.floor((z + R + 24 - W.z0) / W.chunk);

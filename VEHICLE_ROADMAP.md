@@ -6,12 +6,12 @@ Danh mục hiện có 165 mục: 59 xe máy và mô tô, 94 ô tô, 12 xe chuyê
 
 | Trạng thái | Nghĩa | Số xe |
 |---|---|---|
-| PLANNED | Dự kiến | 165 |
+| PLANNED | Dự kiến | 163 |
 | MODEL_FOUND | Đã tìm được mẫu | 0 |
 | LICENSE_VERIFIED | Đã xác minh giấy phép | 0 |
 | MODEL_READY | Mẫu xong | 0 |
 | INTEGRATED | Đã vào game | 0 |
-| DRIVABLE | Lái được | 0 |
+| DRIVABLE | Lái được | 2 |
 | TESTED | Đã kiểm thử | 0 |
 
 ## Cách làm
@@ -24,17 +24,26 @@ Về bản quyền: tên xe thật ở cột "Xe tham chiếu" chỉ dùng để
 
 Thông số kỹ thuật để trống cho tới khi có nguồn công khai ghi ở `spec_source`.
 
+## Xe đã lái được
+
+| Xe trong game | Cỡ theo xe tham chiếu | Tệp | Quyền sử dụng |
+|---|---|---|---|
+| Xe ga thể thao 160 | Honda Air Blade 160 | `web/assets/vehicles/motorcycles/xe_ga_160.glb` | Thiết kế nguyên bản của dự án, không dùng logo hay đường nét riêng của hãng |
+| SUV cỡ C | Honda CR-V | `web/assets/vehicles/cars/suv_c.glb` | Thiết kế nguyên bản của dự án, không dùng logo hay đường nét riêng của hãng |
+
+Chưa ghi TESTED vì mới kiểm tra tự động và trên trình duyệt giả lập, chưa thử trên điện thoại thật.
+
 ## 12 xe ưu tiên
 
 | Thứ tự | Xe tham chiếu | Trạng thái |
 |---|---|---|
-| 1 | Honda Air Blade 160 | PLANNED |
+| 1 | Honda Air Blade 160 | DRIVABLE |
 | 2 | Honda Winner X | PLANNED |
 | 3 | Honda SH 160i | PLANNED |
 | 4 | Honda Vision | PLANNED |
 | 5 | Honda Wave Alpha | PLANNED |
 | 6 | Yamaha Exciter 155 VVA | PLANNED |
-| 7 | Honda CR-V | PLANNED |
+| 7 | Honda CR-V | DRIVABLE |
 | 8 | Kia K5 | PLANNED |
 | 9 | Kia Carnival | PLANNED |
 | 10 | Mazda CX-5 | PLANNED |
@@ -46,7 +55,7 @@ Thông số kỹ thuật để trống cho tới khi có nguồn công khai ghi 
 | Mã | Xe tham chiếu | Trạng thái |
 |---|---|---|
 | `honda_air_blade_125` | Honda Air Blade 125 | PLANNED |
-| `honda_air_blade_160` | Honda Air Blade 160 | PLANNED |
+| `honda_air_blade_160` | Honda Air Blade 160 | DRIVABLE |
 | `honda_winner_x` | Honda Winner X | PLANNED |
 | `honda_winner_150` | Honda Winner 150 | PLANNED |
 | `honda_sh_125i` | Honda SH 125i | PLANNED |
@@ -109,7 +118,7 @@ Thông số kỹ thuật để trống cho tới khi có nguồn công khai ghi 
 
 | Mã | Xe tham chiếu | Trạng thái |
 |---|---|---|
-| `honda_cr_v` | Honda CR-V | PLANNED |
+| `honda_cr_v` | Honda CR-V | DRIVABLE |
 | `honda_civic` | Honda Civic | PLANNED |
 | `honda_civic_type_r` | Honda Civic Type R | PLANNED |
 | `honda_city` | Honda City | PLANNED |
@@ -225,15 +234,16 @@ Thông số kỹ thuật để trống cho tới khi có nguồn công khai ghi 
 
 | Phần | Nội dung | Trạng thái |
 |---|---|---|
-| Mẫu và vật liệu | Chi tiết xe máy (mục 4), ô tô có nội thất (mục 5), sơn phủ bóng, kính, cao su, kim loại, bảng màu sơn (mục 6) | PLANNED |
-| Vật lý | CVT, số, côn tay, điện; ảnh hưởng mặt đường, dốc, mưa (mục 7) | PLANNED |
-| Âm thanh | 10 nhóm động cơ theo vòng tua và tải (mục 8) | PLANNED |
-| Biển số 81 | Tạo, đăng ký, chọn biển hư cấu (mục 9) | PLANNED |
+| Mẫu và vật liệu | Chi tiết xe máy (mục 4), ô tô có nội thất (mục 5), sơn phủ bóng, kính, cao su, kim loại, bảng màu sơn (mục 6) | Xong cho hai xe mẫu: 12 màu sơn, kính, bụi đất đỏ, nội thất, ba mức chi tiết |
+| Chuyển động | Bánh, tay lái, phuộc, cửa, cốp, gạt mưa, chân chống, lên xuống xe (mục 4, 5) | Có cho hai xe mẫu; lên xuống xe và mũ bảo hiểm chờ nhân vật |
+| Vật lý | CVT, số, côn tay, điện; ảnh hưởng mặt đường, dốc, mưa (mục 7) | Có hộp số vô cấp và hộp số cấp, bám đường theo mặt đường và mưa, phanh, trượt, va chạm; côn tay và xe điện chưa làm. Kiểm tra: `node tests/physics.mjs` |
+| Âm thanh | 10 nhóm động cơ theo vòng tua và tải (mục 8) | Có 2 trong 10 nhóm (xe ga, ô tô 4 máy), gió, lốp, còi, xi nhan; đều tự tổng hợp |
+| Biển số 81 | Tạo, đăng ký, chọn biển hư cấu (mục 9) | Mới có biển mẫu 81-B1 và 81A; chưa có đăng ký, chọn biển |
 | Showroom, chợ xe cũ | Xem, lái thử, mua, bán, trả góp (mục 10) | PLANNED |
-| Gara độ xe | Thay chi tiết, xem trước và sau, lưu theo từng xe (mục 11) | PLANNED |
+| Gara độ xe | Thay chi tiết, xem trước và sau, lưu theo từng xe (mục 11) | Mới đổi được màu sơn ở menu |
 | Xe riêng của bốn nhân vật | Chìa khóa, gara, nhiên liệu, odometer, mượn xe, chở nhau (mục 12) | PLANNED |
 | Giao thông | Tỷ lệ xe theo khu vực và giờ (mục 13) | PLANNED |
-| Tối ưu | iPhone 15 trở lên, tải theo nhu cầu, ba mức chi tiết (mục 14) | PLANNED |
+| Tối ưu | iPhone 15 trở lên, tải theo nhu cầu, ba mức chi tiết (mục 14) | Có ba mức chi tiết và tự giảm độ phân giải; chưa đo trên máy thật |
 
 ## Xe mặc định của bốn nhân vật (theo yêu cầu, tạm thời)
 

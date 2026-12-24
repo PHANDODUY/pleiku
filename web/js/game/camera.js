@@ -1,0 +1,17 @@
+// Camera theo xe: hai cự ly bám đuôi và góc nhìn thứ nhất. Kéo màn hình để ngó quanh, buông tay thì tự quay về sau xe.
+import { T } from '../gfx/shader.js';
+import { clamp, damp, dampA, smooth, wrapA } from '../core/util.js';
+const V3 = T.Vector3, P = new V3(), D = new V3(), Q = new T.Quaternion(), E = new T.Euler(0, 0, 0, 'YXZ');
+export class Rig {
+  constructor(cam, G) { this.c = cam; this.G = G; this.mode = 0; this.yaw = 0; this.ox = 0; this.oy = 0; this.idle = 9; this.d = 5; this.y = 0; this.sh = 0; this.fov = 60; this.cut = true; }
+  next(v) { this.mode = (this.mode + 1) % 3; this.cut = true; return ['Gần', 'Xa', 'Góc nhìn thứ nhất'][this.mode]; }
+  update(dt, v, look, busy) {
+    const b = v.b, C = v.S.cam, c = this.c, car = v.S.kind === 'car', s = b.speed; if (look[0] || look[1] || busy) { this.ox = wrapA(this.ox - look[0] * 1.25); this.oy = clamp(this.oy + look[1] * .8, -.35, .95); this.idle = 0; look[0] = look[1] = 0; } else { this.idle += dt; if (this.idle > 1.4 && s > 1.2) { this.ox = damp(this.ox, 0, 2.6, dt); this.oy = damp(this.oy, 0, 2.2, dt); } }
+    const fov = C.fov + 10 * smooth(9, 34, s); if (this.mode === 2) { // góc nhìn thứ nhất: mắt nằm trong khung xe nên nghiêng, chúi theo xe
+      const r = v.root, e = car ? v.x.eye || C.eye : C.eye; P.set(e[0], e[1], e[2]); r.localToWorld(P); c.position.copy(P); c.quaternion.copy(r.quaternion).multiply(Q.setFromEuler(E.set(-(this.oy * .9 + (car ? .05 : .10)), Math.PI + clamp(this.ox, -2.3, 2.3) + b.r * -.06, 0))); if (!car) { E.setFromQuaternion(c.quaternion); E.z *= .55; c.quaternion.setFromEuler(E); } this.yaw = b.yaw; this.set(fov + (car ? 6 : 8), dt); return; }
+    const back = b.f < -.8 && b.rev, yw = s > 2.2 && !back ? b.yaw + wrapA(Math.atan2(b.vx, b.vz) - b.yaw) * .45 : b.yaw; if (this.cut) this.yaw = yw; this.yaw = dampA(this.yaw, yw, 2.4 + s * .10, dt); const far = this.mode === 1, d0 = C.d * (far ? 1.62 : 1) + smooth(6, 34, s) * (car ? 1.1 : .8), a = this.yaw + this.ox, el = clamp((far ? .26 : .17) + this.oy, -.12, 1.35); if (this.cut) this.d = d0; P.set(b.x, b.y - v.S.h0 + C.look, b.z); this.y = this.cut ? P.y : damp(this.y, P.y, 11, dt); P.y = this.y;
+    D.set(-Math.sin(a) * Math.cos(el), Math.sin(el), -Math.cos(a) * Math.cos(el)); let d = d0; const L = this.G.solids(b.x, b.z, 9); for (let i = 1; i <= 9; i++) { const t = d0 * i / 9, x = P.x + D.x * t, z = P.z + D.z * t; if (L.some(o => o.w && Math.abs((x - o.x) * o.c + (z - o.z) * o.s) < o.w + .25 && Math.abs(-(x - o.x) * o.s + (z - o.z) * o.c) < o.d + .25)) { d = Math.max(1.2, t - d0 / 9); break; } } this.d = d < this.d ? d : damp(this.d, d, 3, dt);
+    c.position.copy(P).addScaledVector(D, this.d); const g = this.G.W.H(c.position.x, c.position.z) + .45; if (c.position.y < g) c.position.y = g; const sk = Math.min(1, b.hit / 8); this.sh = Math.max(this.sh * Math.exp(-dt * 7), sk); if (this.sh > .01) { c.position.x += (Math.random() - .5) * .16 * this.sh; c.position.y += (Math.random() - .5) * .16 * this.sh; } c.lookAt(P.x, P.y + (far ? .25 : .12), P.z); if (!car) { E.setFromQuaternion(c.quaternion); E.z += b.lean * .12; c.quaternion.setFromEuler(E); } this.set(fov, dt);
+  }
+  set(f, dt) { const c = this.c, w = innerWidth / innerHeight < 1 ? 1.16 : 1; this.fov = this.cut ? f * w : damp(this.fov, f * w, 4, dt); this.cut = false; if (Math.abs(c.fov - this.fov) > .02) { c.fov = this.fov; c.updateProjectionMatrix(); } }
+}

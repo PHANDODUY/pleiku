@@ -2,7 +2,7 @@
 
 Cập nhật 24/12/2026, buổi tối, giờ Việt Nam.
 
-**Hiện có thế giới 3D chạy trên trình duyệt, đi xem được bằng trang thử. Chưa có phần chơi: chưa có nhân vật, chưa lái xe, chưa có nhiệm vụ.**
+**Chơi được ở mức khám phá tự do: lái xe ga hoặc ô tô khắp bản đồ Pleiku bằng nút cảm ứng, đổi giờ, thời tiết, đi nhanh tới địa danh. Chưa có nhân vật, người đi đường, nhiệm vụ.**
 
 "Xong" nghĩa là đã chạy thật và có kết quả kiểm tra. "Một phần" là đã có trong game nhưng còn thiếu. "Chưa làm" là chưa có mã.
 
@@ -14,11 +14,11 @@ Cập nhật 24/12/2026, buổi tối, giờ Việt Nam.
 | 2 | Nhân vật 3D | Chưa làm | Bộ người mẫu CC0 đã tải | Mô hình, tóc, trang phục, khung xương, animation |
 | 3 | Đồ họa thế giới | Một phần | Xem `GRAPHICS_ROADMAP.md` | Phản chiếu, nước, địa danh, đo trên điện thoại |
 | 4 | Địa danh | Chưa làm | Toạ độ 16 địa danh và 7 quán; 3 nơi cần xác minh | Mô hình từng nơi |
-| 5 | Gameplay trên điện thoại | Chưa làm | | Điều khiển, xe, giao thông, NPC, chuyển nhân vật, chỉ số, kinh tế, điện thoại |
+| 5 | Gameplay trên điện thoại | Bắt đầu | Menu, cần lái, ga, phanh, còi, đèn, ba góc nhìn, bản đồ nhỏ, đồng hồ tốc độ, cài đặt, đi nhanh | Đi bộ, giao thông, NPC, chuyển nhân vật, chỉ số, kinh tế, điện thoại, GPS chỉ đường |
 | 6 | Cốt truyện, 6 nhiệm vụ, lưu và tải | Chưa làm | | Tất cả |
 | 7 | Bản Unreal 5 | Chưa làm | | Người dùng đã chọn làm tiếp bằng three.js |
-| 8 | Kiểm thử, phát hành | Một phần | Kiểm tra khởi động, kiểm tra khi thiếu tài nguyên, kiểm tra dựng hình từng tài nguyên | Kiểm thử trên điện thoại, xuất bản |
-| 9 | Phương tiện | Bắt đầu | Danh mục 165 xe, công cụ dựng xe, một xe ga mẫu đang tinh chỉnh | Xem `VEHICLE_ROADMAP.md` |
+| 8 | Kiểm thử, phát hành | Một phần | Khởi động, thiếu tài nguyên, dựng hình từng tài nguyên, vật lý xe, chơi thử bằng chạm giả lập | Kiểm thử trên điện thoại, xuất bản |
+| 9 | Phương tiện | Bước 1 gần xong | Hai xe mẫu lái được: xe ga 160, SUV cỡ C; vật lý, chuyển động, đèn, âm thanh | Người lái, thử trên điện thoại thật; 163 xe còn lại. Xem `VEHICLE_ROADMAP.md` |
 
 ## Số liệu thế giới
 
@@ -45,6 +45,16 @@ Cập nhật 24/12/2026, buổi tối, giờ Việt Nam.
 | Ảnh trước và sau | Xong | `docs/so_sanh/v2_truoc`, `docs/so_sanh/v2_sau`, cùng camera, giờ, độ phân giải |
 | Trang xem tài nguyên | Xong | `web/asset-viewer.html` |
 | Báo cáo, giấy phép | Xong | `RESOURCE_REPORT.md`, `ASSET_LICENSES.md`, `ASSET_CREDITS.md` |
+
+## Phương tiện, bước 1
+
+| Việc | Trạng thái | Bằng chứng |
+|---|---|---|
+| Hai mẫu xe nguyên bản, ba mức chi tiết | Xong | `node tools/vehicles/check.mjs`, ảnh từ `tests/viewer.cjs` |
+| Vật lý | Xong cho hai xe | `node tests/physics.mjs`: 42 phép đo đạt (tăng tốc, phanh khô và ướt, quay đầu, dốc, va chạm, bùn) |
+| Lái bằng nút chạm | Xong trên trình duyệt giả lập | `node tests/play.cjs` |
+| Âm thanh máy | Có, chưa nghe thử được trong container | `web/js/vehicles/audio.js` |
+| Người lái trên xe máy | Chưa làm | Chờ nhân vật |
 
 ## Chưa đo được
 

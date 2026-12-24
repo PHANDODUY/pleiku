@@ -26,12 +26,14 @@ Cuối cùng: generate_manifest.py ─► web/assets/manifests/assets.json (game
 |---|---|
 | `gis/` | Tải dữ liệu bản đồ thật và dựng thế giới. `gis/raw/` không đưa lên Git, `gis/out/` là kết quả |
 | `tools/` | Tải, kiểm tra, tối ưu, đóng gói tài nguyên; `tools/vehicles/` dựng xe |
-| `web/index.html`, `web/js/dev.js` | Trang chạy thử (chưa phải giao diện game) |
+| `web/index.html`, `web/js/main.js`, `web/css/game.css` | Game: tải, menu, vòng lặp chơi |
+| `web/js/dev.js` | Trang thử hình ảnh, mở bằng `index.html?dev` |
+| `web/js/core/`, `web/js/game/`, `web/js/ui/` | Nhập lệnh (phím, chạm, tay cầm), camera, HUD, bản đồ nhỏ, menu |
 | `web/asset-viewer.html`, `web/js/viewer.js` | Trang xem tài nguyên, vẽ bằng đúng bộ dựng hình trong game |
 | `web/js/gfx/` | Lõi đồ họa HDR |
 | `web/js/assets/` | Nạp GLB, KTX2; đếm tham chiếu; bản thay thế khi tệp lỗi |
 | `web/js/world/` | Địa hình, đường, nhà, cây, cỏ, đạo cụ, lớp dán, hồ, nạp ô bản đồ |
-| `web/js/vehicles/` | Mẫu xe lúc chạy: bộ phận chuyển động, sơn, đèn, biển số |
+| `web/js/vehicles/` | Xe lúc chạy: mẫu, sơn, đèn, vật lý, vật cản, âm thanh |
 | `web/assets/` | Mô hình, texture, danh mục, ảnh nhỏ |
 | `web/data/vehicles/` | Danh mục phương tiện, mỗi hãng một tệp |
 | `tests/` | Kiểm tra khởi động, chụp ảnh so sánh, chụp từng tài nguyên |

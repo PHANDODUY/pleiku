@@ -1,0 +1,17 @@
+// Gom bàn phím, chuột, cảm ứng và tay cầm thành một bộ lệnh lái. Phím theo CLAUDE.md mục 13.
+import { Emitter, clamp } from './util.js';
+const MAP = { KeyW: 'gas', ArrowUp: 'gas', KeyS: 'brake', ArrowDown: 'brake', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', Space: 'hand', ShiftLeft: 'run', ShiftRight: 'run' }, HIT = { KeyC: 'cam', KeyL: 'light', KeyF: 'swap', KeyM: 'map', KeyP: 'phone', KeyV: 'photo', Tab: 'char', Escape: 'pause', F3: 'stats', KeyQ: 'sigL', KeyE: 'sigR' };
+export class Input {
+  constructor() {
+    this.ev = new Emitter(); this.k = {}; this.touch = { steer: 0, gas: 0, brake: 0, hand: 0 }; this.s = 0; this.g = 0; this.b = 0; this.out = { steer: 0, throttle: 0, brake: 0, hand: 0 }; this.enabled = false; this.isTouch = matchMedia('(pointer: coarse)').matches; this.look = [0, 0];
+    addEventListener('keydown', e => { if (e.target.closest && e.target.closest('input,select')) return; const m = MAP[e.code]; if (m) { this.k[m] = 1; if (this.enabled) e.preventDefault(); } if (e.code === 'KeyH' && !e.repeat) this.ev.emit('horn', 1); const h = HIT[e.code]; if (h && !e.repeat) { if (this.enabled || h === 'stats' || h === 'pause') { e.preventDefault(); this.ev.emit(h); } } });
+    addEventListener('keyup', e => { const m = MAP[e.code]; if (m) this.k[m] = 0; if (e.code === 'KeyH') this.ev.emit('horn', 0); }); addEventListener('blur', () => { this.k = {}; Object.assign(this.touch, { steer: 0, gas: 0, brake: 0, hand: 0 }); this.ev.emit('horn', 0); });
+  }
+  // vùng xoay camera: kéo chuột hoặc ngón tay ở chỗ trống
+  bindLook(el) { const P = new Map(); el.addEventListener('pointerdown', e => { if (e.target !== el) return; P.set(e.pointerId, [e.clientX, e.clientY]); try { el.setPointerCapture(e.pointerId); } catch { /* trình duyệt cũ */ } }); el.addEventListener('pointermove', e => { const p = P.get(e.pointerId); if (!p) return; const k = 2.6 / Math.min(innerWidth, innerHeight); this.look[0] += (e.clientX - p[0]) * k; this.look[1] += (e.clientY - p[1]) * k; this.looking = 1; p[0] = e.clientX; p[1] = e.clientY; }); const up = e => { P.delete(e.pointerId); if (!P.size) this.looking = 0; }; el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('contextmenu', e => e.preventDefault()); }
+  read(dt) {
+    const k = this.k, t = this.touch, o = this.out; if (!this.enabled) { o.steer = o.throttle = o.brake = o.hand = 0; return o; } let ks = (k.right ? 1 : 0) - (k.left ? 1 : 0), gas = Math.max(k.gas ? 1 : 0, t.gas), brk = Math.max(k.brake ? 1 : 0, t.brake), hand = k.hand || t.hand ? 1 : 0, an = t.steer;
+    const pad = navigator.getGamepads && [...navigator.getGamepads()].find(p => p && p.connected); if (pad) { const a = pad.axes[0] || 0, B = pad.buttons; if (Math.abs(a) > .12) an = a; gas = Math.max(gas, B[7] ? B[7].value : 0); brk = Math.max(brk, B[6] ? B[6].value : 0); if (B[0] && B[0].pressed) hand = 1; for (const [i, n] of [[3, 'cam'], [12, 'light'], [9, 'pause']]) { const p = B[i] && B[i].pressed; if (p && !this['p' + i]) this.ev.emit(n); this['p' + i] = p; } }
+    const tg = ks || an, r = ks ? (Math.sign(ks) !== Math.sign(this.s) && Math.abs(this.s) > .05 ? 7 : 3.4) : an ? 14 : 5.5; this.s += clamp(tg - this.s, -r * dt, r * dt); this.g += clamp(gas - this.g, -7 * dt, 4.5 * dt); this.b += clamp(brk - this.b, -9 * dt, 6 * dt); o.steer = this.s; o.throttle = this.g; o.brake = this.b; o.hand = hand; return o;
+  }
+}
