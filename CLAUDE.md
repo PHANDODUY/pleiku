@@ -71,6 +71,7 @@ Các dòng ghi "chưa hỏi" chưa phải là chốt. Báo cho người dùng kh
 | Có thể thu nhỏ khoảng cách | Giữ tỷ lệ 1:1 | Hiểu theo tin "làm bản đồ giống trên maps nè"; link đi kèm chưa mở được | Chưa hỏi |
 | Mini map góc dưới bên trái | Trên cảm ứng: góc trên bên trái. Trên PC: góc dưới bên trái như yêu cầu | Góc dưới trái trên điện thoại là chỗ của cần xoay di chuyển | Chưa hỏi |
 | Photorealistic, Nanite, Lumen, texture 2K–4K, ray tracing | Vật liệu và cây quét thật (texture 512 và 1K), lõi HDR tự viết. Không có ray tracing phần cứng | Trình duyệt không có các công nghệ này | Có một phần: người dùng chọn three.js; mức texture chưa hỏi |
+| Phím E: tương tác | E và F cùng là lên xuống xe; xi nhan ở Z, X; Q bỏ trống | Chưa có hệ tương tác riêng; sẽ trả E về đúng nghĩa khi có | Chưa hỏi |
 | Đóng gói bản Windows | Chưa có phương án | Cần máy Windows có Unreal | Chưa hỏi |
 
 ## 4. Công nghệ sử dụng

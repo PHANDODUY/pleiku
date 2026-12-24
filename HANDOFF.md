@@ -5,7 +5,8 @@ Cập nhật 24/12/2026, buổi tối, giờ Việt Nam. Đọc sau `CLAUDE.md`.
 ## 1. Đang ở đâu
 
 - Repo `PHANDODUY/pleiku` (công khai), nhánh `claude/pho-nui-stories`. Engine: three.js r170, WebGL2; người dùng đã chốt giữ engine này.
-- `web/index.html` là game: menu, khám phá tự do bằng xe ga hoặc SUV, nút cảm ứng, bản đồ nhỏ, cài đặt. **Chưa có** nhân vật, giao thông, nhiệm vụ; các mục đó trong menu ghi "Đang làm".
+- `web/index.html` là game: menu, khám phá tự do bằng xe ga hoặc SUV, nút cảm ứng, bản đồ nhỏ, cài đặt. Có bốn nhân vật, đi bộ, lên xuống xe, đổi nhân vật. **Chưa có** người đi đường, giao thông, nhiệm vụ; các mục chưa làm trong menu ghi "Đang làm".
+- Người dùng có một trang chơi riêng trên claude.ai tên "Pleiku – Phố Núi Stories" (tìm bằng `list_artifacts`). Cập nhật: `node tools/release.mjs` rồi đăng các tệp đổi trong `tools/cache/release`; mã băm lần đăng trước ở `tools/cache/published.json`. Trang này chỉ chủ nhân mở được đầy đủ: khách mở bằng liên kết công khai không tải được tệp nhị phân.
 - `web/index.html?dev` là trang thử cho các bài kiểm tra hình ảnh, không có giao diện.
 - Lượt 1 của GRAPHICS OVERHAUL V2 đã xong; bảng từng phase ở `GRAPHICS_ROADMAP.md`.
 - Đang làm: phương tiện bước 1, hai xe mẫu lái được (`VEHICLE_ROADMAP.md`, mục 5 bên dưới).
@@ -31,7 +32,8 @@ Rồi vào `http://localhost:8080/` (thế giới) hoặc `http://localhost:8080
 | Kiểm tra dựng hình mọi tài nguyên | `node tests/thumbs.cjs --part=1/3` (chạy đủ ba phần), rồi `node tests/thumbs.cjs --join` |
 | Tấm vỏ xe bị lật mặt | `node tools/vehicles/check.mjs suv_c` |
 | Vật lý xe | `node tests/physics.mjs` |
-| Chơi thử bằng chạm, chụp ảnh | `node tests/play.cjs --veh=suv_c --steps=menu,lai,nhat,dem,mua` |
+| Chơi thử bằng chạm, chụp ảnh | `node tests/play.cjs --veh=suv_c --steps=menu,lai,nhat,dem,mua,bo` |
+| Soi dáng đi, dáng chạy | `node tests/gait.cjs --v=1.5 --out=a.jpg` |
 
 Container không có GPU, mỗi ảnh mất 8 đến 35 giây. **Không có con số FPS nào** cho tới khi đo trên máy thật.
 
@@ -70,10 +72,10 @@ Yêu cầu: hoàn thiện một xe ga cỡ Air Blade và một SUV cỡ CR-V, l�
 
 ## 6. Bước tiếp theo
 
-1. Bốn nhân vật từ bộ người mẫu MakeHuman (CC0), trước hết là người ngồi trên xe máy.
-2. Người dùng thử trên điện thoại: FPS, cảm giác nút, âm thanh; chỉnh theo phản hồi.
-3. Quảng trường Đại Đoàn Kết (phase 11), rồi phản chiếu và nước (phase 8, 9).
-4. Đi bộ, giao thông, nhiệm vụ 1; 10 xe ưu tiên còn lại.
+1. Nghe người dùng thử trên điện thoại: số khung hình (Cài đặt → Hiện thông số máy), cảm giác nút, âm thanh; chỉnh theo đó trước khi thêm nội dung nặng.
+2. Đường phố có người: người đi bộ và giao thông xe máy là chính (bộ xương đã sẵn cho vẽ hàng loạt); ba người bạn sinh hoạt độc lập.
+3. Quảng trường Đại Đoàn Kết (phase 11), rồi phản chiếu và nước cho Biển Hồ (phase 8, 9).
+4. 10 xe ưu tiên còn lại; GPS chỉ đường; nhiệm vụ 1.
 
 ## 7. Những thứ người dùng chưa xác nhận
 
