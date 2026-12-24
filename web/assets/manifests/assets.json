@@ -5475,8 +5475,8 @@
   },
   "models/landmarks/quang_truong": {
    "url": "models/landmarks/quang_truong.glb",
-   "bytes": 493424,
-   "hash": "79fa9771d1",
+   "bytes": 494016,
+   "hash": "da285cfcb0",
    "tris": {
     "LOD0": 38026,
     "LOD1": 15911,
@@ -5722,6 +5722,31 @@
      -25,
      24
     ]
+   }
+  },
+  "models/landmarks/thap_phu_dong": {
+   "url": "models/landmarks/thap_phu_dong.glb",
+   "bytes": 233164,
+   "hash": "269b9811c1",
+   "tris": {
+    "LOD0": 13411,
+    "LOD1": 7859,
+    "LOD2": 4916
+   },
+   "ext": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+   ],
+   "extras": {
+    "id": "thap_phu_dong",
+    "tris": [
+     13411,
+     7859,
+     4916
+    ],
+    "R": 9.4,
+    "san": 14.5,
+    "cao": 19.1
    }
   },
   "models/nature/bui_la_1": {

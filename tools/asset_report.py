@@ -40,7 +40,8 @@ for k, v in HERB.items(): link('herb/' + k, v, None)
 if 'makehuman/makehuman' not in lock and os.path.isdir(RAW + '/makehuman/data'): lock['makehuman/makehuman'] = dict(status='DOWNLOADED', type='model', bytes=size(RAW + '/makehuman'), files=sum(len(f) for _, _, f in os.walk(RAW + '/makehuman')), date=day, res='', use='thân người, bộ xương, các bản nặn dáng và nét mặt', title='MakeHuman – phần dữ liệu (base mesh, targets, rig)', author='MakeHuman Community', url='https://github.com/makehumancommunity/makehuman', license='CC0 1.0')
 for k in man:
     if k.startswith('characters/'): link(k, ['makehuman/makehuman'], 'Thân từ MakeHuman; mặt, da, tóc, quần áo, phụ kiện dựng cho dự án')
-own = [k for k in man if k.startswith(('models/vietnam/', 'vehicles/'))]
+if 'models/landmarks/quang_truong' in man: link('models/landmarks/quang_truong', ['makehuman/makehuman'], 'Thân người của tượng từ MakeHuman; áo quần, phù điêu, bệ, thềm, đá, chậu tự dựng cho dự án')
+own = [k for k in man if k.startswith(('models/vietnam/', 'vehicles/')) or k.startswith('models/landmarks/') and k != 'models/landmarks/quang_truong']
 for k in own: cred[k] = dict(title='Tự dựng cho dự án', author='Dự án Pleiku – Phố Núi Stories', license='Thuộc dự án', url='')
 json.dump(cred, open(R + '/web/assets/manifests/credits.json', 'w', encoding='utf8'), ensure_ascii=False, indent=0)
 RK = {'mat/': 'vl:', 'herb/': 'co:', 'models/vegetation/': 'cay:', 'models/': 'do:', 'characters/': 'nguoi:', 'vehicles/': 'xe:'}

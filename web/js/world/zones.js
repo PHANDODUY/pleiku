@@ -7,7 +7,7 @@ export const ZONES = [
   { id: 'v7', x: -2095, z: 1451, r: 19, clear: 17 }, { id: 'lalaland', x: 1099, z: -1140, r: 20, clear: 17 },
   { id: 'minh_thanh', x: 67, z: 1807, r: 88, clear: 86 }, { id: 'quang_truong', x: 14, z: -20, r: 96, clear: 90 },
   { id: 'san_van_dong', x: -113, z: 381, r: 95, clear: 88 }, { id: 'chuyen_hung_vuong', x: -700, z: 729, r: 66, clear: 64 }, { id: 'thpt_pleiku', x: 1084, z: -864, r: 62, clear: 58 },
-  { id: 'cho_pleiku', x: -884, z: 488, r: 48, clear: 44 }, { id: 'phu_dong', x: 917, z: 1249, r: 22, clear: 20 }, { id: 'hoa_lu', x: 95, z: -376, r: 26, clear: 22 },
+  { id: 'cho_pleiku', x: -884, z: 488, r: 48, clear: 44 }, { id: 'phu_dong', x: 943.5, z: 1225.4, r: 31, clear: 28 }, { id: 'hoa_lu', x: 95, z: -376, r: 26, clear: 22 },
 ];
 // Quán nằm trong dãy phố: dùng đúng ngôi nhà gần toạ độ nhất, đổi mặt tiền, màu và biển. gv: mẫu tầng trệt, uv: mẫu tầng trên (facade.js)
 const V = {

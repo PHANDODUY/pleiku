@@ -56,7 +56,7 @@ export class Gen {
     const q = [0, 0, 0, 0]; for (const v of this.nodes.get(c) || []) {
       const p = W.nptr[v], n = W.nptr[v + 1] - p; if (n < 2) continue; const N = [];
       for (let i = 0; i < n; i++) { const h = W.nadj[p + i], e = h >> 1, T = W.trim[h]; W.at(e, h & 1 ? W.elen[e] - T - .02 : T + .02, q); const s = h & 1 ? -1 : 1, dx = q[2] * s, dz = q[3] * s; N.push({ e, c: W.ec[e], w: W.ew[e] / 2, s: near ? W.es[e] : 0, m: (h & 1 ? -1 : 1), med: W.em[e], x: q[0], z: q[1], dx, dz, px: -dz, pz: dx }); }
-      const best = N.reduce((a, b) => a.c <= b.c ? a : b), allDirt = best.c >= 7, y0 = N.some(g => W.ef[g.e] & 2) ? .02 : 0, X = W.nodeX[v], Z = W.nodeZ[v], kk = allDirt ? RK.DIRT : RK.JUNC, yy = (x, z) => H(x, z) + y0 + (allDirt ? .035 : .055), cv = R.v(X - ox, yy(X, Z), Z - oz, 0, 0, best.w, best.c, 0, 0, kk, 0), ring = [];
+      const best = N.reduce((a, b) => a.c <= b.c ? a : b), allDirt = best.c >= 7, y0 = N.some(g => W.ef[g.e] & 2) ? .02 : 0, X = W.nodeX[v], Z = W.nodeZ[v], kk = best.c === 8 ? RK.PATH : allDirt ? RK.DIRT : RK.JUNC, yy = (x, z) => H(x, z) + y0 + (allDirt ? .035 : .055), cv = R.v(X - ox, yy(X, Z), Z - oz, 0, 0, best.w, best.c, 0, 0, kk, 0), ring = [];
       const add = (x, z) => ring.push(R.v(x - ox, yy(x, z), z - oz, x - X, z - Z, best.w, best.c, 0, 0, kk, 0));
       for (let i = 0; i < n; i++) {
         const a = N[i], b = N[(i + 1) % n], ax = a.x + a.px * a.w, az = a.z + a.pz * a.w, bx = b.x - b.px * b.w, bz = b.z - b.pz * b.w; add(a.x - a.px * a.w, a.z - a.pz * a.w); add(a.x, a.z); add(ax, az);

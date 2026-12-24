@@ -2,43 +2,9 @@
 """Khối dựng của Quảng trường Đại Đoàn Kết: tượng trên bệ, phù điêu gấp khúc, đá khắc thư, tháp 54 trụ bazan, thềm, bậc, sân lát, chậu cảnh.
 Trục mẫu: X sang phải khi nhìn vào tượng, Y lên (0 là mặt sân), Z về phía người xem; gốc ở chân bệ tượng. Kích thước theo số công bố: tượng 10,8 m trên bệ 4,5 m; phù điêu 58 × 11 m; đá 3 × 4,2 × 2,5 m.
 Đọc tuong.npz, phu_dieu.npy; ghi tools/cache/landmarks/quang_truong.{json,bin} cho pack.mjs.  tools/cache/venv/bin/python tools/landmarks/square.py"""
-import json, os
-import numpy as np
-from scipy.spatial import Delaunay
+from kit import *
 from scipy.ndimage import map_coordinates
-HERE = os.path.dirname(os.path.abspath(__file__)); D = HERE + '/../cache/landmarks'
-BRONZE, RELIEF, WHITE, BASE, RED, GREY, STONE, BASALT, POT, PAVE, SOIL = range(11)   # mã chất liệu, trùng web/js/world/monument.js
-class Path:  # điểm nằm trong đa giác (luật chẵn lẻ)
-    def __init__(s, p): s.p = np.asarray(p, float)
-    def contains_points(s, X):
-        X = np.asarray(X, float); r = np.zeros(len(X), bool)
-        for a, b in zip(s.p, np.roll(s.p, -1, 0)): c = (a[1] > X[:, 1]) != (b[1] > X[:, 1]); r ^= c & (X[:, 0] < (b[0] - a[0]) * (X[:, 1] - a[1]) / (b[1] - a[1] + 1e-15) + a[0])
-        return r
 T_ = 1.2; Z0, Z1 = 11.4, 15.0; XT, XS = 30.0, 12.0   # cao thềm, mép trên và chân bậc, nửa bề ngang thềm, nửa bề ngang bậc
-x2 = lambda a, b: a[..., 0] * b[..., 1] - a[..., 1] * b[..., 0]
-P = []; unit = lambda v: v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9)
-def add(V, F, k, N=None, uv=None, lay=0, t=(1, .35, .12), name=''):  # t: phần tam giác giữ lại ở ba mức
-    V = np.asarray(V, float); F = np.asarray(F, int)
-    if N is None: V = V[F].reshape(-1, 3); uv = None if uv is None else np.asarray(uv)[F].reshape(-1, 2); F = np.arange(len(V)).reshape(-1, 3); N = np.repeat(unit(np.cross(V[1::3] - V[::3], V[2::3] - V[::3])), 3, 0)
-    P.append(dict(V=V, F=F, N=np.asarray(N, float), uv=np.zeros((len(V), 2)) if uv is None else np.asarray(uv, float), k=k, lay=lay, t=t, name=name))
-def quad(a, b, c, d): return [a, b, c, d], [[0, 1, 2], [0, 2, 3]]
-def hop(x0, x1, y0, y1, z0, z1, k, b=.03, f=None, taper=0., faces='FBLRT'):  # hộp vát cạnh trên và cạnh đứng; f: phép đổi trục
-    tx = (x1 - x0) / 2 * taper; tz = (z1 - z0) / 2 * taper; lo = [(x0, z1), (x1, z1), (x1, z0), (x0, z0)]; hi = [(x0 + tx, z1 - tz), (x1 - tx, z1 - tz), (x1 - tx, z0 + tz), (x0 + tx, z0 + tz)]
-    def ring(c, y, q):  # tám góc: mỗi góc vát thành hai điểm
-        o = []
-        for i in range(4): p, n, m = np.array(c[i]), np.array(c[(i + 1) % 4]), np.array(c[i - 1]); e1 = (n - p) / np.linalg.norm(n - p); e0 = (m - p) / np.linalg.norm(m - p); o += [p + e0 * q, p + e1 * q]
-        return np.array([[a, y, c_] for a, c_ in o])
-    R = [ring(lo, y0, b), ring(hi, y1 - b, b), ring([(a + (b if i in (0, 3) else -b), c + (-b if i < 2 else b)) for i, (a, c) in enumerate(hi)], y1, b * .4)]; V = np.concatenate(R); F = []
-    for j in range(2):
-        for i in range(8): a, c = j * 8 + i, j * 8 + (i + 1) % 8; F += [[a, c, c + 8], [a, c + 8, a + 8]]
-    F += [[16, 16 + i, 17 + i] for i in range(1, 7)]; V = V if f is None else f(V); add(V, F, k)
-def xoay(prof, n, k, c=(0, 0), a0=0., t=(1, .5, .25), smooth=True):  # khối tròn xoay: prof [(r, y)]
-    V, F, N = [], [], []; pr = np.asarray(prof, float)
-    for j in range(len(pr) - 1):
-        d = pr[j + 1] - pr[j]; n2 = np.array([d[1], -d[0]]); n2 /= np.hypot(*n2) + 1e-9; b = len(V)
-        for i in range(n + 1): a = a0 + i / n * 2 * np.pi; s, co = np.sin(a), np.cos(a); V += [[c[0] + s * pr[j][0], pr[j][1], c[1] + co * pr[j][0]], [c[0] + s * pr[j + 1][0], pr[j + 1][1], c[1] + co * pr[j + 1][0]]]; N += [[s * n2[0], n2[1], co * n2[0]]] * 2
-        for i in range(n): q = b + i * 2; F += [[q, q + 2, q + 1], [q + 1, q + 2, q + 3]]
-    add(V, F, k, N, t=t) if smooth else add(V, F, k, t=t)
 rn = np.random.default_rng(11)
 
 # ---- tượng
@@ -74,7 +40,6 @@ for s_ in (1, -1):
     tam([(15.0, 0), (26.2, 0), (26.2, 9.7), (24.0, 9.3), (20.0, 8.3), (16.4, 7.3), (15.0, 6.9)], .30, 3, s_); tam([(17.2, 0), (25.0, 0), (25.0, 6.9), (22.5, 6.5), (19.5, 5.6), (17.8, 5.0), (17.2, 4.6)], 1.05, -4, s_); tam([(24.6, 0), (27.6, 0), (27.6, 8.9), (26.9, 10.3), (25.6, 10.6), (24.9, 9.6)], 1.35, 10, s_); tam([(27.2, 0), (28.0, 0), (29.0, 3.1), (28.5, 8.2), (27.6, 9.2), (27.2, 9.0)], .70, -14, s_)
 
 # ---- thềm: mặt trên, tường chắn, bậc, bồn cây hai bên bậc
-def ban(poly, y, k, step=0): p = np.array(poly, float); d = Delaunay(p); path = Path(p); tr = d.simplices[path.contains_points(p[d.simplices].mean(1))]; V = np.stack([p[:, 0], np.full(len(p), y), p[:, 1]], 1); n = np.cross(V[tr[:, 1]] - V[tr[:, 0]], V[tr[:, 2]] - V[tr[:, 0]])[:, 1]; add(V, np.where((n < 0)[:, None], tr[:, ::-1], tr), k, t=(1, 1, 1))
 def tuong(poly, y0, y1, k, dong=False):  # tường đứng theo đường gấp khúc, mặt ngoài ở bên phải chiều đi
     p = np.array(poly, float); V, F = [], []
     for a, b in zip(p, np.roll(p, -1, 0) if dong else p[1:]):
@@ -93,11 +58,10 @@ for s_ in (-1, 1):  # lan can thấp dọc mép thềm phía trước
 
 # ---- sân lát: đa giác thật của sân (đã đo trên ảnh vệ tinh), chia ô để mức chi tiết xa vẫn phẳng
 SAN = [(-60, 35.2), (-57.5, 28.2), (-52, 14), (-46, 0), (-38, -14.9), (-31, -21), (-22, -26), (-12, -29.6), (-3.5, -31.2), (6, -30.6), (15, -28), (23.5, -23.5), (34, -18.5), (44.5, -12.5), (51, -5), (56, 3.3), (57.5, 16), (58, 35.2)]
-ban(SAN, .06, PAVE); e = np.array(SAN); [hop(0, float(np.hypot(*(b - a))), -.3, .20, -.09, .09, GREY, .02, lambda V, a=a, b=b: np.stack([a[0] + (b - a)[0] / np.hypot(*(b - a)) * V[:, 0] - (b - a)[1] / np.hypot(*(b - a)) * V[:, 2] * -1, V[:, 1], a[1] + (b - a)[1] / np.hypot(*(b - a)) * V[:, 0] - (b - a)[0] / np.hypot(*(b - a)) * V[:, 2]], 1)) for a, b in zip(e[:-1], e[1:])]
+ban(SAN, .10, PAVE); e = np.array(SAN); [hop(0, float(np.hypot(*(b - a))), -.3, .20, -.09, .09, GREY, .02, lambda V, a=a, b=b: np.stack([a[0] + (b - a)[0] / np.hypot(*(b - a)) * V[:, 0] - (b - a)[1] / np.hypot(*(b - a)) * V[:, 2] * -1, V[:, 1], a[1] + (b - a)[1] / np.hypot(*(b - a)) * V[:, 0] - (b - a)[0] / np.hypot(*(b - a)) * V[:, 2]], 1)) for a, b in zip(e[:-1], e[1:])]
 
 # ---- đá khắc thư trên bồn hoa tròn
 SX, SZ_ = 25.0, 24.0
-def tron(cx, cz, r, h, w, k): xoay([(r, 0), (r, h - .03), (r - .03, h), (r - w, h), (r - w, h - .25)], 40, k, (cx, cz)); xoay([(r - w, h - .12), (.01, h - .10)], 28, SOIL, (cx, cz))
 tron(SX, SZ_, 4.6, .78, .42, RED)
 def da(cx, cz, y, w, h, d, seed):  # tảng đá xẻ mặt trước, các mặt khác để thô
     g = np.random.default_rng(seed); n = 15; L = np.linspace(-1, 1, n); V, F = [], []
@@ -120,9 +84,4 @@ for i, (cx, cz) in enumerate(C):
 CHAU = [(s_ * x, z_, q_) for s_ in (-1, 1) for x, z_, q_ in ((9.5, -9.5, 1.15), (15.5, -7.8, 1.0), (21.0, -5.2, 1.15), (26.2, -1.2, 1.0), (7.0, 7.6, .85), (16.5, 8.2, .85), (26.0, 8.0, .85))]
 for x, z_, q_ in CHAU: hop(x - .78 * q_, x + .78 * q_, T_, T_ + .42, z_ - .78 * q_, z_ + .78 * q_, RED, .03); y = T_ + .42; xoay([(.52 * q_, y), (.56 * q_, y + .06), (.72 * q_, y + .30 * q_), (.90 * q_, y + .66 * q_), (.97 * q_, y + .84 * q_), (1.03 * q_, y + .87 * q_), (1.03 * q_, y + .95 * q_), (.90 * q_, y + .95 * q_), (.88 * q_, y + .84 * q_)], 26, POT, (x, z_)); xoay([(.89 * q_, y + .87 * q_), (.01, y + .90 * q_)], 18, SOIL, (x, z_))
 
-meta, blob, tot = [], bytearray(), 0
-for p in P:
-    e = {}
-    for k_, a, t in (('p', p['V'], 'f4'), ('n', p['N'], 'f4'), ('u', p['uv'], 'f4'), ('i', p['F'], 'u4')): b = np.ascontiguousarray(a).astype(t).tobytes(); e[k_] = [len(blob), len(b) // 4]; blob += b
-    meta.append(dict(e, k=int(p['k']), lay=int(p['lay']), t=list(p['t']), name=p['name'])); tot += len(p['F'])
-json.dump(dict(parts=meta, info=dict(T=T_, Z0=Z0, Z1=Z1, XT=XT, XS=XS, back=[[round(float(a), 2) for a in q_] for q_ in back], san=SAN, chau=[[round(float(v), 2) for v in c] for c in CHAU], da=[SX, SZ_], thap=[BX, BZ])), open(D + '/quang_truong.json', 'w')); open(D + '/quang_truong.bin', 'wb').write(blob); print('phần', len(P), 'tam giác', tot, {k_: sum(len(p['F']) for p in P if p['k'] == k_) for k_ in range(11)})
+save('quang_truong', dict(T=T_, Z0=Z0, Z1=Z1, XT=XT, XS=XS, back=[[round(float(a), 2) for a in q_] for q_ in back], san=SAN, chau=[[round(float(v), 2) for v in c] for c in CHAU], da=[SX, SZ_], thap=[BX, BZ]))

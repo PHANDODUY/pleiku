@@ -10,6 +10,7 @@ Cập nhật 24/12/2026, buổi tối, giờ Việt Nam. Đọc sau `CLAUDE.md`.
 - `web/index.html?dev` là trang thử cho các bài kiểm tra hình ảnh, không có giao diện.
 - Lượt 2 đồ họa đã xong: người dùng gửi ảnh mẫu và yêu cầu "ít nhất phải được như này". Mốc đo của ảnh mẫu ghi ở `CLAUDE.md` mục 5, tin 17. Mỗi lần sửa ánh sáng phải đo lại theo mốc đó.
 - Lượt 1 của GRAPHICS OVERHAUL V2 đã xong; bảng từng phase ở `GRAPHICS_ROADMAP.md`.
+- Địa danh đợt 1 đã xong: Quảng trường Đại Đoàn Kết và tháp vòng xoay Phù Đổng (mục 4, dòng địa danh). Các nơi khác chưa dựng.
 - Đang làm: phương tiện bước 1, hai xe mẫu lái được (`VEHICLE_ROADMAP.md`, mục 5 bên dưới).
 
 ## 2. Chạy và kiểm tra
@@ -36,6 +37,7 @@ Rồi vào `http://localhost:8080/` (thế giới) hoặc `http://localhost:8080
 | Chơi thử bằng chạm, chụp ảnh | `node tests/play.cjs --veh=suv_c --steps=menu,lai,nhat,dem,mua,bo` |
 | Giao thông: vượt đèn đỏ, chồng xe, kẹt | `node tests/traffic.cjs --sec=60` |
 | Giữ một trang thử mở sẵn để chỉnh hình nhanh (2 giây mỗi lần tải lại) | `node tests/live.cjs --port=7001 &`, cách dùng ghi đầu tệp |
+| Quảng trường và tháp Phù Đổng: đi bộ, va chạm, xe, cổng chặn | `node tests/landmark.cjs [--anh]` |
 | Soi dáng đi, dáng chạy | `node tests/gait.cjs --v=1.5 --out=a.jpg` |
 
 Container không có GPU, mỗi ảnh mất 8 đến 35 giây. **Không có con số FPS nào** cho tới khi đo trên máy thật.
@@ -47,7 +49,7 @@ Container không có GPU, mỗi ảnh mất 8 đến 35 giây. **Không có con 
 | 1 | Dải màu nằm ngang ở mặt đất sát chân trời khi nhìn từ trên cao | `terrain.js`, phần nhìn xa |
 | 2 | Mức Ultra chưa có thêm tia nắng so với High | `quality.js` |
 | 3 | Bốn thiết lập `refl`, `water`, `motionBlur`, `dof` và giới hạn FPS chưa có tác dụng | Phase 8, 9, 10; không đưa vào menu trước khi làm xong |
-| 4 | Mặt hồ còn tạm; địa danh chưa dựng | Phase 9, 11 |
+| 4 | Mặt hồ chưa phản chiếu cây và nhà; 14 địa danh còn lại chưa dựng | Phase 8, 9, 11 |
 | 5 | Bụi cây, cây ở cự ly dưới 1 m còn thấy thẻ lá | Chấp nhận ở lượt 1 |
 | 6 | Số tầng nhà, một phần loại cửa hàng, đèn giao thông, cây cà phê ngoại ô là ước đoán | Nguồn không có; phải ghi rõ khi nói về dữ liệu |
 
@@ -58,6 +60,7 @@ Ba nơi cần người dùng xác minh vị trí: **Núi Đá**, **Đồi Thông
 - Mỗi tệp game nạp phải nằm trong `web/assets/manifests/assets.json`; chạy `python3 tools/generate_manifest.py` sau mọi thay đổi trong `web/assets`.
 - Tài nguyên hỏng thì bỏ phần đó, game vẫn khởi động (`View.guard`, `Assets.fail`).
 - `WebGL3DRenderTarget` của r170 bỏ qua thiết lập lọc truyền vào; phải đặt trên `.texture`.
+- Thêm địa danh: số liệu nền (san đất, lớp phủ, mặt đứng được, vật cản, chỗ người đứng) vào `web/js/world/patch.js`; cây, đèn, đạo cụ vào `landmarks.js`; khối điêu khắc dựng trong `tools/landmarks/` rồi khai báo ở `SITES` của `monument.js`. `patch.js` chạy cả trong Worker nên không dùng DOM hay three.js.
 - Alpha của ảnh HDR: dưới 0,8 là tỷ lệ ánh sáng gián tiếp nhân 0,8; từ 0,8 trở lên là lá cây, cỏ (AO chỉ áp nhẹ). Đổi quy ước này phải sửa cả `shader.js` và `post.js`.
 - Mảng ảnh lá có 126 lớp, tối đa 128 vì mã lớp nằm trong một byte (`_AUX`). Thêm loài cây có lá riêng nữa phải bỏ bớt lớp.
 - Nén `surface` cỡ 1K tốn khoảng 9 GB bộ nhớ khi chạy song song; đừng mở trình duyệt cùng lúc.
@@ -78,7 +81,7 @@ Yêu cầu: hoàn thiện một xe ga cỡ Air Blade và một SUV cỡ CR-V, l�
 ## 6. Bước tiếp theo
 
 1. Nghe người dùng thử trên điện thoại: số khung hình (Cài đặt → Hiện thông số máy), cảm giác nút, âm thanh.
-2. Quảng trường Đại Đoàn Kết (phase 11), rồi phản chiếu mặt đường ướt và nước cho Biển Hồ (phase 8, 9).
+2. Phản chiếu mặt đường ướt và nước (phase 8, 9), rồi địa danh tiếp theo: Biển Hồ, chùa Minh Thành, chợ, sân vận động. Hỏi người dùng muốn nơi nào trước.
 3. Ba người bạn sinh hoạt độc lập; GPS chỉ đường; nhiệm vụ 1.
 4. 10 xe ưu tiên còn lại ở mức lái được. Tám ô tô chạy phố chỉ nhìn từ ngoài, chưa có nội thất, không tính là xe hoàn thiện.
 

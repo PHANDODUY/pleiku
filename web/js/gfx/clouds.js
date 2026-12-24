@@ -32,7 +32,7 @@ float cov(vec2 p){ return texture2D(uCloudW,p/21000.).r*.68+texture2D(uCloudW,p/
 float covL(vec2 p){ return textureLod(uCloudW,p/21000.,4.5).r*.68+textureLod(uCloudW,p/6700.+.37,3.5).g*.32; }   /* độ phủ đã làm mịn: chỗ nào quanh đó không có mây thì không mọc đốm lẻ */
 float rm(float v,float a,float b){ return clamp((v-a)/max(b-a,1e-4),0.,1.); }
 // Mây tích: đáy phẳng, đỉnh vồng. c là độ dày theo bản đồ thời tiết, nhiễu 3 chiều đẩy bề mặt thành từng búi.
-float dens(vec3 p,float h,bool hi){ vec2 q=p.xz+uP.xy-vec2(520.,190.)*h; float k=1.-uP.z, c=clamp((cov(q)-k)/.26,0.,1.); if(c<.004) return 0.; c*=smoothstep(-.05,.07,covL(q)-k); if(c<.004) return 0.;
+float dens(vec3 p,float h,bool hi){ vec2 q=p.xz+uP.xy-vec2(520.,190.)*h; float k=1.-uP.z, c=clamp((cov(q)-k)/.26,0.,1.); if(c<.004) return 0.; c*=smoothstep(-.02,.09,covL(q)-k+.01); if(c<.004) return 0.;
   vec3 s=vec3(q.x,p.y*1.1,q.y); vec4 n=textureLod(uN3,s/5200.,0.); float hh=h/mix(.62,1.,uDark), b=min(n.r*.42+n.b*.58,.86);
   float d=c*1.05-hh*1.12+(b-.60)*1.15; d*=smoothstep(0.,.10,c)*smoothstep(-.005,.035,h); if(d<=0.) return 0.;
   if(hi){ float e=textureLod(uN3,s/1500.+vec3(0.,uP.w,0.),0.).g*.62+textureLod(uN3,s/560.+vec3(uP.w,.3,0.),0.).g*.38; d-=mix(.26,.10,clamp(c*1.4-.3,0.,1.))*(1.-e)*(1.-smoothstep(.0,.5,d)); }

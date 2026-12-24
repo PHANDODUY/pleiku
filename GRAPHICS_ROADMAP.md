@@ -15,15 +15,15 @@ Quy ước: **Xong** là đã chạy và xem bằng mắt trên ảnh chụp. **
 | 6 | Chi tiết phố và lớp dán | Một phần | Người đi bộ, người ngồi quán, xe chạy, xe đậu; hơn 80 loại đồ vật xếp theo loại cửa hàng; 16 lớp dán: vá đường, ổ gà, vệt dầu, vệt phanh, lá rụng, chữ sơn trên tường | Dây điện chằng chịt hơn, biển quảng cáo đứng, hàng rong có người |
 | 7 | Kiểm tra ánh sáng | Một phần | Phơi sáng và bão hòa khớp số đo ảnh mẫu của người dùng; ánh sáng trời theo độ thoáng của phố, AO không nhân chồng, sửa sọc trên mặt đường, cân bằng trắng tự động một phần | Đối chiếu với ảnh chụp thật ở cùng giờ |
 | 8 | Phản chiếu | Chưa | Bản đồ môi trường từ bầu trời | Phản chiếu màn hình cho đường ướt, kính, hồ |
-| 9 | Nước | Chưa | Mặt hồ tạm | Khúc xạ, bọt, sóng theo gió |
+| 9 | Nước | Một phần | Màu theo độ sâu, sóng theo gió, bờ xa in bóng, lấp lánh nắng | Phản chiếu cây và nhà, khúc xạ, bọt |
 | 10 | Hậu kỳ | Một phần | AgX, bloom, phơi sáng tự động, TAA, MSAA, FXAA, tia nắng | Mờ chuyển động, độ sâu trường ảnh, chỉnh màu theo giờ |
-| 11 | Địa danh | Chưa | Vị trí thật trên bản đồ | Quảng trường, Biển Hồ, Biển Hồ Chè, chùa Minh Thành, chợ, sân vận động |
+| 11 | Địa danh | Một phần | Quảng trường Đại Đoàn Kết, tháp vòng xoay Phù Đổng; vị trí thật trên bản đồ | Biển Hồ, Biển Hồ Chè, chùa Minh Thành, chợ, sân vận động, các quán |
 | 12 | Tối ưu và đo | Chưa | Năm mức đồ họa | Đo FPS trên iPhone 15 và máy Android tầm trung |
 
 ## Thứ tự tiếp theo
 
-1. Phase 11 cho Quảng trường Đại Đoàn Kết, vì là điểm bắt đầu cốt truyện.
-2. Phase 8 và 9 cùng lúc: phản chiếu cho đường ướt và Biển Hồ.
+1. Phase 8 và 9 cùng lúc: phản chiếu cho đường ướt và Biển Hồ.
+2. Phase 11: địa danh tiếp theo.
 3. Phase 5 và 6 phần còn lại, rồi phase 12.
 
 ## Cách chụp lại ảnh so sánh

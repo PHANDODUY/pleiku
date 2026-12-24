@@ -1374,7 +1374,8 @@
    "characters/npc_nu_vp",
    "characters/npc_tai_xe",
    "characters/rom",
-   "characters/tienno"
+   "characters/tienno",
+   "models/landmarks/quang_truong"
   ]
  },
  "polyhaven/Barrel_01": {

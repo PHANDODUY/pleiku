@@ -69,6 +69,7 @@ Kênh alpha của ảnh HDR lưu tỷ lệ ánh sáng gián tiếp (nhân 0,8; t
 | Mặt đất | `terrain.js` | Ba lớp vật liệu mỗi loại đất, đá chiếu ba mặt trên sườn dốc, viền đất ven đường |
 | Đạo cụ | `batch.js`, `proplist.js`, `vnlist.js` | Ba nhóm BatchedMesh: phố, thiên nhiên, đồ Việt Nam |
 | Lớp dán | `decals.js`, `decallist.js` | 16 kiểu: vá đường, ổ gà, vệt dầu, vệt phanh, lá rụng, chữ sơn |
+| Địa danh | `patch.js`, `landmarks.js`, `monument.js` | `patch.js` sửa dữ liệu bản đồ quanh địa danh (cả Worker và luồng chính); `landmarks.js` trồng cây, đặt đèn, ghế; `monument.js` vẽ khối điêu khắc GLB ba mức bằng một lệnh vẽ, chất liệu tính theo mã trong thuộc tính `_VM` |
 | Đường | `roadnet.js` | Giao lộ, `surfaceAt()` cho biết loại mặt và cao độ, `route()` tìm đường |
 
 ## Xe `tools/vehicles/`, `web/js/vehicles/`
@@ -129,7 +130,7 @@ Mẫu xe dựng bằng mã trong `tools/vehicles/<mẫu>.mjs`, đóng gói bằn
 | Chợ Pleiku | `cho_pleiku` | -884, 488 | Chắc chắn | Overture place: Trung tâm thương mại Pleiku |
 | Chợ đêm Pleiku | `cho_dem` | -936, 375 | Chắc chắn | OSM: information |
 | Bùng binh Hoa Lư | `hoa_lu` | 95, -376 | Chắc chắn | OSM: park |
-| Bùng binh Phù Đổng | `phu_dong` | 917, 1249 | Chắc chắn | OSM: park |
+| Bùng binh Phù Đổng | `phu_dong` | 917, 1249; tâm vườn tròn 943,5, 1225,4 | Chắc chắn | OSM: park, lối đi tròn bán kính 20 và 30 m |
 | Chùa Minh Thành | `minh_thanh` | 67, 1807 | Chắc chắn | Overture place |
 | Công viên Diên Hồng | `dien_hong` | -866, 1534 | Chắc chắn | OSM: park |
 | Biển Hồ T'Nưng | `bien_ho` | -697, -6301 | Chắc chắn | OSM: viewpoint + lake |

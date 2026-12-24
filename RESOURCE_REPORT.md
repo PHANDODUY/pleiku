@@ -18,7 +18,7 @@ Tệp này do `tools/asset_report.py` viết ra từ dữ liệu thật trong `t
 | Phần | Tệp | Dung lượng |
 |---|---|---|
 | Tệp gốc đã tải (không đưa lên Git) | 3277 | 3448.1 MB |
-| Trong game, sau tối ưu | 227 | 128.7 MB |
+| Trong game, sau tối ưu | 228 | 128.9 MB |
 | – Cây (GLB) | 25 | 5.3 MB |
 | – Đạo cụ phố (GLB) | 75 | 2.2 MB |
 | – Đá, cành, bụi (GLB) | 38 | 1.3 MB |
@@ -42,7 +42,7 @@ Mỗi máy chỉ tải một trong hai cỡ ảnh theo mức đồ họa, nên d
 | Hoa dại | 5 | 4 |
 | Cây cảnh | 5 | 10 |
 | Đá | 10 | 17 |
-| Đạo cụ đường phố | 50 | 101 |
+| Đạo cụ đường phố | 50 | 102 |
 
 ## Tìm thấy nhưng chưa dùng
 

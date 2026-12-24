@@ -2,10 +2,13 @@
 import { K } from './atlas.js';
 import { Buf, frame, box, beam, lathe } from './meshbuf.js';
 import { hash } from '../core/util.js';
-import { QT, toW } from './patch.js';
+import { QT, PD, toW } from './patch.js';
 
-export const LANDMARK_LIST = [{ id: 'quang_truong', x: QT.x, z: QT.z, range: 1000 }];
-export function buildLandmark(W, id) { return id === 'quang_truong' ? quangTruong(W) : { wall: new Buf(16).done(), x: 0, z: 0 }; }
+export const LANDMARK_LIST = [{ id: 'quang_truong', x: QT.x, z: QT.z, range: 1000 }, { id: 'thap_phu_dong', x: PD.x, z: PD.z, range: 700 }];
+export function buildLandmark(W, id) { return id === 'quang_truong' ? quangTruong(W) : id === 'thap_phu_dong' ? phuDong(W) : { wall: new Buf(16).done(), x: 0, z: 0 }; }
+
+// ghế đá mài: mặt ngồi, lưng tựa, hai chân. t: hướng mặt ghế nhìn ra (góc quanh trục đứng)
+function gheDa(B, ox, oz, x, y, z, t, c) { const f = { ...frame(x - ox, y, z - oz, 0), rx: Math.cos(t), rz: -Math.sin(t), nx: Math.sin(t), nz: Math.cos(t) }; f.y0 = y; f.seed = (x * 7 + z * 13) & 255; for (const s of [-.52, .52]) box(B, f, s - .07, s + .07, 0, .40, -.19, .19, c, K.TILES, 'FBLR', .7, 1); box(B, f, -.75, .75, .40, .47, -.23, .24, c, K.TILES, 'FBLRTD'); for (const s of [-.52, .52]) box(B, f, s - .06, s + .06, .47, .56, -.22, -.13, c, K.TILES, 'FBLR'); box(B, f, -.75, .75, .54, .90, -.23, -.165, c, K.TILES, 'FBLRTD'); }
 
 function quangTruong(W) {
   const B = new Buf(8192), T = [], P = {}, L = [], ox = QT.x, oz = QT.z, H = (x, z) => Math.max(W.H(x, z), W.deck(x, z)), h = (...a) => hash(...a, 77);
@@ -19,7 +22,7 @@ function quangTruong(W) {
   for (const s of [-1, 1]) for (let i = 0; i < 16; i++) { const X = s * (13.6 + i * 1.05); { const p = toW(X, QT.Z0 + .95); T.push(p[0], QT.y + .46, p[1], .84 + h(i, s, 10) * .1, QT.a, 17); } if (i % 2 === 0) cay(X + s * .5, QT.Z1 - 1.05, 18, .42 + h(i, s, 11) * .14, QT.y + .42); vat(['hoa_tim', 'hoa_cuc', 'hoa_trang'][i % 3], X, QT.Z1 - .62, h(i, s, 12) * 6, 1.25, QT.y + .48, .5); }
   for (const c of [QT.da, QT.thap]) for (let i = 0; i < 20; i++) { const t = i / 20 * 6.283; if (i % 2 === 0) { const X = c[0] + Math.sin(t) * 3.55, Z = c[1] + Math.cos(t) * 3.55, p = toW(X, Z); T.push(p[0], QT.y + .60, p[1], .56, t + QT.a, 17); } vat('hoa_tim', c[0] + Math.sin(t + .1) * 2.65, c[1] + Math.cos(t + .1) * 2.65, t * 3, 1.3, QT.y + .66, .5); }
   // ghế đá dưới tán cây, đèn sân vườn, thùng rác
-  for (const s of [-1, 1]) for (const [x, z] of [[43, 6], [49, 14], [53, 23]]) vat('bang_cho', s * x, z, s > 0 ? -1.2 : 1.2, 1); for (const s of [-1, 1]) for (const [x, z] of [[14.5, 17.5], [36, 9], [46, 20], [34, 33]]) { vat('den_vuon_1', s * x, z, 0, 1.15); const p = toW(s * x, z); den(p[0], QT.y + 2.6, p[1], 16, [1, .80, .56], 7, [0, -1, 0], -.2); } vat('thung_rac_xanh', 41, 16, 0); vat('thung_rac_xanh', -41, 16, 0);
+  for (const s of [-1, 1]) for (const [x, z] of [[43, 6], [49, 14], [53, 23]]) { const p = toW(s * x, z); gheDa(B, ox, oz, p[0], H(p[0], p[1]), p[1], (s > 0 ? -1.2 : 1.2) + QT.a, s > 0 ? 0xb9a79a : 0xa9aba6); } for (const s of [-1, 1]) for (const [x, z] of [[14.5, 17.5], [36, 9], [46, 20], [34, 33]]) { vat('den_vuon_1', s * x, z, 0, 1.15); const p = toW(s * x, z); den(p[0], QT.y + 2.6, p[1], 16, [1, .80, .56], 7, [0, -1, 0], -.2); } vat('thung_rac_xanh', 41, 16, 0); vat('thung_rac_xanh', -41, 16, 0);
   // đèn hắt tượng và phù điêu ban đêm
   for (const s of [-1, 1]) { const p = toW(s * 6.5, 9.5), l = Math.hypot(6.5, 9, 9.5), d = toW(0, 0); den(p[0], y0 + .4, p[1], 30, [1, .90, .74], 95, [(d[0] - p[0]) / l, 9 / l, (d[1] - p[1]) / l], .80); } for (let i = -4; i <= 4; i++) { if (!i) continue; const t = i * .142, a = toW((QT.RC - 5) * Math.sin(t), QT.ZC - (QT.RC - 5) * Math.cos(t)), b = toW(QT.RC * Math.sin(t), QT.ZC - QT.RC * Math.cos(t)), l = Math.hypot(b[0] - a[0], 3.4, b[1] - a[1]); den(a[0], y0 + .3, a[1], 20, [1, .90, .74], 9, [(b[0] - a[0]) / l, 3.4 / l, (b[1] - a[1]) / l], .45); }
   // bốn trụ đèn cao 25 m quanh bãi cỏ
@@ -27,4 +30,17 @@ function quangTruong(W) {
   // hai cổng chặn xe: khung thép sơn đỏ trắng, chừa lối cho người và xe máy
   const c = Math.cos(QT.a), s = -Math.sin(QT.a); for (const [x, z] of QT.cong) for (const g of [-1, 1]) { const f = { ...frame(0, W.H(x, z) + .05, 0, 0), x: x - s * 2.75 * g - ox, z: z + c * 2.75 * g - oz, rx: -s, rz: c, nx: c, nz: s }; f.y0 = f.y; for (const y of [.42, 1.02]) for (let i = 0; i < 7; i++) beam(B, f, [-1.75 + i * .5, y, 0], [-1.25 + i * .5, y, 0], .035, 6, i & 1 ? 0xe9e7e0 : 0xb3231c, K.METAL); for (const u of [-1.7, 0, 1.7]) beam(B, f, [u, 0, 0], [u, 1.05, 0], .035, 6, 0xb3231c, K.METAL); for (const u of [-1.4, 1.4]) beam(B, f, [u, .04, -.45], [u, .04, .45], .035, 6, 0x4b4e52, K.METAL); }
   const o = {}; for (const k in P) o[k] = new Float32Array(P[k]); return { x: ox, z: oz, wall: B.done(), trees: new Float32Array(T), props: o, lights: L };
+}
+
+// Vòng xoay Phù Đổng: vườn hoa tròn quanh tháp, ghế, đèn, vòng cây ngoài
+function phuDong(W) {
+  const B = new Buf(2048), T = [], P = {}, L = [], h = (...a) => hash(...a, 78), cay = (t, r, k, s, y) => { const x = PD.x + Math.sin(t) * r, z = PD.z + Math.cos(t) * r; T.push(x, y ?? W.H(x, z) - .1, z, s, h(T.length, 1) * 6.28, k); }, vat = (id, t, r, a, s, y, c) => (P[id] ||= []).push(PD.x + Math.sin(t) * r, y, PD.z + Math.cos(t) * r, a, s, c ?? .5), den = (x, y, z, R, c, k, d, co) => L.push(x, y, z, R, c[0] * k, c[1] * k, c[2] * k, 0, ...d, co), y0 = PD.y + .46;
+  for (let i = 0; i < 46; i++) { const t = i / 46 * 6.283; if (i % 23 < 2) continue; T.push(PD.x + Math.sin(t) * 8.25, y0 - .06, PD.z + Math.cos(t) * 8.25, .66 + h(i, 2) * .06, t, 17); }   // hàng rào xén quanh thành bồn
+  for (let i = 0; i < 15; i++) cay(i * .419 + h(i, 3) * .2, 4.3 + h(i, 4) * 2.9, 9, .78 + h(i, 5) * .62, y0);   // bụi tròn
+  for (let i = 0; i < 12; i++) { const t = i * .5236 + .2; if (i % 3 === 0) cay(t, 6.9, 18, .62 + h(i, 6) * .2, y0); else vat('duong_xi_' + (1 + i % 3), t, 6.6 + h(i, 7) * .8, h(i, 8) * 6, 1.5 + h(i, 9) * .5, y0); }
+  for (let i = 0; i < 40; i++) vat(['hoa_cuc', 'hoa_tim', 'hoa_trang'][i % 3], i / 40 * 6.283, 7.35 + (i & 1) * .3, h(i, 10) * 6, 1.3, y0);
+  for (let i = 0; i < 6; i++) { const t = i * 1.0472 + .5; gheDa(B, PD.x, PD.z, PD.x + Math.sin(t) * 13.3, PD.y + .14, PD.z + Math.cos(t) * 13.3, t + Math.PI, i & 1 ? 0xb9a79a : 0xa9aba6); vat('den_vuon_1', t + .5236, 13.7, 0, 1.15, PD.y + .14); den(PD.x + Math.sin(t + .5236) * 13.7, PD.y + 2.7, PD.z + Math.cos(t + .5236) * 13.7, 15, [1, .80, .56], 7, [0, -1, 0], -.2); }
+  for (let i = 0; i < 9; i++) cay(i / 9 * 6.283 + h(i, 11) * .3, 24 + h(i, 12) * 3, [6, 5, 1][i % 3], .74 + h(i, 13) * .24);
+  for (let i = 0; i < 6; i++) { const t = i * 1.0472 + .2, l = Math.hypot(1.6, 4), R = 7.6; den(PD.x + Math.sin(t) * R, y0 + .2, PD.z + Math.cos(t) * R, 18, [1, .84, .60], 26, [-Math.sin(t) * 1.6 / l, 4 / l, -Math.cos(t) * 1.6 / l], .55); }   // đèn hắt lên vành đồng
+  const o = {}; for (const k in P) o[k] = new Float32Array(P[k]); return { x: PD.x, z: PD.z, wall: B.done(), trees: new Float32Array(T), props: o, lights: L };
 }

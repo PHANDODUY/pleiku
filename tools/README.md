@@ -31,6 +31,7 @@ Lệnh thứ hai tải lại đúng các tài nguyên ghi trong `tools/lock.json
 | Nhân vật | `characters/build.py <mã>` → `node characters/pack.mjs <mã>` → `compress_textures.py skin`. Cần `cache/raw/makehuman` (thư mục `data` trong kho makehumancommunity/makehuman) |
 | Ô tô chạy phố | `node traffic/build.mjs [mã] [--mesh] [--art]` → `compress_textures.py cars` |
 | Người đi đường | `characters/npc.py [mã]` → `node characters/pack.mjs npc_<mã>` → `compress_textures.py npc` |
+| Địa danh | `landmarks/statue.py` (tượng, cần `cache/raw/makehuman`) → `landmarks/relief.py` (phù điêu, chữ khắc) → `landmarks/square.py`, `landmarks/ring_tower.py` → `node landmarks/pack.mjs quang_truong`, `node landmarks/pack.mjs thap_phu_dong`. Ảnh: `encode.sh` với thư mục `cache/pack/quangtruong`, 6 lớp, kiểu A và N |
 | Danh mục xe | `vehicle_registry.py` |
 | Bản phát hành gọn | `node release.mjs` |
 

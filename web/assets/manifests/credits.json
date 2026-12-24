@@ -1211,6 +1211,18 @@
 "license": "CC0 1.0",
 "url": "https://github.com/makehumancommunity/makehuman"
 },
+"models/landmarks/quang_truong": {
+"title": "Thân người của tượng từ MakeHuman; áo quần, phù điêu, bệ, thềm, đá, chậu tự dựng cho dự án",
+"author": "MakeHuman Community",
+"license": "CC0 1.0",
+"url": "https://github.com/makehumancommunity/makehuman"
+},
+"models/landmarks/thap_phu_dong": {
+"title": "Tự dựng cho dự án",
+"author": "Dự án Pleiku – Phố Núi Stories",
+"license": "Thuộc dự án",
+"url": ""
+},
 "models/vietnam/ban_inox": {
 "title": "Tự dựng cho dự án",
 "author": "Dự án Pleiku – Phố Núi Stories",

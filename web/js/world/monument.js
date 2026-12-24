@@ -3,14 +3,14 @@ import { T, NEAR, standard, caster, castShadow } from '../gfx/shader.js';
 import { MU, MAT_FN } from '../gfx/mats.js';
 import { gmMat, onGround } from '../gfx/groundmap.js';
 import { flat } from '../assets/assets.js';
-import { QT } from './patch.js';
+import { QT, PD } from './patch.js';
 
-const NL = 6, SITES = [{ id: 'quang_truong', x: QT.x, y: QT.y, z: QT.z, a: QT.a, r: 1100 }];
-const VP = `attribute vec4 _vm; flat varying ivec2 vT; varying vec2 vU; varying float vA; varying vec3 vO,vWN; flat varying vec3 vON;`;
+const NL = 6, SITES = [{ id: 'quang_truong', x: QT.x, y: QT.y, z: QT.z, a: QT.a, r: 1100 }, { id: 'thap_phu_dong', x: PD.x, y: PD.y, z: PD.z, a: PD.a, r: 900 }];
+const VP = `attribute vec4 _vm; flat varying ivec3 vT; varying vec2 vU; varying float vA; varying vec3 vO,vWN; flat varying vec3 vON;`;
 const VN = `vWN=normalize(mat3(modelMatrix)*normal);`;
-const VB = `vT=ivec2(int(_vm.x+.5),int(_vm.z+.5)); vA=_vm.y/255.; vU=uv; vO=position*64.; vON=normal;`;
-// mã chất liệu: 0 đồng, 1 phù điêu, 2 đá trắng trơn, 3 đá bệ tượng, 4 granit đỏ, 5 granit xám, 6 đá khắc thư, 7 bazan, 8 chậu men, 9 sân lát, 10 đất trồng
-const FP = `uniform highp sampler2DArray uLA; uniform mediump sampler2DArray uLN; uniform sampler2D uNoise; flat varying ivec2 vT; varying vec2 vU; varying float vA; varying vec3 vO,vWN; flat varying vec3 vON; ${MAT_FN}
+const VB = `vT=ivec3(int(_vm.x+.5),int(_vm.z+.5),int(_vm.w+.5)); vA=_vm.y/255.; vU=uv; vO=position*64.; vON=normal;`;
+// mã chất liệu: 0 đồng, 1 phù điêu, 2 đá trắng trơn, 3 đá bệ tượng, 4 granit đỏ, 5 granit xám, 6 đá khắc thư, 7 bazan, 8 chậu men, 9 sân lát, 10 đất trồng, 11 đồng vàng (vành phù điêu, mặt chiêng), 12 đá granit khối
+const FP = `uniform highp sampler2DArray uLA; uniform mediump sampler2DArray uLN; uniform sampler2D uNoise; flat varying ivec3 vT; varying vec2 vU; varying float vA; varying vec3 vO,vWN; flat varying vec3 vON; ${MAT_FN}
 float jnt(float d,float w){ float f=fwidth(d)+1e-5; return (1.-smoothstep(w-f*.5,w+f,d))*min(1.,w/f*1.6); }`;
 const FS = `int k=vT.x; vec3 N=normalize(vWN)*(gl_FrontFacing?1.:-1.),Nw=N,c=vec3(.5),an=abs(vON); float ro=.8,me=0.,ao=vA,dst=length(vW-cameraPosition),nk=1.-smoothstep(14.,70.,dst);
 vec2 q=an.y>.6?vO.xz:an.x>an.z?vO.zy:vO.xy, dx=dFdx(q),dy=dFdy(q); vec4 n0=texture2D(uNoise,q*.061),n1=texture2D(uNoise,q*.37),n2=texture2D(uNoise,q*2.3); float sp=mix(.5,texture2D(uNoise,q*7.7).g,nk);
@@ -26,6 +26,8 @@ else if(k==4){ c=vec3(.190,.062,.044)*(.72+.56*sp)*(.86+.28*n1.g); ro=.20+.16*n1
 else if(k==5){ c=vec3(.285,.275,.262)*(.74+.52*sp)*(.84+.32*n1.g); ro=.52; }
 else if(k==7){ vec4 v=texture2D(uNoise,vec2(q.x*.55+dot(vON.xz,vec2(3.7,1.3)),q.y*.055)), g=texture2D(uNoise,q*1.15); c=vec3(.082,.080,.082)*(.60+.55*v.g+.35*g.r)*(.8+.4*sp); c=mix(c,vec3(.150,.155,.105),.45*smoothstep(.58,.80,g.b*.6+n1.r*.5+N.y*.12)); Nw=bumpN(N,((g.rg-.5)*.55+(n2.ba-.5)*.30)*mix(.4,1.,nk),q,vW); ro=.80; }   // trụ bazan: thớ dọc, địa y xám xanh
 else if(k==8){ c=vec3(.060,.082,.084)*(.75+.5*n1.g); ro=.28+.2*n2.r; }
+else if(k==11){ float h=1.; vec2 n=vec2(0.); if(vT.z==1){ vec4 t=texture(uLA,vec3(vU,float(vT.y)),-.5); n=texture(uLN,vec3(vU,float(vT.y)),-.5).ra*2.-1.; h=clamp(t.a*1.15-.08,0.,1.); } float w=texture2D(uNoise,vec2(q.x*1.1,q.y*.16)).g; h*=mix(.62,1.,ao); c=mix(vec3(.040,.026,.015),mix(vec3(.27,.150,.052),vec3(.40,.245,.092),smoothstep(.4,.75,n1.g)),h*h); c=mix(c,vec3(.085,.075,.040),.45*smoothstep(.56,.80,w)); me=.62; ro=.40+.22*(1.-h)+.10*n1.r; Nw=bumpN(N,n*1.15+(n2.rg-.5)*.14*nk,vT.z==1?vU:q,vW); ao*=mix(.6,1.,h); }
+else if(k==12){ vec2 t=q/vec2(.92,.56); t.x+=.5*mod(floor(t.y),2.); vec2 e=.5-abs(fract(t)-.5), id=floor(t); float hh=fract(sin(dot(id,vec2(12.9898,78.233)))*43758.5453), w=texture2D(uNoise,vec2(q.x*.8+vON.x*3.,q.y*.045)).g; c=vec3(.158,.142,.124)*(.70+.42*hh)*(.66+.70*sp)*(.80+.40*n1.g); c*=1.-.52*smoothstep(.46,.78,w); c*=1.-.45*jnt(min(e.x*.92,e.y*.56),.006)*nk; ro=.62; Nw=bumpN(N,(n2.rg-.5)*.22*nk,q,vW); }
 else if(k==10){ Mt m=mtx(M_RED,q,dx,dy); c=m.c*.8; ro=.95; }
 else { c=vec3(.52,.525,.505)*(.78+.40*n1.g)*(.86+.26*sp); c*=1.-.30*smoothstep(.55,.85,texture2D(uNoise,vec2(q.x*.9,q.y*.05)).g); ro=.82; }
 if(k!=9){ c*=mix(1.,.62,uWet*(1.-me)); ro=mix(ro,ro*.45,uWet); } gAO=ao; gSpecO=mix(.35,1.,ao); diffuseColor.rgb=clamp(c,vec3(.004),vec3(.92)); roughnessFactor=clamp(ro,.04,1.); metalnessFactor=me; normal=normalize((viewMatrix*vec4(Nw,0.)).xyz);`;

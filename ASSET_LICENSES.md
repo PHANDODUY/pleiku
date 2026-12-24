@@ -269,7 +269,7 @@ Tổng cộng 243 tài nguyên.
 
 ## Tự dựng cho dự án
 
-Không lấy từ nguồn ngoài: ban_inox, bien_cam_dau, binh_nuoc, du, ghe_dau, lamp, lamp2, pole, poleT, signal, thung_rac_xanh, thung_xop, xe_banh_mi, xe_dap, xe_ga, xe_so, suv_c, xe_ga_160, hatch_a, mpv, pickup, sedan_b, sedan_d, suv, truck, van16; toàn bộ nhà phố và 23 mẫu mặt tiền (`web/js/world/kit.js`, `facade.js`, `houses.js`). Riêng cột trạng thái và tên trong game: `web/js/world/vnlist.js`.
+Không lấy từ nguồn ngoài: thap_phu_dong, ban_inox, bien_cam_dau, binh_nuoc, du, ghe_dau, lamp, lamp2, pole, poleT, signal, thung_rac_xanh, thung_xop, xe_banh_mi, xe_dap, xe_ga, xe_so, suv_c, xe_ga_160, hatch_a, mpv, pickup, sedan_b, sedan_d, suv, truck, van16; toàn bộ nhà phố và 23 mẫu mặt tiền (`web/js/world/kit.js`, `facade.js`, `houses.js`). Riêng cột trạng thái và tên trong game: `web/js/world/vnlist.js`.
 
 ## Thư viện mã
 
