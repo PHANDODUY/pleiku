@@ -130,6 +130,11 @@ Giờ Việt Nam, ngày 24/12/2026. Phần trong ngoặc kép là nguyên văn.
     - Danh sách và trạng thái: `VEHICLE_ROADMAP.md`, dữ liệu ở `web/data/vehicles/`, công cụ `tools/vehicle_registry.py`.
     - Thiết bị tối thiểu: iPhone 15 (A16 Bionic).
 
+17. 20:57, kèm một ảnh chụp màn hình video của một game lái xe ở Quảng trường Quách Thị Trang (ảnh chỉ để tham khảo, không đưa vào repo): "đồ hoạ vẫn chưa ổn, ít nhất phải được như này chứ". Mốc đo từ ảnh, dùng để so mỗi lần sửa hình:
+    - Độ sáng trung bình cả khung 124/255 (phân vị 5: 39, 95: 208), bão hòa 0,14. Bản lúc đó của game: 75, bão hòa 0,30.
+    - Mặt đường 83 đến 102, bão hòa 0,09. Cây 101, bão hòa 0,18; tán xòe hình ô, thấy cành. Nhà trắng, kem, vàng nhạt, nhiều cửa sổ và ban công. Trời 169.
+    - Có xe máy, người đi bộ, xe đậu. Bóng dưới gầm xe đậm và mềm. Đồng hồ tốc độ tròn, tên khu và tên đường ở góc trên trái.
+
 ## 6. Nguyên văn yêu cầu gốc
 
 Người dùng gửi lúc 14:22 ngày 24/12/2026.

@@ -20,8 +20,9 @@ const KIND = [
   [['banana', 1, 1]], [['bamboo', 1, 1]],                                     // 7 chuối, 8 tre
   [['bush_a', 1, .5], ['bush_b', 1.2, 1]], [['coffee', 1, 1]], [['daquy', 1, 1]], [['ficus3', 1, 1]], [['ficus1', 1, 1]], [['ficus2', 1, 1]], // 9 bụi, 10 cà phê, 11 dã quỳ, 12-14 cây thế
   [['broad', .72, 1]], [['che', 1, 1]], [['hedge', 1, 1]], [['hoagiay', 1, 1]], [['bode', 1, 1]],                                          // 15 phượng tím, 16 chè, 17 hàng rào xén, 18 hoa giấy, 19 bồ đề
+  [['bangdl', 1, 1]], [['taydu', 1.02, 1]],                                                                                                  // 20 bàng Đài Loan, 21 cây tán dù
 ];
-export const TREE_R = [.3, .35, .35, .3, .14, .2, .35, .3, .9, 0, .2, 0, .3, .35, .35, .35, .4, .5, .3, .45];   // bán kính va chạm thân
+export const TREE_R = [.3, .35, .35, .3, .14, .2, .35, .3, .9, 0, .2, 0, .3, .35, .35, .35, .4, .5, .3, .45, .16, .26];   // bán kính va chạm thân
 const LODS = [30, 100, 200], FADE = .14;
 
 // iP: vị trí, tỷ lệ. iR: cos, sin góc xoay, sắc độ, độ tan. iV: tỷ lệ bề ngang, mật độ tán, độ nghiêng x và z
@@ -41,7 +42,9 @@ mat2 rt_=mat2(iR.x,-iR.y,iR.y,iR.x); lp_.xz=rt_*lp_.xz; transformed=iP.xyz+lp_;`
 const V_NRM = `objectNormal.xz=mat2(iR.x,-iR.y,iR.y,iR.x)*objectNormal.xz;`;
 const IGN2 = `float ign2(vec2 p){ return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715)))); } float hsh(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 // nhiễu bám vào mặt lá, cỡ hạt luôn xấp xỉ một điểm ảnh: lá ở xa vẫn lốm đốm sáng tối như thật, không bết thành mảng và không nhấp nháy khi di chuyển
-float leafN(vec2 u,float fp,float s){ float l=log2(.8/max(fp,1e-6)), b=floor(l), a0=hsh(floor(u*exp2(b))+s), a1=hsh(floor(u*exp2(b+1.))+s*1.7); return mix(a0,a1,l-b); }`;
+float leafN(vec2 u,float fp,float s){ float l=log2(.8/max(fp,1e-6)), b=floor(l), a0=hsh(floor(u*exp2(b))+s), a1=hsh(floor(u*exp2(b+1.))+s*1.7); return mix(a0,a1,l-b); }
+// màu lá ngoài đời nhạt và ngả ô liu: lớp sáp trên mặt lá phản chiếu trời làm màu xanh dịu đi
+uniform vec4 uLeaf; vec3 leafC(vec3 c){ float l=dot(c,vec3(.2126,.7152,.0722)); return max(mix(vec3(l)*vec3(.98,1.02,.88),c,uLeaf.x)*uLeaf.y,0.); }`;
 // pháp tuyến ảnh theo khung tiếp tuyến suy từ đạo hàm màn hình
 const TBN = `vec3 p1=dFdx(vViewPosition),p2=dFdy(vViewPosition); vec2 d1=dFdx(vU),d2=dFdy(vU); vec3 a1=cross(p2,N0),b1=cross(N0,p1),X=a1*d1.x+b1*d2.x,Y=a1*d1.y+b1*d2.y; float m=inversesqrt(max(max(dot(X,X),dot(Y,Y)),1e-20));`;
 
@@ -49,7 +52,7 @@ export class Plants {
   constructor(scene, assets) {
     this.scene = scene; this.as = assets; this.pool = {}; this.near = []; this.q = 1; this.org = new T.Vector3(1e9, 0, 0); this.fr = new T.Frustum(); this.m4 = new T.Matrix4(); this.sph = new T.Sphere(); this.now = 0; this.on = true;
     this.sp = {}; SPECIES.forEach((s, i) => { this.sp[s.id] = { ...s, i, state: 'idle', used: 0 }; });
-    const g = () => ({ value: null }); this.u = { uLA: g(), uLN: g(), uBA: g(), uBN: g(), uIA: g(), uIN: g(), uSz: { value: SPECIES.map(s => new T.Vector4(s.R, s.H, s.imp, 0)) }, uImpR: { value: LODS[2] }, uRho: { value: Array.from({ length: 32 }, (_, i) => new T.Vector4(...[0, 1, 2, 3].map(k => RHO.leaf[i * 4 + k] ?? .5))) } }; this.materials(); this.far();
+    const g = () => ({ value: null }); this.u = { uLA: g(), uLN: g(), uBA: g(), uBN: g(), uIA: g(), uIN: g(), uSz: { value: SPECIES.map(s => new T.Vector4(s.R, s.H, s.imp, 0)) }, uImpR: { value: LODS[2] }, uLeaf: { value: new T.Vector4(.70, 1.32, 0, 0) }, uRho: { value: Array.from({ length: 32 }, (_, i) => new T.Vector4(...[0, 1, 2, 3].map(k => RHO.leaf[i * 4 + k] ?? .5))) } }; this.materials(); this.far();
   }
   async load(size, aniso) {
     const s = size >= 2048 ? ['512', '1k', '256'] : size >= 1024 ? ['256', '512', '256'] : ['256', '512', '128'], V = 'textures/vegetation/', C = T.ClampToEdgeWrapping, a = Math.min(aniso, 8); if (this.size === s.join()) return; const old = this.ids;
@@ -68,8 +71,8 @@ if(vL>=128){ vec3 q=vec3(vU,float(vL-128)); vec4 t=texture(uLA,q,-1.15); float f
 #else
  if(a<th) discard;
 #endif
- c=t.rgb; vec2 n=texture(uLN,q,-1.15).ra*2.-1.; ${TBN} n+=(vec2(hn,hm)-.5)*1.15*ml; normal=normalize(N0*.85-(X*n.x+Y*n.y)*m*.95);
- vec3 tn=mix(vec3(1.03,1.02,.82),vec3(.80,1.,.94),hv); c*=tn*(.86+.28*fract(hv*7.3+vC.y*3.1))*mix(1.,.62+.76*hm,ml); float ao=(.42+.58*vC.x)*mix(1.,.72+.42*hn,ml); gAO=min(ao,1.); roughnessFactor=mix(.60,.42,uWet); gSpecO=ao*.8;
+ c=t.rgb; vec2 n=texture(uLN,q,-1.15).ra*2.-1.; ${TBN} n+=(vec2(hn,hm)-.5)*1.15*ml; normal=normalize(N0-(X*n.x+Y*n.y)*m*.60);
+ vec3 tn=mix(vec3(1.03,1.02,.82),vec3(.80,1.,.94),hv); c*=tn*(.86+.28*fract(hv*7.3+vC.y*3.1))*mix(1.,.76+.48*hm,ml); c=leafC(c); float ao=(.56+.44*vC.x)*mix(1.,.76+.40*hn,ml); gAO=min(ao,1.); roughnessFactor=mix(.60,.42,uWet); gSpecO=ao*.8;
  gTrans=c*vec3(1.10,1.34,.52)*mix(.50,.92,vC.x); }
 else { vec3 q=vec3(vU,float(vL)); c=texture(uBA,q).rgb; vec2 n=texture(uBN,q).ra*2.-1.; ${TBN} normal=normalize(N0-(X*n.x+Y*n.y)*m*.9); float gb=smoothstep(0.,.55,vC.w); gAO=(.30+.70*vC.x)*mix(.40,1.,gb); c*=mix(vec3(.80,.62,.50),vec3(1.),smoothstep(.05,.85,vC.w)); roughnessFactor=mix(.88,.5,uWet*.7); c*=mix(1.,.62,uWet); }
 diffuseColor.rgb=c;` });
@@ -100,7 +103,7 @@ al=clamp((al-th)/max(fwidth(al),.04)+.5,0.,1.); if(al<.03) discard; diffuseColor
 #else
 if(al<th) discard;
 #endif
-vec2 n=mix(texture(uIN,vec3(vU,vI.x)).ra,texture(uIN,vec3(vU,vI.y)).ra,k)*2.-1.; n+=(vec2(hn,hm)-.5)*.8*ml; n*=min(1.,.98/max(length(n),.01)); vec3 Nw=normalize(vR3*n.x*1.05+vec3(0.,n.y*.85+.28,0.)+vD3*(sqrt(max(0.,1.-dot(n,n)))*.55+.10)); normal=normalize((viewMatrix*vec4(Nw,0.)).xyz); vec3 c=t.rgb*mix(vec3(1.03,1.02,.82),vec3(.80,1.,.94),vHv)*(.90+.18*fract(vHv*7.3))*mix(1.,.66+.68*hm,ml); float ao=.62+.38*smoothstep(.0,.55,vU.y); gAO=ao; gSpecO=.35; roughnessFactor=.7; gTrans=c*vec3(1.10,1.34,.52)*.6; diffuseColor.rgb=c;` })); this.imp.frustumCulled = false; this.imp.visible = false; this.scene.add(this.imp);
+vec2 n=mix(texture(uIN,vec3(vU,vI.x)).ra,texture(uIN,vec3(vU,vI.y)).ra,k)*2.-1.; n+=(vec2(hn,hm)-.5)*.8*ml; n*=min(1.,.98/max(length(n),.01)); vec3 Nw=normalize(vR3*n.x*1.05+vec3(0.,n.y*.85+.28,0.)+vD3*(sqrt(max(0.,1.-dot(n,n)))*.55+.10)); normal=normalize((viewMatrix*vec4(Nw,0.)).xyz); vec3 c=t.rgb*mix(vec3(1.03,1.02,.82),vec3(.80,1.,.94),vHv)*(.90+.18*fract(vHv*7.3))*mix(1.,.78+.44*hm,ml); c=leafC(c); float ao=.70+.30*smoothstep(.0,.55,vU.y); gAO=ao; gSpecO=.35; roughnessFactor=.7; gTrans=c*vec3(1.10,1.34,.52)*.6; diffuseColor.rgb=c;` })); this.imp.frustumCulled = false; this.imp.visible = false; this.scene.add(this.imp);
     // tán cây và gốc cây trong ảnh nhìn từ trên: bóng râm khuếch tán, lá rụng, đất tối quanh gốc
     const cg = new T.InstancedBufferGeometry(); cg.setAttribute('position', new T.Float32BufferAttribute([-1, 0, -1, 1, 0, -1, 1, 0, 1, -1, 0, 1], 3)); cg.setIndex([0, 2, 1, 0, 3, 2]); [this.ca] = this.inst(4000, 1); cg.setAttribute('iP', this.ca); cg.instanceCount = 0; cg.boundingSphere = new T.Sphere(new T.Vector3(), 1e9);
     this.can = new T.Mesh(cg, null); this.can.frustumCulled = false; this.can.layers.set(GML); this.can.material = this.can.userData.gm = gmMat({ blending: T.CustomBlending, eq: T.MaxEquation, vPars: 'attribute vec4 iP; varying vec2 vQ; varying float vRr;', vBegin: 'vQ=position.xz; vRr=iP.w; transformed=iP.xyz+vec3(position.x,4.,position.z)*vec3(iP.w,1.,iP.w);', fPars: 'varying vec2 vQ; varying float vRr;', body: 'float d=length(vQ), m=d*vRr; o=vec4(0.,0.,smoothstep(1.,.35,d)*.9+1.2*exp(-m*m*1.6),-1000.);' }); this.scene.add(this.can);

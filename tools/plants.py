@@ -58,10 +58,11 @@ class Tris:  # lưới dạng mảng numpy, một dòng cho một tam giác
     def pick(s, mask):
         t = object.__new__(Tris); t.p, t.uv, t.n, t.m, t.area, t.c, t.mats, t.isl = s.p[mask], s.uv[mask], s.n[mask], s.m[mask], s.area[mask], s.c[mask], s.mats, s.isl[mask]; return t
 
-def mesh(t, name, mats, scale=1):
-    n = len(t.p); m = bpy.data.meshes.new(name); m.from_pydata((t.p.reshape(-1, 3) * scale).tolist(), [], np.arange(n * 3).reshape(-1, 3).tolist()); u = m.uv_layers.new(name='UVMap'); u.data.foreach_set('uv', t.uv.reshape(-1).astype(np.float32))
+def mesh(t, name, mats, scale=1, nrm=True):
+    n = len(t.p); m = bpy.data.meshes.new(name); m.vertices.add(n * 3); m.vertices.foreach_set('co', (t.p.reshape(-1) * scale).astype(np.float32)); m.loops.add(n * 3); m.loops.foreach_set('vertex_index', np.arange(n * 3, dtype=np.int32)); m.polygons.add(n); m.polygons.foreach_set('loop_start', np.arange(0, n * 3, 3, dtype=np.int32)); m.update(calc_edges=True); u = m.uv_layers.new(name='UVMap'); u.data.foreach_set('uv', t.uv.reshape(-1).astype(np.float32))
     for x in mats: m.materials.append(x)
     m.polygons.foreach_set('material_index', t.m.astype(np.int32)); o = bpy.data.objects.new(name, m); bpy.context.scene.collection.objects.link(o)
+    if not nrm: return o   # cây đầy đủ rất nhiều lá: dùng pháp tuyến của mặt cho nhanh
     try: m.normals_split_custom_set(t.n.reshape(-1, 3).tolist())
     except Exception: pass
     return o
@@ -109,8 +110,18 @@ def shoot(o, src, frame, w, h, W, H, path, spp=24, ao=.35):
 def axes(P, w):  # trục chính của đám điểm có trọng số
     c = (P * w[:, None]).sum(0) / w.sum(); Q = (P - c) * np.sqrt(w / w.sum())[:, None]; _, s, vt = np.linalg.svd(Q, full_matrices=False); return c, vt, s
 
+def kmeans(P, n, it=16):  # k-means nhanh bằng cây KD; tâm ban đầu chọn rải đều (lấy mẫu gấp 6 rồi giữ các điểm xa nhau)
+    from scipy.spatial import cKDTree
+    S = P[rng.choice(len(P), min(len(P), n * 6), replace=False)]; keep = [0]; d = np.linalg.norm(S - S[0], axis=1)
+    for _ in range(n - 1): i = int(d.argmax()) if _ % 3 else int(rng.choice(len(S), p=d ** 2 / (d ** 2).sum())); keep.append(i); d = np.minimum(d, np.linalg.norm(S - S[i], axis=1))
+    C = S[keep].copy()
+    for _ in range(it):
+        lab = cKDTree(C).query(P)[1]; k = np.bincount(lab, minlength=n)
+        for a in range(3): m = np.bincount(lab, weights=P[:, a], minlength=n); C[:, a] = np.where(k > 0, m / np.maximum(k, 1), C[:, a])
+    return C, lab
+
 def cluster(L, n):
-    q = rng.choice(len(L.c), min(60000, len(L.c)), p=L.area / L.area.sum()); C, lab = kmeans2(L.c[q], n, minit='++', iter=14, seed=3); ok = np.bincount(lab, minlength=n) > 12; out = []
+    q = rng.choice(len(L.c), min(60000, len(L.c)), p=L.area / L.area.sum()); C, lab = kmeans(L.c[q], n); ok = np.bincount(lab, minlength=n) > 12; out = []
     for i in np.nonzero(ok)[0]:
         P = L.p[q[lab == i]].reshape(-1, 3); c, vt, s = axes(P, np.ones(len(P))); X = (P - c) @ vt.T; lo, hi = np.percentile(X, 3, 0), np.percentile(X, 97, 0); m = (lo + hi) / 2; out.append((c + m @ vt, vt, (hi - lo) / 2 * 1.10))
     return out
@@ -204,7 +215,7 @@ def process(key, S, A, mats, out):
         P, U, N, X = np.array(P, np.float32), np.array(U, np.float32), np.array(N, np.float32), np.array(X); oc = occl(P.reshape(-1, 3), grid).reshape(-1, 3); nt = S['trunk'][lod]; res[f'lp{lod}'], res[f'lu{lod}'], res[f'ln{lod}'], res[f'lx{lod}'], res[f'lo{lod}'] = P * K, U, N, X, oc
         if nt: t = skeleton(T, nt, float(T.p[..., 2].max())) if lod == 2 else clean(trunk(T, nt), rb * (1.05 if lod == 0 else 1.3)); res[f'tp{lod}'], res[f'tu{lod}'], res[f'tn{lod}'], res[f'tm{lod}'], res[f'to{lod}'] = t.p * K, t.uv, t.n, t.m, occl(t.p.reshape(-1, 3), grid, .30).reshape(-1, 3)
         print(' mức', lod, 'thẻ', len(P), 'thân', len(res.get(f'tp{lod}', [])), 'độ thoáng', round(float(oc.mean()), 2), flush=True)
-    full = mesh(A, 'full', [s['color'] for s in src]); Z = float(A.p[..., 2].max()); r = float(np.percentile(np.linalg.norm(A.p.reshape(-1, 3)[:, :2], axis=1), 99.8)) * 1.02; meta.update(H=Z * K, R=r * K)
+    full = mesh(A, 'full', [s['color'] for s in src], nrm=len(A.p) < 200000); Z = float(A.p[..., 2].max()); r = float(np.percentile(np.linalg.norm(A.p.reshape(-1, 3)[:, :2], axis=1), 99.8)) * 1.02; meta.update(H=Z * K, R=r * K)
     for v in range(0 if SKIP_IMP else 8): a = v / 8 * 2 * math.pi; z = np.array((math.cos(a), math.sin(a), .12)); z /= np.linalg.norm(z); x = np.array((-math.sin(a), math.cos(a), 0)); y = np.cross(z, x); shoot(full, src, (np.array((0, 0, Z / 2)), x, y, z), r * 2, Z, 256, 256, f'{out}/{key}/imp{v}', 24, .8)
     np.savez_compressed(f'{out}/{key}/mesh.npz', **res); json.dump(meta, open(f'{out}/{key}/meta.json', 'w'), ensure_ascii=False); print(key, 'xong H', round(Z * K, 2), 'R', round(r * K, 2), flush=True)
 

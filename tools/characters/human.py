@@ -67,13 +67,15 @@ def target(name):
 class Body:
     """o: cao (m), co (cơ bắp 0..1), can (cân nặng 0..1), dep (tỷ lệ 0..1), mat (các chỉnh nét mặt {tên: mức})"""
     def __init__(s, o):
-        b = base(); V = b['V'].copy(); V += target('macrodetails/asian-male-young')
+        b = base(); V = b['V'].copy(); gt, tuoi = o.get('gt', 'male'), o.get('tuoi', {'young': 1.})   # gt: male, female; tuoi: phần trẻ, phần già (người lớn)
+        for t, k in tuoi.items(): V += k * target(f'macrodetails/asian-{gt}-{t}')
         tri = lambda x: [('min', max(0, 1 - 2 * x)), ('average', 1 - abs(2 * x - 1)), ('max', max(0, 2 * x - 1))]
         for m, a in tri(o['co']):
             for w, c in tri(o['can']):
-                k = a * c
-                if k < 1e-4: continue
-                V += k * target(f'macrodetails/universal-male-young-{m}muscle-{w}weight'); V += k * o.get('dep', .7) * target(f'macrodetails/proportions/male-young-{m}muscle-{w}weight-idealproportions')
+                for t, q in tuoi.items():
+                    k = a * c * q
+                    if k < 1e-4: continue
+                    V += k * target(f'macrodetails/universal-{gt}-{t}-{m}muscle-{w}weight'); V += k * o.get('dep', .7) * target(f'macrodetails/proportions/{gt}-{t}-{m}muscle-{w}weight-idealproportions')
         for n, k in o.get('mat', {}).items():
             for p in (('l-', 'r-') if n.split('/')[1].startswith('*') else ('',)): V += k * target(n.replace('*', p))
         V *= .1; s.F, s.FT, s.T, s.G, s.W = b['F'], b['FT'], b['T'], b['G'], b['W']; body = np.unique(s.F[s.G['body']]); k = o['cao'] / np.ptp(V[body, 1]); V *= k; V[:, 1] -= V[body, 1].min(); V[:, [0, 2]] -= [V[body, 0].mean() * 0, 0]; s.V, s.scale, s.body = V, k, body

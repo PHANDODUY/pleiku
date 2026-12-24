@@ -9,7 +9,7 @@ Dùng: python pack_plants.py [thư mục cây=cache/plants] [ảnh gốc=cache/r
 import hashlib, json, os, sys
 import numpy as np
 from PIL import Image
-HERE = os.path.dirname(os.path.abspath(__file__)); SRC, PH, OUT = (sys.argv[1:4] + [HERE + '/cache/plants', HERE + '/cache/raw/polyhaven_models', HERE + '/cache/pack/plants'][len(sys.argv) - 1:]); ORDER = ['pine_a', 'pine_c', 'pine_s', 'broad', 'ficus1', 'ficus2', 'ficus3', 'small', 'bush_a', 'bush_b', 'tall', 'banglang', 'phuong', 'xoai', 'bode', 'coffee', 'daquy', 'che', 'hedge', 'hoagiay', 'bamboo', 'palm', 'banana']
+HERE = os.path.dirname(os.path.abspath(__file__)); SRC, PH, OUT = (sys.argv[1:4] + [HERE + '/cache/plants', HERE + '/cache/raw/polyhaven_models', HERE + '/cache/pack/plants'][len(sys.argv) - 1:]); ORDER = ['pine_a', 'pine_c', 'pine_s', 'broad', 'ficus1', 'ficus2', 'ficus3', 'small', 'bush_a', 'bush_b', 'tall', 'banglang', 'phuong', 'xoai', 'bode', 'coffee', 'daquy', 'che', 'hedge', 'hoagiay', 'bamboo', 'palm', 'banana', 'bangdl', 'taydu']
 FILE = {'pine_a': 'pine_tree_01', 'pine_c': 'pine_tree_01', 'pine_s': 'pine_sapling_medium', 'broad': 'jacaranda_tree', 'ficus1': 'island_tree_01', 'ficus2': 'island_tree_02', 'ficus3': 'island_tree_03', 'small': 'tree_small_02', 'bush_a': 'searsia_lucida', 'bush_b': 'searsia_lucida'}
 for d in ('leaf', 'imp', 'bark', 'glb'): os.makedirs(f'{OUT}/{d}', exist_ok=True); [os.remove(f'{OUT}/{d}/{f}') for f in os.listdir(f'{OUT}/{d}')]
 

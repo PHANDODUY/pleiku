@@ -67,4 +67,22 @@ def style(name):
     if name == 'mai_thang': return dict(so=430, dai=lambda l: .016 + .040 * top(l) + .022 * fr(l) * top(l), chai=lambda l: (l[0] * 3, -.25 - .9 * sd(l), 1 - .6 * sd(l)), phong=.50, nen=.007, rong=.012, om=.20, nang=.12, roi=.16)          # cắt ngắn, mái thẳng
     if name == 'lech': return dict(so=460, dai=lambda l: .018 + .062 * top(l) + .020 * fr(l) * top(l), chai=lambda l: (-1.0 * top(l) + l[0] * 5 * (1 - top(l)), .10 * fr(l) - .8 * (1 - top(l)), .55 - .3 * sd(l)), phong=.85, nen=.010, rong=.013, om=.16, nang=.08, roi=.18)          # rẽ lệch
     if name == 'xu': return dict(so=520, dai=lambda l: .020 + .040 * top(l), chai=lambda l: (l[0] * 6, .25 * top(l) - .7 * (1 - top(l)), .8 * fr(l) + .2), phong=1.15, nen=.010, rong=.010, om=.06, nang=.04, roi=.46)          # ngắn, tơi
+    bk = lambda l: float(sm(.02, -.05, l[2]))
+    if name == 'ngang_vai': return dict(so=640, dai=lambda l: .10 + .11 * float(sm(.09, .02, l[1])) + .05 * bk(l), chai=lambda l: (l[0] * 7 * top(l) + l[0] * 2, -1.0 - .3 * bk(l), -.45 + .5 * fr(l) * top(l)), phong=.36, nen=.010, rong=.017, om=.17, nang=.34, roi=.10)          # dài ngang vai, rẽ giữa
+    if name == 'buoc': return dict(so=430, dai=lambda l: .040 + .030 * top(l), chai=lambda l: (-l[0] * 4, .12, -1.0), phong=.12, nen=.007, rong=.013, om=.30, nang=.02, roi=.06)          # chải ngược ra sau để buộc hoặc búi
+    if name == 'bac': return dict(so=360, dai=lambda l: .016 + .030 * top(l), chai=lambda l: (-.7 * top(l) + l[0] * 5 * (1 - top(l)), -.1 - .7 * (1 - top(l)), -.2 + .5 * fr(l)), phong=.40, nen=.006, rong=.012, om=.22, nang=.10, roi=.14)          # người lớn tuổi, thưa
     return dict(so=520, dai=lambda l: .026 + .056 * top(l) + .030 * fr(l) * top(l), chai=lambda l: (l[0] * 5, -.45 - .7 * sd(l), 1.0 - .5 * sd(l)), phong=.72, nen=.012, rong=.013, om=.18, nang=.16, roi=.17)          # mái dày phủ trán
+
+def tail(B, kind, seed=3):
+    """Phần tóc buộc sau gáy: 'duoi' đuôi ngựa, 'bui' búi tròn"""
+    R = np.random.default_rng(seed); k = B.o['cao'] / 1.73; h = B.j('dau'); o = h + np.array([0, .062, -.092]) * k if kind == 'duoi' else h + np.array([0, .030, -.098]) * k; P, W, N = [], [], []
+    if kind == 'bui':
+        n, m = 9, 14; r = .034 * k
+        for i in range(n + 1):
+            a = i / n * np.pi
+            for j in range(m): b = j / m * 2 * np.pi; d = np.array([np.sin(a) * np.cos(b), np.cos(a), np.sin(a) * np.sin(b)]); P.append(o + d * r * (1 + .10 * np.sin(b * 5 + a * 3)) * [1, .85, .85]); N.append(d)
+        g = grid(np.array(P).reshape(n + 1, m, 3), one((n + 1) * m, ('dau', 1)), True); f = normals(g.V, g.F); g.F = g.F if ((g.V - o) * f).sum() > 0 else g.F[:, ::-1]; g.uv = np.stack([g.V[:, 0] * 9 + g.V[:, 1] * 5, g.V[:, 1] * 6 + g.V[:, 2] * 4], 1); g.uv -= np.floor(g.uv); return [(g, HAIR, 0, np.full(g.n, .4))]
+    V, F, U, Nr = [], [], [], []; K = 8
+    for i in range(46):
+        a = R.uniform(0, 2 * np.pi); q = R.random() ** .5; e = np.array([np.cos(a), np.sin(a) * .8, 0]) * .012 * k * q; L = R.uniform(.17, .25) * k; T = np.linspace(0, 1, K); c = o + e + np.stack([np.cos(a) * .014 * np.sin(T * 2.6) * q, -L * T ** 1.35 + .012 * np.sin(T * 3.1), -.050 * np.sin(np.clip(T * 1.9, 0, 1.57)) + np.sin(a) * .012 * T - .004], 1); sd = np.array([np.sin(a + 1.2), 0, np.cos(a + 1.2)]); wd = .015 * k * np.interp(T, [0, .1, .6, 1], [.5, 1, .95, .3]); tile = R.integers(0, 4); b0 = sum(len(x) for x in V); V.append(np.concatenate([c - sd * wd[:, None] / 2, c + sd * wd[:, None] / 2])); U.append(np.concatenate([np.stack([np.full(K, tile / 4 + .01), np.linspace(.02, .98, K)], 1), np.stack([np.full(K, tile / 4 + .24), np.linspace(.02, .98, K)], 1)])); F += [[b0 + s, b0 + K + s, b0 + K + s + 1, b0 + s + 1] for s in range(K - 1)]; Nr.append(np.tile(np.array([np.cos(a) * .7, .1, -.7 + np.sin(a) * .3]), (2 * K, 1)))
+    n = sum(len(x) for x in V); w = one(n, ('dau', 1)); vv = np.concatenate(V); t = sm(0, .16 * k, o[1] - vv[:, 1])[:, None] * .45; w = w * (1 - t) + one(n, ('nguc', 1)) * t; g = new(vv, F, w, np.concatenate(U)); g.nrm = np.concatenate(Nr); return [(g, HAIR, 1., np.full(n, .5))]

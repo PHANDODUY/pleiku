@@ -8,7 +8,7 @@ import { SPECS } from './specs.js';
 import * as POSE from '../actors/poses.js';
 
 const COV = { [COVER.RED]: 'dat_do', [COVER.COFFEE]: 'ruong', [COVER.CROP]: 'ruong', [COVER.PADDY]: 'ruong', [COVER.TEA]: 'dat_do', [COVER.URBAN]: 'duong_mon', [COVER.PLAZA]: 'via_he', [COVER.ROCK]: 'cat_da', [COVER.PINE]: 'duong_mon' };
-const TRUNK = { 0: .28, 1: .26, 2: .16, 4: .10, 5: .15, 6: .20, 10: .3, 15: .15 }, POLE = { pole: .17, poleT: .19, lamp: .11, lampT: .11, signal: .10 };
+const TRUNK = { 0: .28, 1: .26, 2: .16, 4: .10, 5: .15, 6: .20, 10: .3, 15: .15, 20: .14, 21: .24 }, POLE = { pole: .17, poleT: .19, lamp: .11, lampT: .11, signal: .10 };
 
 // Mặt đường và vật cản lấy từ dữ liệu bản đồ đang nạp
 export class Ground {
@@ -16,7 +16,7 @@ export class Ground {
   tick() { const w = this.V.env.w; this.wet = w.wet; this.rain = w.rain; }
   ground(x, z, g) { const s = surfaceAt(this.W, x, z, this.o); g.y = s.y; g.k = s.kind === SURF.ROAD ? 'nhua' : s.kind === SURF.WALK || s.kind === SURF.MEDIAN ? 'via_he' : s.kind === SURF.DIRT ? 'dat_do' : s.kind === SURF.PATH ? 'duong_mon' : COV[this.W.coverAt(x, z)] || 'co'; return g; }
   // xe khác đang ở gần, tính như các vòng tròn dọc thân
-  movers(me) { const L = []; for (const v of this.cars || []) { const b = v.b; if (b === me || Math.hypot(b.x - me.x, b.z - me.z) > b.p.reach + me.p.reach + 1) continue; for (const [z, r] of b.p.circles) { const [x, q] = b.at(0, z); L.push({ x, z: q, r }); } } return L; }
+  movers(me) { const L = []; for (const v of this.cars || []) { const b = v.b; if (b === me || Math.hypot(b.x - me.x, b.z - me.z) > b.p.reach + me.p.reach + 1) continue; for (const [z, r] of b.p.circles) { const [x, q] = b.at(0, z); L.push({ x, z: q, r }); } } if (this.traffic) L.push(...this.traffic.circles(me.x, me.z, me.p.reach)); return L; }
   // vật cản trong bán kính r: nhà là hộp xoay, cây và cột là vòng tròn. Gom lại mỗi khi xe đi hết 6 m
   solids(x, z, r) {
     const V = this.V, W = this.W, k = Math.round(x / 6) + ',' + Math.round(z / 6) + ',' + V.stream.map.size; if (k === this.cell) return this.L; this.cell = k; const L = this.L = [], R = r + 7, i0 = Math.floor((x - R - 24 - W.x0) / W.chunk), i1 = Math.floor((x + R + 24 - W.x0) / W.chunk), j0 = Math.floor((z - R - 24 - W.z0) / W.chunk), j1 = Math.floor((z + R + 24 - W.z0) / W.chunk);

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dựng các loài cây của Pleiku chưa có bản quét miễn phí: sao đen, bằng lăng, phượng, xoài, bồ đề, cà phê, dã quỳ, chè, tre, hoa giấy, hàng rào, cau, chuối.
+"""Dựng các loài cây của Pleiku chưa có bản quét miễn phí: sao đen, bằng lăng, bàng Đài Loan, cây tán dù, phượng, xoài, bồ đề, cà phê, dã quỳ, chè, tre, hoa giấy, hàng rào, cau, chuối.
    python plants_gen.py <mã> <thư mục ra>      (chạy bằng Blender dạng module)
 Khung cành mọc bằng thuật toán chiếm chỗ trống (space colonization) trong hình tán của từng loài; lá là ảnh quét thật (ambientCG LeafSet, CC0)
 gắn lên hàng chục nghìn chiếc lá rời; vỏ cây là ảnh quét Poly Haven (CC0). Sau đó đi qua đúng các bước của plants.py: thẻ lá, ba mức lưới, ảnh nhìn xa."""
@@ -56,9 +56,13 @@ def grow(att, trunk, step, infl, kill, wind=(0, 0, 0), up=.12, maxit=260):
         if len(N) == n0: break
         A = A[~np.isfinite(cKDTree(np.array(N[n0:])).query(A, distance_upper_bound=kill)[0])]
     return np.array(N), np.array(par)
-def radii(N, par, r0, base, e=2.35):  # định luật ống dẫn: tiết diện cành mẹ bằng tổng các cành con
+def radii(N, par, r0, base, e=2.35, e2=0):  # định luật ống dẫn: tiết diện cành mẹ bằng tổng các cành con
     n = len(N); r = np.zeros(n); ch = [[] for _ in range(n)]; [ch[p].append(i) for i, p in enumerate(par) if p >= 0]
     for i in range(n - 1, -1, -1): r[i] = r0 if not ch[i] else sum(r[c] ** e for c in ch[i]) ** (1 / e) + r0 * .012
+    if e2:   # tiết diện chia theo số ngọn: cành lớn dày như cây thật, không bị teo nhanh
+        c = np.zeros(n)
+        for i in range(n - 1, -1, -1): c[i] = 1 if not ch[i] else sum(c[j] for j in ch[i])
+        return np.maximum(r0, base * (c / c[0]) ** (1 / e2)), ch
     k = math.log(base / r0) / max(1e-6, math.log(r[0] / r0)); r = r0 * (r / r0) ** k; return r, ch
 def chains(ch, r):
     out, st = [], [(0, -1)]
@@ -86,6 +90,23 @@ def leaves(S, pos, dirs, nrm, size, atlas, m, bend=.22, wide=1.0):  # mỗi lá 
         F = [q for i in range(3) for j in range(2) for a in [i * 3 + j] for q in ((a, a + 1, a + 4), (a, a + 4, a + 3))]; S.add(np.array(V), np.array(U), np.array(N), F, m)
 def ellip(n, c, r, shell=.45, zmin=None):
     v = unit(rng.normal(size=(n * 3, 3))); q = v * (rng.uniform(shell, 1, (n * 3, 1)) ** (1 / 1.6)) * r + c; q = q if zmin is None else q[q[:, 2] > zmin]; return q[:n]
+def lobes(K, R, z0, z1, pad, n=1700, p=2.0, shell=.25, gap=.0, fork=None, fan=.55):
+    """Tán gồm nhiều chùm rời như cây thật: chùm nằm trên mặt vòm (mép tán cao z0, đỉnh tán cao z1), giữa các chùm có khe nhìn thấy cành và trời."""
+    out = []   # fork: độ cao chỗ thân chẻ nhánh. Thêm điểm dẫn đường từ đó tới từng chùm để cành lớn xòe ra thật, không mọc thẳng rồi mới rẽ
+    for i in range(K):
+        t = math.sqrt((i + .5) / K) * rng.uniform(.90, 1.05); a = i * 2.39996 + rng.uniform(-.35, .35); r = R * t; z = z1 - (z1 - z0) * min(1.1, t) ** p + rng.normal(0, .09 * (z1 - z0) + .06)
+        if rng.random() < gap: continue
+        k = rng.uniform(.74, 1.18) * (1.05 - .22 * t); out.append(ellip(n // K, (math.cos(a) * r, math.sin(a) * r, z), np.array(pad) * k, shell))
+        if fork is not None:
+            e = np.array([math.cos(a) * r, math.sin(a) * r, z]); g = (round(a / 1.0472) + .15) * 1.0472; m = np.array([math.cos(g) * R * fan * max(.35, t), math.sin(g) * R * fan * max(.35, t), fork + (z - fork) * .60]); q = np.linspace(.06, 1, 16)[:, None]; out.append(np.array([0, 0, fork]) * (1 - q) ** 2 + 2 * m * q * (1 - q) + e * q * q)
+    return np.concatenate(out)
+def tiers(Z, n=2600):  # bàng Đài Loan: từng tầng cành xòe ngang quanh một thân thẳng. Z: [(cao, bán kính), ...]
+    out = []; w = sum(r * r for _, r in Z)
+    for j, (z, R) in enumerate(Z):
+        k = int(rng.integers(5, 7)); a0 = j * 1.1 + rng.uniform(0, 1); m = int(n * R * R / w)
+        for i in range(k):
+            a = a0 + i / k * 6.283 + rng.normal(0, .12); L = R * rng.uniform(.80, 1.08); q = rng.uniform(.10, 1, m // k) ** .72; s = rng.normal(0, .30, m // k) * (.35 + q * .9) * R * .42; h = z + .10 * L * q ** 1.6 + rng.normal(0, .055, m // k); out.append(np.c_[math.cos(a) * L * q - math.sin(a) * s, math.sin(a) * L * q + math.cos(a) * s, h])
+    return np.concatenate(out)
 def flower(S, p, z, r, m, mc, n=11):  # hoa cúc: vòng cánh và nhụy
     z = unit(z); x = unit(np.cross(z, [0, 0, 1.] if abs(z[2]) < .9 else [1., 0, 0])); y = np.cross(z, x)
     for i in range(n):
@@ -93,30 +114,34 @@ def flower(S, p, z, r, m, mc, n=11):  # hoa cúc: vòng cánh và nhụy
     V = np.array([p + z * r * .12] + [p + (x * math.cos(a) + y * math.sin(a)) * r * .24 + z * r * .03 for a in np.arange(8) / 8 * 6.283]); S.add(V, np.full((9, 2), .5), np.tile(z, (9, 1)), [(0, i + 1, (i + 1) % 8 + 1) for i in range(8)], mc)
 
 BV = np.array([(0, 0, 1)] + [(math.sin(e) * math.cos(a), math.sin(e) * math.sin(a), math.cos(e)) for e in (.8, 1.57, 2.34) for a in np.arange(7) / 7 * 6.283] + [(0, 0, -1)]); BF = [(0, 1 + j, 1 + (j + 1) % 7) for j in range(7)] + [q for i in range(2) for j in range(7) for a, b in [(1 + i * 7 + j, 1 + i * 7 + (j + 1) % 7)] for q in ((a, a + 7, b), (b, a + 7, b + 7))] + [(22, 15 + (j + 1) % 7, 15 + j) for j in range(7)]  # quả tròn
-def tree(S, crown, trunk, step, infl, kill, base, nl, Lf, atlas, rl=.012, r0=.004, up=.12, droop=.25, flare=.55, rough=0, bend=.22, sides=12):
-    N, par = grow(crown, trunk, step, infl, kill, up=up); r, ch = radii(N, par, r0, base); print('  nút', len(N), 'bán kính gốc', round(float(r[0]), 3), flush=True)
+def tree(S, crown, trunk, step, infl, kill, base, nl, Lf, atlas, rl=.012, r0=.004, up=.12, droop=.25, flare=.55, rough=0, bend=.22, sides=12, spread=0, e2=2.15):
+    N, par = grow(crown, trunk, step, infl, kill, up=up); r, ch = radii(N, par, r0, base, e2=e2); print('  nút', len(N), 'bán kính gốc', round(float(r[0]), 3), flush=True)
     for c in chains(ch, r):
         c = c if len(c) > 1 else c * 2; C, R = N[c].copy(), r[c].copy(); R[0] = min(R[0], R[1] * 1.25) if c[0] and par[c[1]] == c[0] else R[0]
         for _ in range(2): C[1:-1] = C[1:-1] * .5 + (C[:-2] + C[2:]) * .25
         q = max(3, min(sides, int(3 + R.max() * 70))); tube(S, C, R, 1 if R.max() > .022 else 2, q, flare=flare if c[0] == 0 else 0)
-    tip = np.nonzero(r < rl)[0]; nl = max(1, int(round(nl / max(1, len(tip))))); pos, dr, nz, sz = [], [], [], []; ga = 2.39996
+    tip = np.nonzero(r < max(rl, float(np.percentile(r, 62))))[0]; nl = max(1, int(round(nl / max(1, len(tip))))); pos, dr, nz, sz = [], [], [], []; ga = 2.39996
     for q, i in enumerate(tip):
         ax = unit(N[i] - N[par[i]]) if par[i] >= 0 else np.array([0, 0, 1.]); u = unit(np.cross(ax, [0, 0, 1.]) + 1e-6); w = np.cross(ax, u); k = nl if ch[i] else nl + 3
-        for j in range(k): a = (q * k + j) * ga; s = u * math.cos(a) + w * math.sin(a); d = unit(s * .85 + ax * rng.uniform(.25, .9) + [0, 0, .12 - droop * rng.uniform(.2, 1.4)]); pos.append(N[i] + ax * step * rng.uniform(-.5, .5)); dr.append(d); nz.append(unit(np.array([0, 0, 1.]) + rng.normal(0, .32, 3) + s * .2)); sz.append(Lf * rng.uniform(.68, 1.18))
+        for j in range(k): a = (q * k + j) * ga; s = u * math.cos(a) + w * math.sin(a); d = unit(s * .85 + ax * rng.uniform(.25, .9) + [0, 0, .12 - droop * rng.uniform(.2, 1.4)]); pos.append(N[i] + ax * step * rng.uniform(-.5, .5) + rng.normal(0, 1, 3) * [spread, spread, spread * .5]); dr.append(d); nz.append(unit(np.array([0, 0, 1.]) + rng.normal(0, .32, 3) + s * .2)); sz.append(Lf * rng.uniform(.68, 1.18))
     leaves(S, pos, dr, nz, sz, atlas, 0, bend=bend); print('  lá', len(pos), flush=True)
 
 def build(key):
     S = Soup(); n0 = [bark('japanese_camphor_bark'), bark('sakura_bark')]; spec = dict(leaf=['_leaf', '_hoa', '_qua'], sink=.12, tl=(2, 1)); extra = []
-    if key == 'tall':      # sao đen, dầu rái: thân thẳng cao, tán thuôn
-        at = leafset('LeafSet022', key, (.52, .63, .44), .82); c = np.concatenate([ellip(1500, (0, 0, 9.3), (2.5, 2.5, 4.4), .3), ellip(500, (.3, .2, 6.4), (2.2, 2.2, 1.9), .4)]); tree(S, c, 4.6, .22, 1.6, .42, .19, 34000, .185, at, r0=.0042, rl=.016, up=.10); bk = n0[0]; spec.update(n=(560, 230, 72), trunk=(3600, 800, 120))
+    if key == 'tall':      # sao đen, dầu rái: thân thẳng cao, tán thuôn gồm nhiều chùm
+        at = leafset('LeafSet022', key, (.60, .66, .52), .74); c = np.concatenate([lobes(5, 1.5 + .75 * math.sin(math.pi * min(1, k * .19 + .16)), 5.2 + k * 1.25, 6.3 + k * 1.25, (1.05, 1.05, .72), 420, 1.4, fork=4.7 + k * 1.05, fan=.6) for k in range(6)]); tree(S, c, 5.0, .22, 1.7, .40, .20, 42000, .175, at, r0=.0042, rl=.016, up=.10, spread=.10); bk = n0[0]; spec.update(n=(560, 230, 72), trunk=(3800, 850, 130))
     elif key == 'banglang':  # bằng lăng: lá to, cuối năm lẫn vài lá đỏ
-        at = leafset('LeafSet018', key, (.44, .52, .34), .78); c = ellip(1500, (0, 0, 5.6), (2.8, 2.8, 2.7), .35, 2.9); tree(S, c, 2.5, .2, 1.5, .42, .15, 24000, .235, at, rl=.016, up=.14); bk = n0[1]; spec.update(n=(500, 210, 66), trunk=(3400, 760, 120))
-    elif key == 'phuong':  # phượng: tán dù rộng, lá kép mượn từ bản quét jacaranda
-        at = [((.02, .02, .98, .98), 1.0, 'up')]; q = ellip(1700, (0, 0, 5.2), (4.9, 4.9, 2.3), .5, 4.3); tree(S, q, 2.9, .28, 2.0, .62, .21, 5200, .66, at, rl=.016, up=.02, droop=.10, bend=.12); bk = n0[1]; spec.update(n=(520, 220, 70), trunk=(3600, 800, 130)); extra = 'jaca'
+        at = leafset('LeafSet018', key, (.52, .57, .42), .70); c = np.concatenate([lobes(11, 2.5, 4.4, 7.6, (1.05, 1.05, .70), 1300, 1.7, fork=2.4), lobes(6, 2.2, 3.7, 4.6, (.8, .8, .5), 500, 1.2, fork=2.4)]); tree(S, c, 2.4, .2, 1.7, .40, .155, 32000, .175, at, rl=.016, up=.12, spread=.12); bk = n0[1]; spec.update(n=(500, 210, 66), trunk=(3800, 850, 130))
+    elif key == 'phuong':  # phượng: tán dù rộng, cành ngả ngang, lá kép mượn từ bản quét jacaranda
+        at = [((.02, .02, .98, .98), 1.0, 'up')]; q = lobes(19, 4.7, 4.7, 6.7, (1.45, 1.45, .48), 2000, 2.2, fork=2.5, fan=.62); tree(S, q, 2.6, .28, 2.3, .55, .23, 6000, .60, at, rl=.016, up=.03, droop=.16, bend=.14); bk = n0[1]; spec.update(n=(520, 220, 70), trunk=(4400, 1000, 150)); extra = 'jaca'
     elif key == 'xoai':    # xoài, nhãn: tán tròn dày trong sân nhà
-        at = leafset('LeafSet013', key, (.42, .58, .42), .8); c = ellip(1500, (0, 0, 3.9), (2.5, 2.5, 2.4), .4, 1.6); tree(S, c, 1.5, .19, 1.4, .38, .15, 30000, .27, at, rl=.016, up=.08, droop=.55); bk = n0[0]; spec.update(n=(460, 200, 62), trunk=(3000, 700, 110))
+        at = leafset('LeafSet013', key, (.50, .62, .50), .72); c = np.concatenate([lobes(12, 2.2, 2.9, 5.9, (1.05, 1.05, .78), 1400, 1.8, fork=1.5), lobes(7, 2.3, 2.2, 3.0, (.85, .85, .5), 600, 1.2, fork=1.4)]); tree(S, c, 1.5, .19, 1.5, .37, .16, 36000, .22, at, rl=.016, up=.08, droop=.55, spread=.12); bk = n0[0]; spec.update(n=(480, 200, 62), trunk=(3400, 760, 120))
     elif key == 'bode':    # bồ đề ở chùa
-        at = leafset('LeafSet004', key, (.72, .82, .62), .80); c = np.concatenate([ellip(1300, (0, 0, 6.6), (3.6, 3.6, 3.2), .35, 2.8), ellip(300, (1.6, -.8, 4.2), (2.2, 2, 1.3), .4)]); tree(S, c, 2.2, .24, 1.7, .5, .27, 32000, .185, at, rl=.018, up=.10, droop=.5, flare=1.0); bk = n0[1]; spec.update(n=(560, 230, 72), trunk=(4000, 900, 140))
+        at = leafset('LeafSet004', key, (.74, .80, .66), .74); c = np.concatenate([lobes(15, 3.5, 4.6, 9.3, (1.3, 1.3, .85), 1700, 1.8, fork=2.2), lobes(8, 3.3, 3.5, 4.6, (1.1, 1.1, .6), 700, 1.2, fork=2.1)]); tree(S, c, 2.2, .24, 1.9, .47, .29, 40000, .175, at, rl=.018, up=.10, droop=.5, flare=1.0, spread=.13); bk = n0[1]; spec.update(n=(560, 230, 72), trunk=(4400, 1000, 150))
+    elif key == 'bangdl':  # bàng Đài Loan: rất nhiều trên phố Việt Nam, tán xếp tầng ngang
+        at = leafset('LeafSet022', key, (.74, .78, .55), .74); Z = [(2.7, 2.5), (3.65, 3.05), (4.6, 2.95), (5.5, 2.55), (6.35, 2.1), (7.1, 1.6), (7.8, 1.1), (8.4, .6)]; tree(S, tiers(Z, 3400), 8.1, .20, .85, .27, .125, 46000, .098, at, r0=.0036, rl=.0135, up=.015, droop=-.05, flare=.45, bend=.12, e2=0); bk = n0[0]; spec.update(n=(620, 250, 80), trunk=(4200, 950, 150))
+    elif key == 'taydu':   # cây tán dù (me tây, lim xẹt): thân thấp, cành xòe quạt để trơ, lá chỉ ở mặt trên tán
+        at = leafset('LeafSet022', key, (.66, .76, .50), .74); c = lobes(21, 3.9, 5.2, 6.9, (1.22, 1.22, .46), 4600, 2.4, fork=1.95, fan=.55); tree(S, c, 1.95, .21, 1.9, .31, .225, 60000, .098, at, r0=.0040, rl=.0145, up=.05, droop=.10, flare=.8, bend=.14, spread=.10); bk = n0[1]; spec.update(n=(600, 240, 78), trunk=(5200, 1200, 170))
     elif key == 'coffee':  # cà phê: thân đứng, cành ngang mọc đối, quả chín đỏ cuối năm
         at = leafset('LeafSet018', key, (.36, .47, .30), .74); solid(key + '_qua', (.42, .045, .03)); bk = n0[0]; pos, dr, nz, sz = [], [], [], []
         for s in range(4):

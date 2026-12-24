@@ -177,10 +177,10 @@ clearcoatRadiance=getIBLRadiance(geometryViewDir,geometryClearcoatNormal,materia
 RE_IndirectSpecular(radiance,gE,clearcoatRadiance,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);
 `;
 
-// Đầu ra: rgb là ánh sáng tuyến tính HDR; a là tỷ lệ ánh sáng gián tiếp, để hậu kỳ chỉ làm tối phần đó khi tính AO
+// Đầu ra: rgb là ánh sáng tuyến tính HDR; a dưới 0,8 là tỷ lệ ánh sáng gián tiếp nhân 0,8, để hậu kỳ chỉ làm tối phần đó khi tính AO; từ 0,8 đến 1 là lá cây, cỏ (đã có che khuất riêng nên AO chỉ áp nhẹ)
 const OUT_MAIN = kind => /* glsl */`
 vec3 gTr,gIn; airTI(vW,cameraPosition,uKeyE,uKeyDir,gTr,gIn); vec3 gCol=outgoingLight*gTr+gIn;
-${kind === 'glass' ? 'vec3 gSp=reflectedLight.directSpecular+reflectedLight.indirectSpecular; float gA=clamp(diffuseColor.a+max(gSp.r,max(gSp.g,gSp.b))*.0,0.,1.); gl_FragColor=vec4((gSp+totalEmissiveRadiance+(outgoingLight-gSp-totalEmissiveRadiance)*gA)*gTr+gIn*gA,gA);' : kind === 'blend' ? 'gl_FragColor=vec4(gCol,diffuseColor.a);' : kind === 'a2c' ? 'gl_FragColor=vec4(gCol,diffuseColor.a);' : '\n#ifdef PLK_A2C\ngl_FragColor=vec4(gCol,diffuseColor.a);\n#else\nfloat gInd=dot((reflectedLight.indirectDiffuse+reflectedLight.indirectSpecular)*gTr,vec3(.3,.6,.1))/max(dot(gCol,vec3(.3,.6,.1)),1e-5); gl_FragColor=vec4(gCol,clamp(gInd,0.,1.));\n#endif\n'}
+${kind === 'glass' ? 'vec3 gSp=reflectedLight.directSpecular+reflectedLight.indirectSpecular; float gA=clamp(diffuseColor.a+max(gSp.r,max(gSp.g,gSp.b))*.0,0.,1.); gl_FragColor=vec4((gSp+totalEmissiveRadiance+(outgoingLight-gSp-totalEmissiveRadiance)*gA)*gTr+gIn*gA,gA);' : kind === 'blend' ? 'gl_FragColor=vec4(gCol,diffuseColor.a);' : kind === 'a2c' ? 'gl_FragColor=vec4(gCol,diffuseColor.a);' : '\n#ifdef PLK_A2C\ngl_FragColor=vec4(gCol,diffuseColor.a);\n#else\nfloat gInd=dot((reflectedLight.indirectDiffuse+reflectedLight.indirectSpecular)*gTr,vec3(.3,.6,.1))/max(dot(gCol,vec3(.3,.6,.1)),1e-5); \n#ifdef PLK_FOLIAGE\ngInd*=.35;\n#endif\ngl_FragColor=vec4(gCol,clamp(gInd,0.,1.)*.8);\n#endif\n'}
 gl_FragColor.rgb=clamp(gl_FragColor.rgb,vec3(0.),vec3(600.));
 #if DBG == 1
 gl_FragColor=vec4(vec3(gSun*.3),1.);
