@@ -10,8 +10,8 @@ const F = `uniform highp sampler2DArray uCA,uCM; uniform sampler2D uPl,uNoise; u
 const FS = `vec3 c,em=vec3(0.); float ro,me=0.; vec4 nz=texture2D(uNoise,vec2(vO.z+vO.x*.7,vO.y*1.3)*.55);
 if(vT.x==1){ float i=vLt.z; vec2 q=vec2(mod(i,4.)+clamp(vU.x,.01,.99),floor(i/4.)+clamp(vU.y,.02,.98))/vec2(4.,16.); c=texture2D(uPl,vec2(q.x,1.-(floor(i/4.)+1.-clamp(vU.y,.02,.98))/16.)).rgb; ro=.42; gAO=vA; }
 else { vec3 q=vec3(vU,float(vT.y)); vec4 a=texture(uCA,q,-.6),m=texture(uCM,q,-.6); c=mix(a.rgb,vPt.rgb*a.rgb*2.,a.a); ro=m.r; me=a.a*vPt.w*.55; gAO=vA*mix(.25,1.,m.a); c*=mix(.55,1.,m.a);
- em=vec3(1.,.95,.86)*m.g*uOn*3.2+vec3(1.,.035,.014)*m.b*(uOn*.30+vLt.x*2.6); if(m.g>.2) c=mix(c,vec3(.55,.57,.60),.35*m.g); }
-float du=(.05+vLt.y*.13)*clamp(smoothstep(.75,.10,vO.y)*(.35+.9*nz.r)+smoothstep(.60,.9,nz.b)*.25,0.,1.); c=mix(c,vec3(.21,.12,.078),du*.7); ro=mix(ro,.85,du); me*=1.-du; ro=mix(ro,max(.05,ro*.5),uWet*.6);
+ float off=step(.95,vLt.x), br=vLt.x*(1.-off), on=uOn*(1.-off); em=vec3(1.,.95,.86)*m.g*on*3.2+vec3(1.,.035,.014)*m.b*(on*.30+br*2.6); if(m.g>.2) c=mix(c,vec3(.55,.57,.60),.35*m.g); }
+float du=(.05+vLt.y*.13)*(.35+.65*smoothstep(.02,.12,dot(c,vec3(.33))))*clamp(smoothstep(.75,.10,vO.y)*(.35+.9*nz.r)+smoothstep(.60,.9,nz.b)*.25,0.,1.); c=mix(c,vec3(.21,.12,.078),du*.7); ro=mix(ro,.85,du); me*=1.-du; ro=mix(ro,max(.05,ro*.5),uWet*.6);
 diffuseColor.rgb=max(c,vec3(.003)); roughnessFactor=clamp(ro,.03,1.); metalnessFactor=me; gSpecO=mix(.35,1.,smoothstep(.1,.6,vA)); totalEmissiveRadiance+=em;`;
 const white = (n = 1) => { const t = new T.DataArrayTexture(new Uint8Array(4 * n).fill(128), 1, 1, n); t.needsUpdate = true; return t; };
 // 64 biển số Gia Lai ngẫu nhiên, không trùng biển thật nào được tra cứu
@@ -33,7 +33,7 @@ export class Fleet {
   }
   begin() { for (const k in this.kinds) { const q = this.kinds[k]; if (q.lod) for (const L of q.lod) L.n = 0; } }
   // v: {x,y,z,yaw,pitch,roll,spin,brake,dirt,plate,col}. Toạ độ thế giới, vẽ theo gốc ô để không rung
-  put(k, l, v, ox, oz) { const q = this.need(k); if (!q || !q.lod) return false; const L = q.lod[Math.min(l, q.lod.length - 1)]; if (L.n >= this.cap) return false; const o = L.n++ * 4, [a, b, c] = L.at.map(t => t.array); a[o] = v.x - ox; a[o + 1] = v.y; a[o + 2] = v.z - oz; a[o + 3] = v.yaw; b[o] = v.pitch || 0; b[o + 1] = v.roll || 0; b[o + 2] = v.spin || 0; b[o + 3] = Math.min(.99, v.brake || 0) + Math.min(7, v.dirt | 0) + (v.plate | 0) * 8; c[o] = v.col[0]; c[o + 1] = v.col[1]; c[o + 2] = v.col[2]; c[o + 3] = v.col[3]; return true; }
+  put(k, l, v, ox, oz) { const q = this.need(k); if (!q || !q.lod) return false; const L = q.lod[Math.min(l, q.lod.length - 1)]; if (L.n >= this.cap) return false; const o = L.n++ * 4, [a, b, c] = L.at.map(t => t.array); a[o] = v.x - ox; a[o + 1] = v.y; a[o + 2] = v.z - oz; a[o + 3] = v.yaw; b[o] = v.pitch || 0; b[o + 1] = v.roll || 0; b[o + 2] = v.spin || 0; b[o + 3] = (v.park ? .98 : Math.min(.9, v.brake || 0)) + Math.min(7, v.dirt | 0) + (v.plate | 0) * 8; c[o] = v.col[0]; c[o + 1] = v.col[1]; c[o + 2] = v.col[2]; c[o + 3] = v.col[3]; return true; }
   end(ox, oz) { this.u.uOn.value = G.uLampOn.value; for (const k in this.kinds) { const q = this.kinds[k]; if (q.lod) for (const L of q.lod) { L.m.visible = L.n > 0; L.m.geometry.instanceCount = L.n; L.m.position.set(ox, 0, oz); if (L.n) for (const t of L.at) { t.clearUpdateRanges(); t.addUpdateRange(0, L.n * 4); t.needsUpdate = true; } } } }
   size_(k) { return this.kinds[k] && this.kinds[k].x; }
 }

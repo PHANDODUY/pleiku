@@ -2,7 +2,7 @@
 
 Cập nhật 24/12/2026, buổi tối, giờ Việt Nam.
 
-**Chơi được ở mức khám phá tự do: lái xe ga hoặc ô tô khắp bản đồ Pleiku bằng nút cảm ứng, đổi giờ, thời tiết, đi nhanh tới địa danh. Có bốn nhân vật: đi bộ, chạy, nhảy, lên xuống xe, đổi nhân vật bằng menu tròn. Chưa có người đi đường, giao thông, nhiệm vụ.**
+**Chơi được ở mức khám phá tự do: lái xe ga hoặc ô tô khắp bản đồ Pleiku bằng nút cảm ứng, đổi giờ, thời tiết, đi nhanh tới địa danh. Có bốn nhân vật: đi bộ, chạy, nhảy, lên xuống xe, đổi nhân vật bằng menu tròn. Phố có người đi bộ, người ngồi quán, xe máy chở người, ô tô chạy và đậu. Chưa có nhiệm vụ.**
 
 "Xong" nghĩa là đã chạy thật và có kết quả kiểm tra. "Một phần" là đã có trong game nhưng còn thiếu. "Chưa làm" là chưa có mã.
 
@@ -11,10 +11,10 @@ Cập nhật 24/12/2026, buổi tối, giờ Việt Nam.
 | # | Hạng mục | Trạng thái | Đã có | Còn thiếu |
 |---|---|---|---|---|
 | 1 | Dữ liệu bản đồ thật | Xong cho bản web | Bản đồ 1:1, gói `web/data/world.bin` | Gói cho Unreal |
-| 2 | Nhân vật 3D | Một phần | Bốn nhân vật có mặt, tóc, trang phục riêng, bộ xương 47 khớp, IK tay chân; đứng, đi, chạy, nhảy, lái xe máy, lái ô tô; mũ bảo hiểm | Ngồi, leo; biểu cảm; đổi trang phục, kiểu tóc; NPC |
+| 2 | Nhân vật 3D | Một phần | Bốn nhân vật có mặt, tóc, trang phục riêng, bộ xương 47 khớp, IK tay chân; đứng, đi, chạy, nhảy, lái xe máy, lái ô tô; mũ bảo hiểm | Leo; biểu cảm; đổi trang phục, kiểu tóc. Người đi đường có 8 kiểu (đi, đứng, nói chuyện, ngồi, lái xe máy, ngồi sau), chưa nói chuyện được |
 | 3 | Đồ họa thế giới | Một phần | Xem `GRAPHICS_ROADMAP.md` | Phản chiếu, nước, địa danh, đo trên điện thoại |
 | 4 | Địa danh | Chưa làm | Toạ độ 16 địa danh và 7 quán; 3 nơi cần xác minh | Mô hình từng nơi |
-| 5 | Gameplay trên điện thoại | Một phần | Menu, lái xe, đi bộ, chạy, nhảy, lên xuống xe, chuyển nhân vật (camera bay lên rồi hạ xuống), ba góc nhìn, bản đồ nhỏ, thể lực, cài đặt, đi nhanh | Giao thông, NPC, ba người bạn sinh hoạt độc lập, các chỉ số còn lại, kinh tế, điện thoại, GPS chỉ đường |
+| 5 | Gameplay trên điện thoại | Một phần | Menu, lái xe, đi bộ, chạy, nhảy, lên xuống xe, chuyển nhân vật (camera bay lên rồi hạ xuống), ba góc nhìn, bản đồ nhỏ, thể lực, cài đặt, đi nhanh, giao thông, người đi đường, chỉnh mật độ | Ba người bạn sinh hoạt độc lập, các chỉ số còn lại, kinh tế, điện thoại, GPS chỉ đường |
 | 6 | Cốt truyện, 6 nhiệm vụ, lưu và tải | Chưa làm | | Tất cả |
 | 7 | Bản Unreal 5 | Chưa làm | | Người dùng đã chọn làm tiếp bằng three.js |
 | 8 | Kiểm thử, phát hành | Một phần | Khởi động, thiếu tài nguyên, dựng hình từng tài nguyên, vật lý xe, chơi thử bằng chạm giả lập | Kiểm thử trên điện thoại, xuất bản |
@@ -27,7 +27,9 @@ Cập nhật 24/12/2026, buổi tối, giờ Việt Nam.
 | Đường | 2.984 km, 25.991 đoạn, 20.104 nút |
 | Nhà | 142.182 căn, đúng vị trí và nền nhà theo Overture và OpenStreetMap |
 | Vùng chơi | 18,7 × 26,6 km, tỷ lệ 1:1 |
-| Loài cây | 23 (10 từ bản quét, 13 tự dựng với lá quét thật) |
+| Loài cây | 25 (10 từ bản quét, 15 tự dựng với lá quét thật) |
+| Ô tô chạy phố | 8 dáng nguyên bản, mỗi mẫu một thân riêng |
+| Người đi đường | 8 kiểu người lớn, áo quần đổi màu theo từng người |
 | Đạo cụ | 113 từ bản quét, 16 tự dựng kiểu Việt Nam |
 | Vật liệu mặt phẳng | 42 |
 | Mẫu mặt tiền | 23 |
@@ -45,6 +47,27 @@ Cập nhật 24/12/2026, buổi tối, giờ Việt Nam.
 | Ảnh trước và sau | Xong | `docs/so_sanh/v2_truoc`, `docs/so_sanh/v2_sau`, cùng camera, giờ, độ phân giải |
 | Trang xem tài nguyên | Xong | `web/asset-viewer.html` |
 | Báo cáo, giấy phép | Xong | `RESOURCE_REPORT.md`, `ASSET_LICENSES.md`, `ASSET_CREDITS.md` |
+
+## Lượt 2: đạt mức ảnh mẫu người dùng gửi
+
+Người dùng gửi ảnh một game lái xe và yêu cầu "ít nhất phải được như này chứ". Số đo trên ảnh mẫu và trên cảnh phố Hùng Vương của mình, cùng một công cụ đo:
+
+| | Sáng trung bình (0 đến 255) | Bão hòa màu |
+|---|---|---|
+| Ảnh mẫu | 124 | 0,14 |
+| Bản trước | 70 đến 75 | 0,30 |
+| Bản này, nhiều mây 8:30 | 111 | 0,14 |
+| Bản này, trưa nắng | 122 | 0,16 |
+
+| Việc | Trạng thái | Bằng chứng |
+|---|---|---|
+| Phơi sáng, cân bằng trắng, lá cây | Xong | `docs/so_sanh/luot2/` |
+| Cây phố: bàng Đài Loan, cây tán dù; dựng lại tán 5 loài | Xong | `tools/plants_gen.py` |
+| Mặt đường nhựa, tường trát, kệ hàng | Xong | |
+| 8 ô tô chạy phố, xe máy có người lái, xe đậu | Xong | `node tests/traffic.cjs`: không vượt đèn đỏ, chồng xe dưới 0,2%, kẹt dưới 1% |
+| Người đi bộ, đứng, ngồi quán | Xong | |
+| Đồng hồ tròn, tên khu, bản đồ nhỏ nền tối | Xong | `node tests/play.cjs` |
+| Tự hạ mức đồ họa khi máy chạy dưới 24 hình/giây | Có mã, chưa thử được trên máy thật | `main.js`, `stats()` |
 
 ## Phương tiện, bước 1
 

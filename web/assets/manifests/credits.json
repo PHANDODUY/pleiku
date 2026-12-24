@@ -1151,6 +1151,54 @@
 "license": "CC0 1.0",
 "url": "https://github.com/makehumancommunity/makehuman"
 },
+"characters/npc_bac_trai": {
+"title": "Thân từ MakeHuman; mặt, da, tóc, quần áo, phụ kiện dựng cho dự án",
+"author": "MakeHuman Community",
+"license": "CC0 1.0",
+"url": "https://github.com/makehumancommunity/makehuman"
+},
+"characters/npc_co_hang": {
+"title": "Thân từ MakeHuman; mặt, da, tóc, quần áo, phụ kiện dựng cho dự án",
+"author": "MakeHuman Community",
+"license": "CC0 1.0",
+"url": "https://github.com/makehumancommunity/makehuman"
+},
+"characters/npc_nam_somi": {
+"title": "Thân từ MakeHuman; mặt, da, tóc, quần áo, phụ kiện dựng cho dự án",
+"author": "MakeHuman Community",
+"license": "CC0 1.0",
+"url": "https://github.com/makehumancommunity/makehuman"
+},
+"characters/npc_nam_tre": {
+"title": "Thân từ MakeHuman; mặt, da, tóc, quần áo, phụ kiện dựng cho dự án",
+"author": "MakeHuman Community",
+"license": "CC0 1.0",
+"url": "https://github.com/makehumancommunity/makehuman"
+},
+"characters/npc_nu_nang": {
+"title": "Thân từ MakeHuman; mặt, da, tóc, quần áo, phụ kiện dựng cho dự án",
+"author": "MakeHuman Community",
+"license": "CC0 1.0",
+"url": "https://github.com/makehumancommunity/makehuman"
+},
+"characters/npc_nu_tre": {
+"title": "Thân từ MakeHuman; mặt, da, tóc, quần áo, phụ kiện dựng cho dự án",
+"author": "MakeHuman Community",
+"license": "CC0 1.0",
+"url": "https://github.com/makehumancommunity/makehuman"
+},
+"characters/npc_nu_vp": {
+"title": "Thân từ MakeHuman; mặt, da, tóc, quần áo, phụ kiện dựng cho dự án",
+"author": "MakeHuman Community",
+"license": "CC0 1.0",
+"url": "https://github.com/makehumancommunity/makehuman"
+},
+"characters/npc_tai_xe": {
+"title": "Thân từ MakeHuman; mặt, da, tóc, quần áo, phụ kiện dựng cho dự án",
+"author": "MakeHuman Community",
+"license": "CC0 1.0",
+"url": "https://github.com/makehumancommunity/makehuman"
+},
 "characters/rom": {
 "title": "Thân từ MakeHuman; mặt, da, tóc, quần áo, phụ kiện dựng cho dự án",
 "author": "MakeHuman Community",
@@ -1266,6 +1314,54 @@
 "url": ""
 },
 "vehicles/motorcycles/xe_ga_160": {
+"title": "Tự dựng cho dự án",
+"author": "Dự án Pleiku – Phố Núi Stories",
+"license": "Thuộc dự án",
+"url": ""
+},
+"vehicles/traffic/hatch_a": {
+"title": "Tự dựng cho dự án",
+"author": "Dự án Pleiku – Phố Núi Stories",
+"license": "Thuộc dự án",
+"url": ""
+},
+"vehicles/traffic/mpv": {
+"title": "Tự dựng cho dự án",
+"author": "Dự án Pleiku – Phố Núi Stories",
+"license": "Thuộc dự án",
+"url": ""
+},
+"vehicles/traffic/pickup": {
+"title": "Tự dựng cho dự án",
+"author": "Dự án Pleiku – Phố Núi Stories",
+"license": "Thuộc dự án",
+"url": ""
+},
+"vehicles/traffic/sedan_b": {
+"title": "Tự dựng cho dự án",
+"author": "Dự án Pleiku – Phố Núi Stories",
+"license": "Thuộc dự án",
+"url": ""
+},
+"vehicles/traffic/sedan_d": {
+"title": "Tự dựng cho dự án",
+"author": "Dự án Pleiku – Phố Núi Stories",
+"license": "Thuộc dự án",
+"url": ""
+},
+"vehicles/traffic/suv": {
+"title": "Tự dựng cho dự án",
+"author": "Dự án Pleiku – Phố Núi Stories",
+"license": "Thuộc dự án",
+"url": ""
+},
+"vehicles/traffic/truck": {
+"title": "Tự dựng cho dự án",
+"author": "Dự án Pleiku – Phố Núi Stories",
+"license": "Thuộc dự án",
+"url": ""
+},
+"vehicles/traffic/van16": {
 "title": "Tự dựng cho dự án",
 "author": "Dự án Pleiku – Phố Núi Stories",
 "license": "Thuộc dự án",

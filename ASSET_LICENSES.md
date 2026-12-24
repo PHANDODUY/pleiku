@@ -8,7 +8,7 @@ Tổng cộng 243 tài nguyên.
 
 | Tên | Tác giả | Trang gốc | Giấy phép | Ngày tải | Cỡ ảnh | Dung lượng gốc | Dùng ở |
 |---|---|---|---|---|---|---|---|
-| MakeHuman – phần dữ liệu (base mesh, targets, rig) | MakeHuman Community | [makehuman](https://github.com/makehumancommunity/makehuman) | CC0 1.0 | 2026-12-24 |  | 134.1 MB | duccong, duyno, rom, tienno |
+| MakeHuman – phần dữ liệu (base mesh, targets, rig) | MakeHuman Community | [makehuman](https://github.com/makehumancommunity/makehuman) | CC0 1.0 | 2026-12-24 |  | 134.1 MB | duccong, duyno, npc_bac_trai, npc_co_hang, npc_nam_somi, npc_nam_tre … |
 | Barrel_01 | Jorge Camacho | [Barrel_01](https://polyhaven.com/a/Barrel_01) | CC0 1.0 | 2026-12-24 | 1k | 693 KB | thung_phuy_1 |
 | Camera 01 | Rajil Jose Macatangay | [Camera_01](https://polyhaven.com/a/Camera_01) | CC0 1.0 | 2026-12-24 | 1k | 2.4 MB | chưa dùng |
 | Coffee Cart 01 | Joe Seabuhr | [CoffeeCart_01](https://polyhaven.com/a/CoffeeCart_01) | CC0 1.0 | 2026-12-24 | 1k | 1.8 MB | xe_ca_phe |
@@ -269,7 +269,7 @@ Tổng cộng 243 tài nguyên.
 
 ## Tự dựng cho dự án
 
-Không lấy từ nguồn ngoài: ban_inox, bien_cam_dau, binh_nuoc, du, ghe_dau, lamp, lamp2, pole, poleT, signal, thung_rac_xanh, thung_xop, xe_banh_mi, xe_dap, xe_ga, xe_so, suv_c, xe_ga_160; toàn bộ nhà phố và 23 mẫu mặt tiền (`web/js/world/kit.js`, `facade.js`, `houses.js`). Riêng cột trạng thái và tên trong game: `web/js/world/vnlist.js`.
+Không lấy từ nguồn ngoài: ban_inox, bien_cam_dau, binh_nuoc, du, ghe_dau, lamp, lamp2, pole, poleT, signal, thung_rac_xanh, thung_xop, xe_banh_mi, xe_dap, xe_ga, xe_so, suv_c, xe_ga_160, hatch_a, mpv, pickup, sedan_b, sedan_d, suv, truck, van16; toàn bộ nhà phố và 23 mẫu mặt tiền (`web/js/world/kit.js`, `facade.js`, `houses.js`). Riêng cột trạng thái và tên trong game: `web/js/world/vnlist.js`.
 
 ## Thư viện mã
 

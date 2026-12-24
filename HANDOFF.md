@@ -5,9 +5,10 @@ Cập nhật 24/12/2026, buổi tối, giờ Việt Nam. Đọc sau `CLAUDE.md`.
 ## 1. Đang ở đâu
 
 - Repo `PHANDODUY/pleiku` (công khai), nhánh `claude/pho-nui-stories`. Engine: three.js r170, WebGL2; người dùng đã chốt giữ engine này.
-- `web/index.html` là game: menu, khám phá tự do bằng xe ga hoặc SUV, nút cảm ứng, bản đồ nhỏ, cài đặt. Có bốn nhân vật, đi bộ, lên xuống xe, đổi nhân vật. **Chưa có** người đi đường, giao thông, nhiệm vụ; các mục chưa làm trong menu ghi "Đang làm".
+- `web/index.html` là game: menu, khám phá tự do bằng xe ga hoặc SUV, nút cảm ứng, bản đồ nhỏ, cài đặt. Có bốn nhân vật, đi bộ, lên xuống xe, đổi nhân vật; phố có người đi bộ, giao thông, xe đậu. **Chưa có** nhiệm vụ; các mục chưa làm trong menu ghi "Đang làm".
 - Người dùng có một trang chơi riêng trên claude.ai tên "Pleiku – Phố Núi Stories" (tìm bằng `list_artifacts`). Cập nhật: `node tools/release.mjs` rồi đăng các tệp đổi trong `tools/cache/release`; mã băm lần đăng trước ở `tools/cache/published.json`. Trang này chỉ chủ nhân mở được đầy đủ: khách mở bằng liên kết công khai không tải được tệp nhị phân.
 - `web/index.html?dev` là trang thử cho các bài kiểm tra hình ảnh, không có giao diện.
+- Lượt 2 đồ họa đã xong: người dùng gửi ảnh mẫu và yêu cầu "ít nhất phải được như này". Mốc đo của ảnh mẫu ghi ở `CLAUDE.md` mục 5, tin 17. Mỗi lần sửa ánh sáng phải đo lại theo mốc đó.
 - Lượt 1 của GRAPHICS OVERHAUL V2 đã xong; bảng từng phase ở `GRAPHICS_ROADMAP.md`.
 - Đang làm: phương tiện bước 1, hai xe mẫu lái được (`VEHICLE_ROADMAP.md`, mục 5 bên dưới).
 
@@ -33,6 +34,8 @@ Rồi vào `http://localhost:8080/` (thế giới) hoặc `http://localhost:8080
 | Tấm vỏ xe bị lật mặt | `node tools/vehicles/check.mjs suv_c` |
 | Vật lý xe | `node tests/physics.mjs` |
 | Chơi thử bằng chạm, chụp ảnh | `node tests/play.cjs --veh=suv_c --steps=menu,lai,nhat,dem,mua,bo` |
+| Giao thông: vượt đèn đỏ, chồng xe, kẹt | `node tests/traffic.cjs --sec=60` |
+| Giữ một trang thử mở sẵn để chỉnh hình nhanh (2 giây mỗi lần tải lại) | `node tests/live.cjs --port=7001 &`, cách dùng ghi đầu tệp |
 | Soi dáng đi, dáng chạy | `node tests/gait.cjs --v=1.5 --out=a.jpg` |
 
 Container không có GPU, mỗi ảnh mất 8 đến 35 giây. **Không có con số FPS nào** cho tới khi đo trên máy thật.
@@ -55,7 +58,9 @@ Ba nơi cần người dùng xác minh vị trí: **Núi Đá**, **Đồi Thông
 - Mỗi tệp game nạp phải nằm trong `web/assets/manifests/assets.json`; chạy `python3 tools/generate_manifest.py` sau mọi thay đổi trong `web/assets`.
 - Tài nguyên hỏng thì bỏ phần đó, game vẫn khởi động (`View.guard`, `Assets.fail`).
 - `WebGL3DRenderTarget` của r170 bỏ qua thiết lập lọc truyền vào; phải đặt trên `.texture`.
-- Alpha của ảnh HDR là tỷ lệ ánh sáng gián tiếp, không dùng việc khác.
+- Alpha của ảnh HDR: dưới 0,8 là tỷ lệ ánh sáng gián tiếp nhân 0,8; từ 0,8 trở lên là lá cây, cỏ (AO chỉ áp nhẹ). Đổi quy ước này phải sửa cả `shader.js` và `post.js`.
+- Mảng ảnh lá có 126 lớp, tối đa 128 vì mã lớp nằm trong một byte (`_AUX`). Thêm loài cây có lá riêng nữa phải bỏ bớt lớp.
+- Nén `surface` cỡ 1K tốn khoảng 9 GB bộ nhớ khi chạy song song; đừng mở trình duyệt cùng lúc.
 - Mức chi tiết của lưới luôn sinh từ mức trước để khi chuyển mức không giật hình.
 - `tools/cache/` là vùng tạm. Mất thì chạy `bash tools/setup.sh`, rồi `python tools/download_assets.py` theo `tools/lock.json`.
 - Tệp nào quá 45 MB thì công cụ báo; GitHub chặn từ 100 MB.
@@ -72,10 +77,10 @@ Yêu cầu: hoàn thiện một xe ga cỡ Air Blade và một SUV cỡ CR-V, l�
 
 ## 6. Bước tiếp theo
 
-1. Nghe người dùng thử trên điện thoại: số khung hình (Cài đặt → Hiện thông số máy), cảm giác nút, âm thanh; chỉnh theo đó trước khi thêm nội dung nặng.
-2. Đường phố có người: người đi bộ và giao thông xe máy là chính (bộ xương đã sẵn cho vẽ hàng loạt); ba người bạn sinh hoạt độc lập.
-3. Quảng trường Đại Đoàn Kết (phase 11), rồi phản chiếu và nước cho Biển Hồ (phase 8, 9).
-4. 10 xe ưu tiên còn lại; GPS chỉ đường; nhiệm vụ 1.
+1. Nghe người dùng thử trên điện thoại: số khung hình (Cài đặt → Hiện thông số máy), cảm giác nút, âm thanh.
+2. Quảng trường Đại Đoàn Kết (phase 11), rồi phản chiếu mặt đường ướt và nước cho Biển Hồ (phase 8, 9).
+3. Ba người bạn sinh hoạt độc lập; GPS chỉ đường; nhiệm vụ 1.
+4. 10 xe ưu tiên còn lại ở mức lái được. Tám ô tô chạy phố chỉ nhìn từ ngoài, chưa có nội thất, không tính là xe hoàn thiện.
 
 ## 7. Những thứ người dùng chưa xác nhận
 

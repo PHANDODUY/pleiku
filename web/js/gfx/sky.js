@@ -34,7 +34,7 @@ export class Env {
   constructor(scene, renderer, noise) {
     Object.assign(this, { scene, r: renderer, hour: START_HOUR, day: 1, rate: 1 / 60, auto: true, kind: 'nang_nhe', left: 240, flash: 0, nextBolt: 6, onThunder: null, elev: 8, night: 0, exposure: 1, frame: 0, envAge: 1e9 });
     this.w = { cloud: .4, haze: 1, mist: 0, rain: 0, wind: .7, sun: 1, wet: 0, bow: 0, season: 0, hot: 0, storm: 0 };
-    this.look = { key: .80, pow: .62, amb: 1.45, sat: .5, wb: .56 };   // key: mức sáng, pow: mắt thích nghi, amb: ánh sáng trời, sat: độ màu của ánh sáng trời, wb: cân bằng trắng
+    this.look = { key: .88, pow: .62, amb: 1.45, sat: .5, wb: .50 };   // key: mức sáng, pow: mắt thích nghi, amb: ánh sáng trời, sat: độ màu của ánh sáng trời, wb: cân bằng trắng
     this.sd = new T.Vector3(); this.moon = new T.Vector3(); this.key = new T.Vector3(); this.off = new T.Vector2(); this.sunC = [1, 1, 1]; this.atm = new Atmos(2);
     this.half = new Uint16Array(SKY_W * SKY_H * 2 * 4); const lt = this.lut = new T.DataTexture(this.half, SKY_W, SKY_H * 2, T.RGBAFormat, T.HalfFloatType); lt.minFilter = lt.magFilter = T.LinearFilter; G.uSkyLut.value = lt; noise.wrapS = noise.wrapT = T.RepeatWrapping; G.uCloudW.value = noise;
     this.clouds = new Clouds(renderer, noise);
@@ -103,7 +103,7 @@ if(d.y<0.) c=mix(c,uGroundL,uEnv>.5?smoothstep(.02,-.10,d.y):smoothstep(0.,-.05,
     G.uMist.value.set(mist * .0052 + w.rain * .0006, .034 - .016 * w.mist, this.fogY ?? 60, .62); G.uMistC.value.set(...mixE.map(v => v / Math.PI * .92));
     // Phơi sáng cơ sở như máy đo sáng: trung bình có trọng số của mặt đất, tường và bầu trời, đưa về mức xám trung bình.
     // Số mũ dưới 1 để trưa vẫn sáng hơn chiều, như mắt người thích nghi một phần. Trưa khoảng 1,19; 16:45 khoảng 1,85.
-    const lE = lum(mixE), lS = lum(sun), Eh = lE + lum(direct), avg = .45 * .17 * Eh / Math.PI + .20 * .40 * (lE * .7 + lS * .5 * Math.sqrt(Math.max(0, 1 - sy * sy))) / Math.PI + .35 * lE / Math.PI + (useMoon ? lum(moonE) * .03 : 0) + .0006; this.exposure = clamp(K0.key / Math.pow(avg, K0.pow), .5, 16) * (1 + w.hot * .06);
+    const lE = lum(mixE), lS = lum(sun), Eh = lE + lum(direct), avg = .45 * .17 * Eh / Math.PI + .20 * .40 * (lE * .7 + lS * .5 * Math.sqrt(Math.max(0, 1 - sy * sy))) / Math.PI + .35 * lE / Math.PI + (useMoon ? lum(moonE) * .03 : 0) + .0006; const day1 = smooth(-4, 8, el); this.exposure = clamp(K0.key * lerp(.40, 1, day1) * (1 - .20 * w.rain) * (1 + .14 * smooth(20, 50, el)) / Math.pow(avg, K0.pow), .5, lerp(9, 16, day1)) * (1 + w.hot * .06);   // đêm giữ tối, trưa sáng thêm một chút
     // cân bằng trắng một phần theo màu ánh sáng trời, như máy ảnh để tự động: bóng râm bớt xanh, nắng chiều vẫn ấm
     { const A = mixE.map(v => v / Math.max(1e-6, lE)), K = lS > 1e-4 ? sun.map(v => v / lS) : [1, 1, 1], g = [0, 1, 2].map(i => Math.pow(Math.max(.05, A[i]), -K0.wb * day) * Math.pow(Math.max(.05, K[i]), -.10 * day)), l = lum(g); this.wb = g.map(v => v / l); }
     G.uWind.value = w.wind; G.uWet.value = w.wet; G.uRain.value = w.rain; G.uNight.value = night; G.uHour.value = this.hour; G.uSeason.value = w.season; G.uCloudP.value.set(this.off.x, this.off.y, cov, (1 - grey) * smooth(-1, 6, el)); this.off.x += dt * 26 * w.wind; this.off.y += dt * 11 * w.wind;

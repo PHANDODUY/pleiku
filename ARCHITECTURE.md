@@ -14,7 +14,8 @@ Poly Haven, ambientCG ─► tools/download_assets.py ─► tools/cache/raw/
   cỏ ──────► herbs.py ─► pack_herbs.py ─┤                                           ├─► web/assets/
   đạo cụ ──► build_props.mjs ───────────┤                                           │
   lớp dán ─► build_decals.py ───────────┴─► compress_textures.py (KTX2) ────────────┘
-Tự dựng: build_vn.mjs (đồ vật Việt Nam), bake_facades.cjs (ảnh mặt tiền), vehicles/build.mjs (xe)
+Tự dựng: build_vn.mjs (đồ vật Việt Nam), bake_facades.cjs (ảnh mặt tiền), vehicles/build.mjs (xe lái được),
+         traffic/build.mjs (ô tô chạy phố), characters/build.py, npc.py (người)
 Cuối cùng: generate_manifest.py ─► web/assets/manifests/assets.json (game chỉ nạp tệp có trong danh mục này)
 ```
 
@@ -28,7 +29,7 @@ Cuối cùng: generate_manifest.py ─► web/assets/manifests/assets.json (game
 | `tools/` | Tải, kiểm tra, tối ưu, đóng gói tài nguyên; `tools/vehicles/` dựng xe |
 | `web/index.html`, `web/js/main.js`, `web/css/game.css` | Game: tải, menu, vòng lặp chơi |
 | `web/js/dev.js` | Trang thử hình ảnh, mở bằng `index.html?dev` |
-| `web/js/core/`, `web/js/game/`, `web/js/ui/` | Nhập lệnh (phím, chạm, tay cầm), camera, HUD, bản đồ nhỏ, menu |
+| `web/js/core/`, `web/js/game/`, `web/js/ui/` | Nhập lệnh (phím, chạm, tay cầm), camera, đi bộ, giao thông, HUD, bản đồ nhỏ, menu |
 | `web/asset-viewer.html`, `web/js/viewer.js` | Trang xem tài nguyên, vẽ bằng đúng bộ dựng hình trong game |
 | `web/js/gfx/` | Lõi đồ họa HDR |
 | `web/js/assets/` | Nạp GLB, KTX2; đếm tham chiếu; bản thay thế khi tệp lỗi |
@@ -55,7 +56,7 @@ Cuối cùng: generate_manifest.py ─► web/assets/manifests/assets.json (game
 | `post.js` | AO (GTAO), bóng tiếp xúc, tia nắng, TAA, bloom, phơi sáng tự động, AgX, khử răng cưa, làm nét |
 | `quality.js` | Năm mức đồ họa, mỗi mức là thiết lập thật |
 
-Kênh alpha của ảnh HDR lưu tỷ lệ ánh sáng gián tiếp, nên AO chỉ làm tối phần đó. Trình duyệt không có ray tracing phần cứng và game không tự nhận là có.
+Kênh alpha của ảnh HDR lưu tỷ lệ ánh sáng gián tiếp (nhân 0,8; từ 0,8 trở lên là lá cây), nên AO chỉ làm tối phần đó. Các số chỉnh ánh sáng nằm ở `look` trong `sky.js`. Trình duyệt không có ray tracing phần cứng và game không tự nhận là có.
 
 ## Thế giới `web/js/world/`
 
@@ -63,7 +64,7 @@ Kênh alpha của ảnh HDR lưu tỷ lệ ánh sáng gián tiếp, nên AO ch�
 |---|---|---|
 | Nạp ô | `stream.js`, `worker.js`, `gen.js` | Ô 256 m; ô con 64 m dựng chi tiết khi lại gần (bán kính theo thiết lập `geo`, 34 đến 130 m) |
 | Nhà | `houses.js`, `kit.js`, `facade.js`, `materials.js` | 15 mẫu tầng trệt và 8 mẫu tầng trên. Gần thì là hình khối thật, xa thì dùng ảnh chụp từ chính mẫu đó |
-| Cây | `plants.js`, `plantlist.js` | 23 loài, ba mức lưới và ảnh nhìn xa 8 hướng, chuyển mức bằng tan dần |
+| Cây | `plants.js`, `plantlist.js` | 25 loài, ba mức lưới và ảnh nhìn xa 8 hướng, chuyển mức bằng tan dần |
 | Cỏ | `grass.js`, `ground.js`, `herblist.js` | Thẻ cong dùng ảnh cỏ quét, vẽ theo lô; loại đất quyết định loài và mật độ |
 | Mặt đất | `terrain.js` | Ba lớp vật liệu mỗi loại đất, đá chiếu ba mặt trên sườn dốc, viền đất ven đường |
 | Đạo cụ | `batch.js`, `proplist.js`, `vnlist.js` | Ba nhóm BatchedMesh: phố, thiên nhiên, đồ Việt Nam |
@@ -86,6 +87,17 @@ Mẫu xe dựng bằng mã trong `tools/vehicles/<mẫu>.mjs`, đóng gói bằn
 - Biến dạng theo xương tự viết (`skin.js`): ma trận xương nằm trong ảnh dữ liệu, mỗi người một hàng, nên sau này vẽ đám đông bằng instancing được.
 - Mọi khớp ở tư thế gốc trùng trục thế giới. `actor.js` có IK hai đoạn; `poses.js` chứa các tư thế.
 - Thuộc tính `_VM`: mã vật liệu, độ che khuất, độ nhăn, độ dày tóc (để ép tóc khi đội mũ).
+
+## Phố có người và xe
+
+| Phần | Tệp | Cách làm |
+|---|---|---|
+| Ô tô chạy phố | `tools/traffic/body.mjs`, `paint.mjs`, `specs.mjs` | Thân xe sinh từ đường dáng riêng của từng mẫu, ba mức lưới; cửa, đèn, ca-lăng, mâm bánh vẽ bằng SVG theo mét rồi nén thành mảng ảnh |
+| Vẽ xe | `web/js/vehicles/fleet.js` | Mỗi mẫu, mỗi mức một lệnh vẽ. Từng chiếc có màu sơn, biển số, bụi, đèn phanh, góc quay bánh |
+| Người đi đường | `tools/characters/npc.py`, `web/js/actors/crowd.js` | Mọi khung chuyển động tính sẵn vào ảnh xương khi nạp, mỗi khung một hàng; vẽ hàng loạt, CPU gần như không làm gì |
+| Giao thông | `web/js/game/traffic.js` | Xe chạy theo mạng đường thật, bên phải, giữ khoảng cách, dừng đèn đỏ, nhường nhau trong giao lộ. Xe đậu và người đứng có vị trí cố định theo bản đồ. Số lượng theo mức đồ họa (`COUNT`) và cài đặt mật độ |
+
+`Ground.movers()` và `Walker.push()` lấy vòng va chạm từ `Traffic.circles()`.
 
 ## Dữ liệu thế giới
 

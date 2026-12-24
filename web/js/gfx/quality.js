@@ -12,13 +12,18 @@ const KEY = 'plk.gfx.v1';
 // Số tầng bóng, độ phân giải mỗi tầng, số mẫu lọc
 export const SHADOW = [null, { n: 2, size: 1024, taps: 4, hw: 1 }, { n: 2, size: 1536, taps: 9, hw: 1 }, { n: 3, size: 2048, taps: 9, hw: 1 }, { n: 4, size: 2048, taps: 12, hw: 1, noise: 1 }, { n: 4, size: 4096, taps: 18, hw: 0, noise: 1 }];
 
+const ios = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+// iPhone Pro đời mới (màn hình rộng từ 402 điểm) đủ sức dựng hình nét hơn
+const fine = () => { try { return ios() && devicePixelRatio >= 3 && Math.min(screen.width, screen.height) >= 402; } catch { return false; } };
+export const LADDER = ['low', 'medium', 'high', 'vhigh', 'ultra'];
 export function guess() {
   try {
     const t = matchMedia('(pointer: coarse)').matches, mem = navigator.deviceMemory || 4, cpu = navigator.hardwareConcurrency || 4, big = Math.min(screen.width, screen.height) > 700;
     if (!t) return cpu >= 8 && mem >= 8 ? 'vhigh' : 'high';
+    if (ios()) return devicePixelRatio >= 3 && Math.min(screen.width, screen.height) >= 390 || big ? 'high' : 'medium';   // iPhone 12 trở lên; máy không kham nổi thì game tự hạ mức
     return cpu <= 4 && mem <= 3 ? 'low' : big || cpu >= 8 && mem >= 6 ? 'high' : 'medium';
   } catch { return 'medium'; }
 }
-export function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && PRESETS[s.preset]) return { ...PRESETS[s.preset], ...EXTRA, ...s }; } catch { /* chưa lưu hoặc trình duyệt chặn */ } return make(guess()); }
-export function make(p) { return { ...PRESETS[p], ...EXTRA, preset: p }; }
+export function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && PRESETS[s.preset]) return { ...PRESETS[s.preset], ...EXTRA, ...s, own: 1 }; } catch { /* chưa lưu hoặc trình duyệt chặn */ } return make(guess()); }
+export function make(p) { const q = { ...PRESETS[p], ...EXTRA, preset: p }; if (p === 'high' && fine()) q.dprMax = 2; return q; }
 export function save(q) { try { localStorage.setItem(KEY, JSON.stringify(q)); } catch { /* chế độ riêng tư */ } }

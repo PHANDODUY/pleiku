@@ -54,7 +54,8 @@ export function room(B, f, s0, s1, h0, h1, q, deep, col, lit = 1) {
   if (lit) for (let i = 0; i < 2; i++) box(B, f, (s0 + s1) / 2 - .6, (s0 + s1) / 2 + .6, h1 - .06, h1 - .02, q - deep * (.3 + i * .4) - .03, q - deep * (.3 + i * .4) + .03, 0xffffff, K.TUBE, 'FLRD');
 }
 // Kệ hàng trong tiệm: các hộp màu xếp hàng
-export function shelves(B, f, s0, s1, h0, q, n, seed, H = 1.9) { const w = s1 - s0; for (let r = 0; r < n; r++) { const y = h0 + .12 + r * H / n; box(B, f, s0, s1, y - .03, y, q - .32, q, 0xc9c5ba, K.PLAIN, 'FT', .6); let x = s0 + .03, i = 0; while (x < s1 - .12) { const a = .10 + hash(seed, r, i) * .16, b = .14 + hash(seed, r, i + 50) * (H / n - .2); box(B, f, x, Math.min(s1, x + a), y, y + b, q - .26, q - .04, pick([0xb8362c, 0xe2b33a, 0x2f6fae, 0xe9e6dc, 0x3f8a4e, 0xd9762c, 0x7a3f8f, 0x24303c], hash(seed, r, i + 9)), K.PLAIN, 'FLRT', .75); x += a + .015; i++; } } }
+// kệ hàng: mỗi tầng là một tấm ván và hai lớp hàng hóa vẽ sẵn (chai, lon, hộp, gói), lớp sau lệch và tối hơn nên nhìn có chiều sâu
+export function shelves(B, f, s0, s1, h0, q, n, seed, H = 1.9) { const w = s1 - s0, e = H / n, sd = f.seed; for (let r = 0; r < n; r++) { const y = h0 + .12 + r * e, h = Math.min(.40, e - .045), x = hash(seed, r) * 4; box(B, f, s0, s1, y - .025, y, q - .34, q, 0xcfcac0, K.PLAIN, 'FT', .6); f.seed = hash(seed, r, 7) * 4 | 0; rect(B, f, [s0, y, q - .05], [w, 0, 0], [0, h, 0], [x, 0, w, 1], 0xffffff, K.GOODS, .92); f.seed = hash(seed, r, 8) * 4 | 0; rect(B, f, [s0, y, q - .19], [w, 0, 0], [0, h, 0], [x + 1.7, 0, w, 1], 0x8a8a8a, K.GOODS, .55); } f.seed = sd; box(B, f, s0, s1, h0 + .1, h0 + H + .08, q - .36, q - .34, 0x9a958a, K.PLAIN, 'F', .42); for (const s of [s0, s1 - .03]) box(B, f, s, s + .03, h0, h0 + H + .1, q - .34, q, 0xbfbab0, K.PLAIN, 'FLR', .7); }
 
 // Cửa cuốn. open: phần mở từ dưới lên 0..1
 export function shutter(B, f, s0, s1, h0, h1, q, open, col, wallc) {

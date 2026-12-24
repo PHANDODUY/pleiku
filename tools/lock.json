@@ -1365,6 +1365,14 @@
   "used_by": [
    "characters/duccong",
    "characters/duyno",
+   "characters/npc_bac_trai",
+   "characters/npc_co_hang",
+   "characters/npc_nam_somi",
+   "characters/npc_nam_tre",
+   "characters/npc_nu_nang",
+   "characters/npc_nu_tre",
+   "characters/npc_nu_vp",
+   "characters/npc_tai_xe",
    "characters/rom",
    "characters/tienno"
   ]

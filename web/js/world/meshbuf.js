@@ -2,7 +2,7 @@
 import { K } from './atlas.js';
 
 // chất liệu có lỗ thủng phải vẽ riêng để không làm chậm phần còn lại
-const CUT = []; CUT[K.RAIL] = CUT[K.LATTICE] = CUT[K.FENCE] = CUT[K.FOLIAGE] = CUT[K.PANE] = CUT[K.FRAIL] = 1;
+const CUT = []; CUT[K.RAIL] = CUT[K.LATTICE] = CUT[K.FENCE] = CUT[K.FOLIAGE] = CUT[K.PANE] = CUT[K.FRAIL] = CUT[K.GOODS] = 1;
 
 export class Buf {
   constructor(cap = 8192) { this.alloc(cap); this.nv = this.ni = 0; this.idx = new Uint32Array(cap * 2); this.ix2 = []; this.cut = 0; this.hc = [0, 0, 0, 0]; }

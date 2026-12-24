@@ -29,6 +29,8 @@ Lệnh thứ hai tải lại đúng các tài nguyên ghi trong `tools/lock.json
 | Ảnh mặt tiền nhà cho cự ly xa | `node bake_facades.cjs` → `compress_textures.py facade` |
 | Xe | `node vehicles/check.mjs <mẫu>` → `node vehicles/build.mjs <mẫu>` |
 | Nhân vật | `characters/build.py <mã>` → `node characters/pack.mjs <mã>` → `compress_textures.py skin`. Cần `cache/raw/makehuman` (thư mục `data` trong kho makehumancommunity/makehuman) |
+| Ô tô chạy phố | `node traffic/build.mjs [mã] [--mesh] [--art]` → `compress_textures.py cars` |
+| Người đi đường | `characters/npc.py [mã]` → `node characters/pack.mjs npc_<mã>` → `compress_textures.py npc` |
 | Danh mục xe | `vehicle_registry.py` |
 | Bản phát hành gọn | `node release.mjs` |
 

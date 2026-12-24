@@ -35,6 +35,9 @@ def one(a):
     if l.get('sat', 1) != 1: g = (c * [.2126, .7152, .0722]).sum(2, keepdims=True); c = np.clip(g + (c - g) * l['sat'], 0, 1)
     if l.get('tint'): t = lin(np.array([int(l['tint'][k:k + 2], 16) / 255 for k in (1, 3, 5)])); c = np.clip(c * t / c.mean((0, 1)), 0, 1)
     c = np.clip(c * l.get('gain', 1), 0, 1) * np.maximum(ao, .15)[..., None] ** .6; m = c.mean((0, 1))
+    if l.get('flat'):  # bỏ mảng đậm nhạt cỡ lớn để không lộ ô lặp trên tường, mặt đường rộng; mảng lớn do nhiễu trong shader tạo ra
+        from scipy.ndimage import gaussian_filter as gf
+        s = l['flat'] * SIZE; g3 = lambda a: np.dstack([gf(a[..., k], s, mode='wrap') for k in range(a.shape[2])]); c = np.clip(c / np.maximum(g3(c), 1e-3) * m, 0, 1); h = np.clip(h - gf(h, s, mode='wrap') + h.mean(), 0, 1); n = np.dstack([n[..., :2] - g3(n[..., :2]), n[..., 2:]]); m = c.mean((0, 1))
     X = np.c_[c.reshape(-1, 3), h.reshape(-1), np.ones(h.size)][::17]; k = np.linalg.lstsq(X, r2.reshape(-1)[::17], rcond=None)[0]
     A = np.dstack([srgb(c), h]); N = np.dstack([n[..., 0] * .5 + .5, n[..., 1] * .5 + .5, np.zeros_like(h)])
     for q, a in (('A', A), ('N', N)): Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8)).save(f'{OUT}/{q}{i:02d}.png', compress_level=1)

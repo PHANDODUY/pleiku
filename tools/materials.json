@@ -88,14 +88,16 @@
    "src": "ph",
    "name": "tarred_gravel",
    "m": 2.2,
-   "gain": 1.15
+   "gain": 1.15,
+   "flat": 0.06
   },
   {
    "id": "ASPHOLD",
    "src": "ph",
    "name": "asphalt_04",
    "m": 4,
-   "gain": 0.72
+   "gain": 0.72,
+   "flat": 0.05
   },
   {
    "id": "ASPHCRACK",
@@ -118,7 +120,8 @@
     0.6,
     1
    ],
-   "sat": 0.7
+   "sat": 0.7,
+   "flat": 0.05
   },
   {
    "id": "PAVEI",
@@ -154,13 +157,15 @@
    "id": "PLASTER",
    "src": "ph",
    "name": "painted_plaster_wall",
-   "m": 2
+   "m": 2,
+   "flat": 0.045
   },
   {
    "id": "PLASTER2",
    "src": "ph",
    "name": "white_plaster_02",
-   "m": 1.6
+   "m": 1.6,
+   "flat": 0.045
   },
   {
    "id": "MOSSWALL",
@@ -172,7 +177,8 @@
    "id": "CEMENT",
    "src": "ph",
    "name": "plastered_wall_03",
-   "m": 4
+   "m": 4,
+   "flat": 0.05
   },
   {
    "id": "BRICK",

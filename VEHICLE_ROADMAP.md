@@ -50,6 +50,10 @@ Chưa ghi TESTED vì mới kiểm tra tự động và trên trình duyệt gi�
 | 11 | Ford Ranger | PLANNED |
 | 12 | Toyota Vios | PLANNED |
 
+## Ô tô chạy phố và xe đậu
+
+Tám dáng xe nguyên bản cho giao thông: sedan hạng B, sedan hạng D, xe nhỏ 5 cửa, MPV 7 chỗ, SUV đô thị, bán tải ca-bin kép, xe khách 16 chỗ, xe tải nhẹ (`tools/traffic/specs.mjs`). Mỗi mẫu có thân riêng, không đổi màu một mẫu thay cho mẫu khác. Chỉ nhìn từ ngoài: chưa có nội thất, chưa mở cửa được, chưa lái được, nên **không** tính vào danh mục bên dưới.
+
 ## Xe máy và mô tô
 
 | Mã | Xe tham chiếu | Trạng thái |

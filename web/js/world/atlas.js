@@ -1,7 +1,7 @@
 // Quy ước chung giữa bộ dựng hình (Worker) và bộ vẽ texture (luồng chính).
 // Mỗi đỉnh công trình mang mã chất liệu K; chất liệu ≥ 2 được vẽ bằng công thức trong shader, không cần ảnh.
 export const K = { ATLAS: 0, SIGN: 1, TIN: 2, TILE: 3, PLASTER: 4, CEMENT: 5, WOOD: 6, METAL: 7, THATCH: 8, AWNING: 9, LAMP: 10, GLASS: 11, STONE: 12, BRICK: 13, LEAF: 14, GOLD: 15, GLAZED: 16, MARBLE: 17, RELIEF: 18, BRONZE: 19, SCREEN: 20, SIDING: 21, GRAVEL: 22, LATTICE: 23, LED: 24, CLOTH: 25, TILES: 26, FAR: 27, PAINT: 28, RAIL: 29, FENCE: 30, FOLIAGE: 31, RUBBER: 32, CHROME: 33, HEAD: 34, TAIL: 35, SIGNAL: 36, SKIN: 37, CONCRETE: 38,
-  SHUTTER: 39, ALU: 40, INOX: 41, PLAIN: 42, INWALL: 43, TUBE: 44, GRANITE: 45, PVC: 46, PANE: 47, WALLTILE: 48, BASALT: 49, ROOFOLD: 50, BAMBOO: 51, FACADE: 52, FARWALL: 53, FRAIL: 54 };
+  SHUTTER: 39, ALU: 40, INOX: 41, PLAIN: 42, INWALL: 43, TUBE: 44, GRANITE: 45, PVC: 46, PANE: 47, WALLTILE: 48, BASALT: 49, ROOFOLD: 50, BAMBOO: 51, FACADE: 52, FARWALL: 53, FRAIL: 54, GOODS: 55 };   // GOODS: hàng bày trên kệ, uv = [mét dọc kệ, 0 đáy..1 đỉnh]
 
 // Bảng mặt tiền 8 × 8 ô, mỗi ô 256 px
 export const CELL = {
