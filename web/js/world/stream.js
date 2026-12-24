@@ -1,5 +1,6 @@
 // Nạp và dỡ các ô bản đồ quanh camera (tương đương World Partition). Worker dựng hình, luồng chính chỉ đưa lên GPU.
-import { T, patch } from './shade.js';
+import { T, castShadow } from '../gfx/shader.js';
+import { wireMaterial, wireGeo } from './wires.js';
 import { toGeo } from './props.js';
 import { Gen } from './gen.js';
 import { buildLandmark, LANDMARK_LIST } from './landmarks.js';
@@ -7,7 +8,7 @@ import { buildLandmark, LANDMARK_LIST } from './landmarks.js';
 export class Stream {
   constructor(scene, W, raw, mats, road, props, trees, opt = {}) {
     Object.assign(this, { scene, W, mats, road, props, trees }); this.map = new Map(); this.wait = new Map(); this.id = 0; this.rn = opt.near || 300; this.rf = opt.far || 1200; this.dirty = true; this.last = new T.Vector3(1e9, 0, 0); this.lastN = new T.Vector3(1e9, 0, 0); this.group = new T.Group(); scene.add(this.group); this.lm = new Map();
-    this.wire = patch(new T.LineBasicMaterial({ color: 0x24272c, transparent: true, opacity: .85 }), { key: 'wire', fColor: 'diffuseColor.a*=smoothstep(260.,25.,length(vFogW-cameraPosition));' }); this.inbox = []; this.max = 3; this.ready = false;
+    this.wire = wireMaterial(); this.inbox = []; this.max = 3; this.ready = false;
     try { this.wk = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' }); this.wk.onmessage = e => { const m = e.data; if (m.ready) { this.ready = true; return; } if (m.err) console.error('Worker:', m.err); this.inbox.push(m); }; this.wk.onerror = e => { console.warn('Không chạy được Worker, dựng trên luồng chính', e.message || ''); this.fallback(); }; const c = raw.slice(); this.wk.postMessage({ init: c.buffer }, [c.buffer]); } catch (e) { this.fallback(); }
   }
   fallback() { if (this.gen) return; this.wk = null; this.gen = new Gen(this.W); this.ready = true; const w = [...this.wait.values()]; this.wait.clear(); this.max = 1; for (const q of w) this.ask(q); }
@@ -26,10 +27,10 @@ export class Stream {
   get busy() { return this.wait.size + this.inbox.length; }
   get progress() { return this.map.size; }
   put(m) {
-    const W = this.W; if (m.lm) { const g = new T.Mesh(toGeo(m.wall), this.mats); g.position.set(m.x, 0, m.z); g.castShadow = g.receiveShadow = true; g.matrixAutoUpdate = false; g.updateMatrix(); this.group.add(g); this.lm.set(m.lm, { objs: [g], props: m.props, trees: m.trees, cx: m.x, cz: m.z, solids: m.solids, lights: m.lights }); this.dirty = true; this.onLandmark && this.onLandmark(m.lm, m); return; }
-    const ox = W.x0 + (m.c % W.nx) * W.chunk, oz = W.z0 + (m.c / W.nx | 0) * W.chunk, objs = [], old = this.map.get(m.c); const add = (o, cast) => { o.position.set(ox, 0, oz); o.matrixAutoUpdate = false; o.updateMatrix(); o.castShadow = cast; o.receiveShadow = true; this.group.add(o); objs.push(o); };
+    const W = this.W; if (m.lm) { const g = new T.Mesh(toGeo(m.wall), this.mats); g.position.set(m.x, 0, m.z); castShadow(g); g.matrixAutoUpdate = false; g.updateMatrix(); this.group.add(g); this.lm.set(m.lm, { objs: [g], props: m.props, trees: m.trees, cx: m.x, cz: m.z, solids: m.solids, lights: m.lights }); this.dirty = true; this.onLandmark && this.onLandmark(m.lm, m); return; }
+    const ox = W.x0 + (m.c % W.nx) * W.chunk, oz = W.z0 + (m.c / W.nx | 0) * W.chunk, objs = [], old = this.map.get(m.c); const add = (o, cast) => { o.position.set(ox, 0, oz); o.matrixAutoUpdate = false; o.updateMatrix(); if (cast) castShadow(o); this.group.add(o); objs.push(o); };
     if (m.wall.i.length) add(new T.Mesh(toGeo(m.wall), this.mats), m.near); if (m.road.i.length) { const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(m.road.p, 3)); g.setAttribute('normal', new T.BufferAttribute(new Int8Array(m.road.p.length / 3 * 4), 4, true)); g.setAttribute('aR', new T.BufferAttribute(m.road.r, 4)); g.setAttribute('aE', new T.BufferAttribute(m.road.e, 4)); g.setIndex(new T.BufferAttribute(m.road.i, 1)); add(new T.Mesh(g, this.road), false); }
-    if (m.wires && m.wires.length) { const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(m.wires, 3)); const l = new T.LineSegments(g, this.wire); add(l, false); l.receiveShadow = false; }
+    if (m.wires && m.wires.length) { const o = new T.Mesh(wireGeo(m.wires), this.wire); o.renderOrder = 80; add(o, false); }
     this.map.set(m.c, { c: m.c, near: m.near, objs, props: m.props, trees: m.trees, cx: ox + 128, cz: oz + 128 }); if (old) this.drop(old); this.dirty = true;
   }
   drop(h) { for (const o of h.objs) { this.group.remove(o); o.geometry.dispose(); } }

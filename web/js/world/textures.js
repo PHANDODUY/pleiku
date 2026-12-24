@@ -1,5 +1,5 @@
 // Toàn bộ texture được vẽ bằng mã khi vào game: không tải ảnh nào từ ngoài.
-import { T } from './shade.js';
+import { T } from '../gfx/shader.js';
 import { hash, rng, clamp, lerp } from '../core/util.js';
 import { CELL, SIGNS, BIG } from './atlas.js';
 

@@ -1,12 +1,16 @@
-// Gộp các phần của thế giới lại: tạo renderer, vật liệu, địa hình, trời, bộ nạp ô.
-import { T, G, NEAR, FAR } from './shade.js';
+// Gộp các phần của thế giới lại: renderer, đường ống hình ảnh, vật liệu, địa hình, trời, bộ nạp ô.
+import { T, G, NEAR, FAR, setQ, Q } from '../gfx/shader.js';
+import { Env } from '../gfx/sky.js';
+import { Shadows } from '../gfx/shadows.js';
+import { Lamps } from '../gfx/lamps.js';
+import { Post } from '../gfx/post.js';
+import { SHADOW, load } from '../gfx/quality.js';
 import { fetchWorld, parseWorld } from './data.js';
 import { buildTrims, buildDrive } from './roadnet.js';
 import { buildTextures } from './textures.js';
 import { wallMaterials, roadMaterial, L } from './materials.js';
 import { Terrain } from './terrain.js';
 import { farMap } from './farmap.js';
-import { Env } from './env.js';
 import { Props } from './props.js';
 import { Trees } from './trees.js';
 import { lakes } from './water.js';
@@ -14,15 +18,24 @@ import { Stream } from './stream.js';
 
 export class View {
   constructor(cv, q) {
-    this.q = q; const r = this.r = new T.WebGLRenderer({ canvas: cv, antialias: q.aa !== false, powerPreference: 'high-performance', stencil: false }); r.toneMapping = T.ACESFilmicToneMapping; r.shadowMap.enabled = q.shadow !== false; r.shadowMap.type = T.PCFShadowMap; r.info.autoReset = true; this.scene = new T.Scene(); this.cam = new T.PerspectiveCamera(60, 1, NEAR, FAR); this.cam.rotation.order = 'YXZ'; this.dpr = 1; this.resize();
+    this.q = q = q || load(); const r = this.r = new T.WebGLRenderer({ canvas: cv, antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance' }); r.shadowMap.enabled = false; this.scene = new T.Scene(); this.scene.matrixWorldAutoUpdate = true;
+    this.cam = new T.PerspectiveCamera(60, 1, NEAR, FAR); this.cam.rotation.order = 'YXZ'; this.post = new Post(r); this.sh = new Shadows(r); this.lamps = new Lamps(); this.dyn = 1; this.n = 0; this.lampList = []; this.apply(q);
   }
+  // áp dụng thiết lập đồ họa ngay, không cần tải lại
+  apply(q) {
+    this.q = q; const s = SHADOW[q.shadow]; this.sh.config(s ? { ...s } : { n: 0 }); setQ({ csm: s ? s.n : 0, hw: s ? s.hw : 1, taps: s ? s.taps : 0, noise: s && s.noise && q.aa === 'taa' ? 1 : 0, lamps: q.lamps, cloudShadow: q.shadow ? 1 : 0 }); if (this.env) this.env.quality(q); this.resize();
+  }
+  resize() { const w = innerWidth, h = innerHeight, d = Math.min(devicePixelRatio || 1, this.q.dprMax), ow = Math.round(w * d), oh = Math.round(h * d), k = this.q.scale * this.dyn, r = this.r; r.setPixelRatio(d); r.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); this.post.config(this.q, Math.max(64, Math.round(ow * k)), Math.max(64, Math.round(oh * k)), ow, oh); }
   async load(url, prog) {
     const raw = await fetchWorld(url, n => prog(n, 'map')); prog(0, 'parse'); const W = this.W = await parseWorld(raw); buildTrims(W); buildDrive(W); prog(.2, 'build');
-    const tx = this.tx = await buildTextures(this.q.tex !== 'low', k => prog(.2 + k * .5, 'build')); this.terrain = new Terrain(W, tx, farMap(W, this.q.tex !== 'low')); this.scene.add(this.terrain.mesh); prog(.78, 'build');
-    this.env = new Env(this.scene, this.r, tx); this.mats = wallMaterials(tx); this.road = roadMaterial(tx, this.terrain.nrm); this.props = new Props(this.scene, this.mats, W); this.trees = new Trees(this.scene, this.r, tx); this.scene.add(this.lakes = lakes(W, tx, this.terrain)); prog(.92, 'build');
-    this.stream = new Stream(this.scene, W, raw, this.mats, this.road, this.props, this.trees, this.q); return W;
+    const tx = this.tx = await buildTextures(true, k => prog(.2 + k * .5, 'build')); this.terrain = new Terrain(W, tx, farMap(W, true)); this.scene.add(this.terrain.mesh); prog(.78, 'build');
+    this.env = new Env(this.scene, this.r, tx.noise); this.env.quality(this.q); this.mats = wallMaterials(tx); this.road = roadMaterial(tx, this.terrain.nrm); this.props = new Props(this.scene, this.mats, W); this.trees = new Trees(this.scene, this.r, tx); this.scene.add(this.lakes = lakes(W, tx, this.terrain)); prog(.92, 'build');
+    this.stream = new Stream(this.scene, W, raw, this.mats, this.road, this.props, this.trees, { near: 300 * this.q.view, far: 1100 * this.q.view }); return W;
   }
-  resize() { const w = innerWidth, h = innerHeight; this.r.setPixelRatio(this.dpr); this.r.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); }
-  frame(dt) { const c = this.cam; c.updateMatrixWorld(); G.uTime.value = (G.uTime.value + dt) % 3600; L.uSig.value = (G.uTime.value / 48) % 1; this.env.fogY = this.W.H(c.position.x, c.position.z) + 1; this.env.tick(dt, this.focus || c.position); this.terrain.update(c); this.stream.update(c.position); this.r.render(this.scene, c); }
+  frame(dt) {
+    const c = this.cam, e = this.env, r = this.r; c.updateMatrixWorld(); this.n++; G.uTime.value = (G.uTime.value + dt) % 3600; L.uSig.value = (G.uTime.value / 48) % 1; e.fogY = this.W.H(c.position.x, c.position.z) + 1; e.tick(dt, this.focus || c.position); L.uLit.value.set(e.lit[0], e.lit[1], e.lit[2], 0);
+    this.terrain.update(c); this.stream.update(c.position); if (e.lamp > .01 && (this.lampV !== this.props.version || this.lamps.at.distanceTo(c.position) > 10)) { this.lampV = this.props.version; this.lamps.rebuild(c.position, this.props.lights()); }
+    this.sh.update(this.scene, c, e.key, this.n, this.cut); e.csmN = this.sh.n; e.render(dt); this.post.render(this.scene, c, e, dt); this.cut = false;
+  }
 }
 export { T, G, L };

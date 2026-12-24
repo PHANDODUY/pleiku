@@ -1,5 +1,5 @@
 // Đồ vật lặp lại nhiều: cột điện, đèn đường, đèn tín hiệu, xe máy đậu, bàn ghế nhựa, hàng rào cây. Vẽ theo cụm (instancing).
-import { T } from './shade.js';
+import { T, castShadow } from '../gfx/shader.js';
 import { K, CELL, cellUV } from './atlas.js';
 import { Buf, frame, box, beam, lathe, rect } from './meshbuf.js';
 import { hash } from '../core/util.js';
@@ -29,11 +29,15 @@ const PAINT = [0xb01c1c, 0x1f4fa3, 0x16181b, 0xd8d8d6, 0x8c1f2e, 0x245c3a, 0xc9c
 
 export class Props {
   constructor(scene, mats, W) {
-    this.W = W; this.pool = {}; this.q = 1; const m = new T.Matrix4(), q = new T.Quaternion(), Y = new T.Vector3(0, 1, 0); this.tmp = { m, q, Y, p: new T.Vector3(), s: new T.Vector3() };
-    for (const k in DEFS) { const [fn, cap, range, cast, tint] = DEFS[k], B = new Buf(1024); fn(B); const g = toGeo(B.done()), im = new T.InstancedMesh(g, mats[0], cap); im.frustumCulled = false; im.castShadow = true; im.receiveShadow = !cast; im.count = 0; im.instanceMatrix.setUsage(T.DynamicDrawUsage); if (tint || k === 'signal') { im.setColorAt(0, PAINT[0]); im.instanceColor.setUsage(T.DynamicDrawUsage); } scene.add(im); this.pool[k] = { im, cap, range }; }
+    this.W = W; this.li = []; this.pool = {}; this.q = 1; const m = new T.Matrix4(), q = new T.Quaternion(), Y = new T.Vector3(0, 1, 0); this.tmp = { m, q, Y, p: new T.Vector3(), s: new T.Vector3() };
+    for (const k in DEFS) { const [fn, cap, range, cast, tint] = DEFS[k], B = new Buf(1024); fn(B); const g = toGeo(B.done()), im = new T.InstancedMesh(g, mats[0], cap); im.frustumCulled = false; castShadow(im); im.count = 0; im.instanceMatrix.setUsage(T.DynamicDrawUsage); if (tint || k === 'signal') { im.setColorAt(0, PAINT[0]); im.instanceColor.setUsage(T.DynamicDrawUsage); } scene.add(im); this.pool[k] = { im, cap, range }; }
   }
+  // đèn đường đang có quanh camera, dạng mảng phẳng cho gfx/lamps.js
+  lights() { return this.li; }
+  gather(chunks, cam) { const o = this.li = []; for (const ch of chunks) { const p = ch.props || {}, add = (a, i, dx, dy, dz, R, c, k) => { const y = a[i + 3], z = a[i + 4], cs = Math.cos(y), sn = Math.sin(y); o.push(a[i] + (dx * cs + dz * sn) * z, a[i + 1] + dy * z, a[i + 2] + (dz * cs - dx * sn) * z, R, c[0] * k, c[1] * k, c[2] * k, 0, 0, -1, 0, .12); }; if (p.lamp) for (let i = 0; i < p.lamp.length; i += 6) add(p.lamp, i, 0, 8.05, 1.95, 26, p.lamp[i + 4] < 1 ? [1, .60, .26] : [1, .84, .62], p.lamp[i + 4] < 1 ? 26 : 44); if (p.lamp2) for (let i = 0; i < p.lamp2.length; i += 6) for (const g of [-1, 1]) add(p.lamp2, i, g * 2.2, 9.1, 0, 28, [1, .86, .66], 48); if (ch.lights) o.push(...ch.lights); } this.version = (this.version || 0) + 1; }
   // chọn các vật gần camera nhất từ những ô đang nạp
   refill(chunks, cam) {
+    this.gather(chunks, cam);
     const { m, q, Y, p, s } = this.tmp, col = new T.Color(); for (const k in this.pool) {
       const P = this.pool[k], R = P.range * this.q, R2 = R * R, L = []; for (const ch of chunks) { const a = ch.props && ch.props[k]; if (!a) continue; for (let i = 0; i < a.length; i += 6) { const d = (a[i] - cam.x) ** 2 + (a[i + 2] - cam.z) ** 2; if (d < R2) L.push([d, a, i]); } } if (L.length > P.cap) L.sort((x, y) => x[0] - y[0]); const n = Math.min(P.cap, L.length);
       for (let j = 0; j < n; j++) { const [, a, i] = L[j]; p.set(a[i], a[i + 1], a[i + 2]); q.setFromAxisAngle(Y, a[i + 3]); const z = a[i + 4]; k === 'hedge' ? s.set(z, 1, 1) : s.set(z, z, z); m.compose(p, q, s); P.im.setMatrixAt(j, m); if (k === 'bike') P.im.setColorAt(j, PAINT[a[i + 5] * PAINT.length | 0]); else if (k === 'signal') P.im.setColorAt(j, col.setRGB(Math.abs(Math.sin(a[i + 3])) > .707 ? .5 : 0, 0, 0)); }

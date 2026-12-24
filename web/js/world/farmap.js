@@ -1,6 +1,6 @@
 // Ảnh toàn cảnh nhìn từ trên xuống: phủ lên địa hình ở xa để thấy đường và mái nhà.
 import { canvas, tex } from './textures.js';
-import { T } from './shade.js';
+import { T } from '../gfx/shader.js';
 import { PAL } from './terrain.js';
 import { TINS } from './houses.js';
 import { hash } from '../core/util.js';
