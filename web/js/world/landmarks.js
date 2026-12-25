@@ -1,3 +1,4 @@
+import { squareDetails } from './square.js';
 // Địa danh: phần dựng bằng công thức (trụ đèn, cổng chặn xe), cây, đạo cụ, đèn. Khối điêu khắc nằm ở monument.js.
 import { K } from './atlas.js';
 import { Buf, frame, box, beam, lathe } from './meshbuf.js';
@@ -15,6 +16,7 @@ function gheDa(B, ox, oz, x, y, z, t, c) { const f = { ...frame(x - ox, y, z - o
 function quangTruong(W) {
   const B = new Buf(8192), T = [], P = {}, L = [], ox = QT.x, oz = QT.z, H = (x, z) => Math.max(W.H(x, z), W.deck(x, z)), h = (...a) => hash(...a, 77);
   const cay = (X, Z, k, s, y) => { const p = toW(X, Z); T.push(p[0], y ?? W.H(p[0], p[1]) - .1, p[1], s, h(T.length, 1) * 6.28, k); }, vat = (id, X, Z, a, s = 1, y, c) => { const p = toW(X, Z); (P[id] ||= []).push(p[0], y ?? H(p[0], p[1]), p[1], a + QT.a, s, c ?? h(X * 10 | 0, Z * 10 | 0)); }, den = (x, y, z, R, c, k, d, co) => L.push(x, y, z, R, c[0] * k, c[1] * k, c[2] * k, 0, ...d, co);
+  squareDetails(W,B,cay,vat,den);
   // rừng thông và dầu trên gò phía sau phù điêu, hai bên là cây tán rộng
   for (let r = 0; r < 5; r++) for (let i = -9; i <= 9; i++) { const t = (i + (r & 1) * .5) * (.135 - r * .010) + (h(r, i, 2) - .5) * .05, R = QT.RC + 7 + r * 6.2 + h(r, i, 3) * 2.4, X = R * Math.sin(t), Z = QT.ZC - R * Math.cos(t), q = h(r, i, 4); if (Math.abs(X) > 62 || Z > 6) continue; cay(X, Z, q < .56 ? 0 : q < .80 ? 2 : 1, (q < .56 ? .86 : q < .8 ? 1.05 : 1.25) + h(r, i, 5) * .28); }
   for (const s of [-1, 1]) { for (const [x, z, k, q] of [[36, -13, 1, 1.5], [44, -6, 3, 1.35], [51, 1, 1, 1.35], [57, 9, 21, 1.05], [62, 19, 1, 1.25], [64, 30, 21, 1.05]]) cay(s * x, z, k, q + h(x, s, 6) * .15); }

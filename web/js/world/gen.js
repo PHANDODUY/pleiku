@@ -1,7 +1,9 @@
 // Dựng hình cho từng ô bản đồ 256 m. Chạy trong Worker. Kết quả là các mảng thô để luồng chính đưa thẳng lên GPU.
+import { ROADS } from './street-art.js';
+import { inField, inOffice } from './square-layout.js';
 import { COVER } from './data.js';
 import { hash, clamp, lerp } from '../core/util.js';
-import { K, bigUV, BIG, CELL, cellUV } from './atlas.js';
+import { K, bigUV, BIG, CELL, cellUV, signUV } from './atlas.js';
 import { buildTrims, roadY, bridgeY } from './roadnet.js';
 import { Buf, frame, box, rect, beam, lathe, tri3 } from './meshbuf.js';
 import { tube, cottage, villa, hall, tower, TINS, WALLS } from './houses.js';
@@ -19,6 +21,7 @@ class RoadBuf {
 export class Gen {
   constructor(W) {
     this.W = W; if (!W.trim) buildTrims(W); this.nodes = new Map(); for (let v = 0; v < W.nN; v++) { const c = W.chunkOf(W.nodeX[v], W.nodeZ[v]); let l = this.nodes.get(c); if (!l) this.nodes.set(c, l = []); l.push(v); }
+    this.roadSigns = W.meta.streets.map(name => ROADS.indexOf(name.replace(/^Đường /i,'')));
     this.sp = specials(W); this.named = W.meta.named || {}; this.hv = (W.meta.streets || []).indexOf('Hùng Vương');
   }
   // các mặt cắt dọc một cạnh: [s, x, z, nx, nz (sang phải), hệ số bẻ góc]
@@ -130,18 +133,33 @@ export class Gen {
     for (const e of W.edgesIn(c)) {
       const cl = W.ec[e]; if (cl > 6) continue; const w = W.ew[e] / 2, sw = W.es[e], L = W.elen[e], t0 = W.trim[e * 2] + 2, t1 = L - W.trim[e * 2 + 1] - 2, med = W.em[e], sd = W.en[e] || e, side = hash(sd, 21) < .5 ? 1 : -1, urban = sw > .3 || (W.at(e, L / 2, q), W.coverAt(q[0], q[1]) === COVER.URBAN), P0 = (s, u, out) => { W.at(e, s, q2); out[0] = q2[0] - q2[3] * u; out[1] = q2[1] + q2[2] * u; out[2] = q2[2]; out[3] = q2[3]; return out; };
       const qd = W.closed && W.closed.has(e);   // đoạn trong quảng trường: không cột điện, không cây che, chỉ có đèn
+      // Biển tên cách góc phố một khoảng, hai mặt chữ quay về hai chiều lưu thông.
+      const sign = this.roadSigns[W.en[e]];
+      if (sign >= 0 && sw >= 1.1 && t1-t0 > 15 && med <= 0) {
+        for (const end of [0,1]) {
+          const id = end ? W.eb[e] : W.ea[e];
+          if (W.nptr[id+1]-W.nptr[id]<3) continue;
+          const p=P0(end?t1-2:t0+2,(end?-1:1)*(w+.62),[0,0,0,0]);
+          if(!inC(p[0],p[1])) continue;
+          const f=frame(p[0]-ox,W.H(p[0],p[1]),p[1]-oz,Math.atan2(p[2],-p[3]));
+          beam(B,f,[0,0,0],[0,2.94,0],.048,6,0xb2b5b7,K.METAL);
+          box(B,f,-.075,.075,.05,.35,-.075,.075,0x898789,K.CEMENT);
+          box(B,f,-.84,.84,2.48,2.94,-.06,.06,0x195695,K.METAL,'LRTD');
+          for (const h of [-1,1]) rect(B,f,[-h*.84,2.48,h*.06],[h*1.68,0,0],[0,.46,0],signUV(160+sign),0xffffff,K.SIGN);
+        }
+      }
       if (!qd && (cl <= 5 || urban)) { // cột điện một bên đường, dây võng giữa hai cột
         const gap = 36, n = Math.floor((L - 8) / gap), u = (med > 0 ? 1 : side) * (w + (sw > .3 ? .45 : 1.3)); let pv = null;
         for (let i = 0; i <= n; i++) { const s = (L - n * gap) / 2 + i * gap, a = P0(s, u, [0, 0, 0, 0]), y = W.H(a[0], a[1]), hP = cl <= 3 ? 9.2 : 7.6; if (inC(a[0], a[1])) P(cl <= 3 && i % 3 === 0 ? 'poleT' : 'pole', a[0], a[1], Math.atan2(a[2], a[3]) + Math.PI / 2, hP / 8, hash(e, i)); if (pv && inC((a[0] + pv[0]) / 2, (a[1] + pv[1]) / 2)) for (const [dh, du, sag] of cl <= 3 ? [[-.25, -.8, .5], [-.25, .8, .5], [-1.7, .12, .9], [-1.85, .16, 1.15], [-2, .1, 1.3]] : [[-.3, 0, .6], [-1.4, .1, .9], [-1.6, .14, 1.2]]) { const px = -a[3] * du, pz = a[2] * du, S = 5; for (let k = 0; k < S; k++) for (const t of [k / S, (k + 1) / S]) wires.push(lerp(pv[0], a[0], t) + px - ox, lerp(pv[2], y + hP, t) + dh - sag * 4 * t * (1 - t), lerp(pv[1], a[1], t) + pz - oz); } pv = [a[0], a[1], y + hP]; }
       }
-      const a = [0, 0, 0, 0]; if (cl <= 3 || (cl === 4 && urban && hash(sd, 31) < .55)) { // đèn đường
+      const a = [0, 0, 0, 0]; if (!qd && (cl <= 3 || (cl === 4 && urban && hash(sd, 31) < .55))) { // đèn đường
         const step = cl <= 3 ? 30 : 38; for (let s = t0 + 6, i = 0; s < t1; s += step, i++) { if (med > 0) { P0(s, -(w + med / 2), a); if ((a[2] > .02 || (Math.abs(a[2]) <= .02 && a[3] > 0)) && inC(a[0], a[1])) P('lamp2', a[0], a[1], Math.atan2(a[2], a[3]), 1, hash(e, i, 2)); } else { const g = cl <= 2 && i % 2 ? -side : cl <= 2 ? side : -side; P0(s, g * (w + .5), a); if (inC(a[0], a[1])) P('lamp', a[0], a[1], Math.atan2(-g * -a[3], -g * a[2]), cl <= 3 ? 1 : .8, hash(e, i, 2)); } }
       }
       if (!qd && urban && cl <= 5) { // thùng rác, túi rác, tủ điện, nắp cống, biển báo
         const k0 = sw > .3 ? 1 : 0; for (let s = t0 + 5 + hash(e, 71) * 14, i = 0; s < t1; s += 17 + hash(e, i, 72) * 20, i++) { const g = med > 0 || hash(e, i, 73) < .5 ? 1 : -1, r = hash(e, i, 74); P0(s, g * (w + (k0 ? .55 : .9)), a); if (!inC(a[0], a[1])) continue; const an = Math.atan2(-g * -a[3], -g * a[2]); if (r < .22) P('thung_rac_xanh', a[0], a[1], an, 1, hash(e, i, 75)); else if (r < .40) { P('bao_rac', a[0], a[1], hash(e, i, 76) * 6, .8 + hash(e, i, 77) * .3, 0); if (hash(e, i, 78) < .5) P('thung_giay', a[0] + a[2] * .6, a[1] + a[3] * .6, 1, .9, .3); } else if (r < .52 && cl <= 4) P(hash(e, i, 79) < .5 ? 'tu_dien_1' : 'tu_dien_2', a[0], a[1], an, 1, .5); else if (r < .62 && cl <= 4) P('bien_cam_dau', a[0], a[1], Math.atan2(-a[2] * g, -a[3] * g), 1, 0); }
         for (let s = t0 + 8 + hash(e, 81) * 18, i = 0; s < t1; s += 26 + hash(e, i, 82) * 24, i++) { P0(s, (hash(e, i, 83) - .5) * w * 1.1, a); if (inC(a[0], a[1])) P('nap_cong', a[0], a[1], hash(e, i, 84) * 6, .95, .5, .012); }
       }
-      if (cl <= 7) { // lớp dán trên mặt đường: miếng vá, ổ gà, vệt dầu, vệt phanh, đất đỏ tràn. y ở đây là độ cao trên mặt đất
+      if (!qd && cl <= 7) { // lớp dán trên mặt đường: miếng vá, ổ gà, vệt dầu, vệt phanh, đất đỏ tràn. y ở đây là độ cao trên mặt đất
         const D = (k, x, z, r, sc, sd, dy = .056) => { if (inC(x, z)) (props['dc_' + k] ||= []).push(x, dy, z, r, sc, sd); }, dirt = cl === 7, hd = Math.atan2(q[2], q[3]);
         for (let s = t0 + hash(e, 90) * 9, i = 0; s < t1; s += 8 + hash(e, i, 91) * 13, i++) { const r = hash(e, i, 92), u = (hash(e, i, 93) - .5) * 2; P0(s, u * (w - .8), a); const al = Math.atan2(a[2], a[3]); if (dirt) { if (r < .3) D('o_ga_' + (r * 13 | 0) % 4, a[0], a[1], r * 60, .9 + hash(e, i, 94) * .9, .5, .036); continue; }
           if (r < .24) { P0(s, (u < 0 ? -1 : 1) * (w - .55 - hash(e, i, 95) * .5), a); D('va_' + (r * 97 | 0) % 4, a[0], a[1], al + Math.PI / 2, .8 + hash(e, i, 94) * .5, hash(e, i, 96)); } else if (r < .24 + (cl >= 4 ? .14 : .04)) D('o_ga_' + (r * 113 | 0) % 4, a[0], a[1], r * 90, .55 + hash(e, i, 94) * .6, .9); else if (r < .52) { P0(s, (u < 0 ? -1 : 1) * (w * (.28 + .5 * hash(e, i, 97))), a); D('dau', a[0], a[1], r * 77, .5 + hash(e, i, 94) * .9, hash(e, i, 96)); } else if (r > .86) { P0(s, (u < 0 ? -1 : 1) * (w - .3), a); D('dat_do', a[0], a[1], al + Math.PI / 2, .6 + hash(e, i, 94) * .9, hash(e, i, 96)); } }
@@ -162,7 +180,7 @@ export class Gen {
       const s = c * 131 + j * n + i, r = hash(s, 1), x = ox + (i + .15 + hash(s, 2) * .7) * cell, z = oz + (j + .15 + hash(s, 3) * .7) * cell, cv = W.coverAt(x, z); let p = 0, k = 1, sc = 1;
       if (cv === COVER.PINE) { p = .86; k = 0; sc = .85 + hash(s, 4) * .45; } else if (cv === COVER.TREE) { p = .5; k = [3, 3, 1, 2, 8, 3][hash(s, 5) * 6 | 0]; sc = .8 + hash(s, 4) * .5; } else if (cv === COVER.COFFEE) { p = .045; k = 2; sc = .8; } else if (cv === COVER.URBAN) { p = .15; k = [1, 2, 7, 5, 6, 3, 4][hash(s, 5) * 7 | 0]; sc = .55 + hash(s, 4) * .4; }
       else if (cv === COVER.GRASS) { p = .02; k = 3; } else if (cv === COVER.CROP) { p = .018; k = 7; sc = .9; } else if (cv === COVER.RED) { p = .01; k = 3; } else if (cv === COVER.LAWN) { p = .2; k = [1, 0, 2, 5, 0][hash(s, 5) * 5 | 0]; sc = .7 + hash(s, 4) * .4; } else if (cv === COVER.PINK) { p = .012; k = 0; }
-      if (far && (cv === COVER.PINE || cv === COVER.TREE)) { if ((i + j) & 1) continue; sc *= 1.18; } if (r > p || (occ && occ(x, z))) continue; const y = W.H(x, z); trees.push(x, y - .1, z, sc, hash(s, 6) * 6.28, k);
+      if (far && (cv === COVER.PINE || cv === COVER.TREE)) { if ((i + j) & 1) continue; sc *= 1.18; } if (r > p || (occ && occ(x, z)) || inField(x, z) || inOffice(x, z)) continue; const y = W.H(x, z); trees.push(x, y - .1, z, sc, hash(s, 6) * 6.28, k);
     }
   }
   // dọn cây và đồ vật trước lối vào các địa điểm (W.thoang), giữ lại cột điện và đèn đường

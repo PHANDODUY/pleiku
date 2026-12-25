@@ -1,5 +1,6 @@
 // Nhà Việt Nam: nhà ống, nhà cấp 4, biệt thự, nhà xưởng, khối cao tầng.
 // B.lod = 0: dựng hình học thật (cửa lùi sâu, khung, ban công, lan can, mái hiên). B.lod = 1: khối nhà với ảnh mặt tiền chụp từ chính các mẫu đó.
+import { muralUV } from './street-art.js';
 import { hash, pick } from '../core/util.js';
 import { K, SIGNS, signsOf, signUV } from './atlas.js';
 import { sub, rect, box, lathe, beam, gable, hip, tri3 } from './meshbuf.js';
@@ -25,9 +26,36 @@ function flagSign(B, f, s, y, q, id) { const S = SIGNS[id]; if (!S) return; cons
 
 // tường hông lộ ra: vữa xi măng hoặc sơn, có ô thoáng và ống nước ở mức gần
 function flank(B, f, x, g, q0, q1, low, H0, H, fl, col, kind, seed) {
-  const L = q1 - q0, top = H0 + (fl - 1) * H, e = sub(f, x, 0, (q0 + q1) / 2, g > 0 ? -Math.PI / 2 : Math.PI / 2), hw = L / 2; if (B.lod !== 0) { rect(B, e, [-hw, low, 0], [L, 0, 0], [0, top - low, 0], [0, low, L, top - low], col, kind, .7, 1); return; }
-  const n = Math.max(1, Math.round(L / 5)), ho = []; for (let k = 0; k < fl; k++) for (let i = 0; i < n; i++) if (hash(seed, k * 7 + i, 33) < .42) { const c = -hw + L * (i + .5) / n, y = k ? H0 + (k - 1) * H + .9 : 1.5, W = .7 + hash(seed, i, 34) * .5; ho.push([c - W / 2, c + W / 2, y, y + (k ? 1.2 : .8)]); } wall(B, e, -hw, hw, low, top, 0, ho, col, kind, .7, 1); for (const o of ho) win(B, e, ...o, 0, { fr: FRAMES[hash(seed, 4) * 4 | 0], wallc: col, bars: 1, hood: 1, d: .1, seed }); if (B.P && B.P.at0 && hash(seed, 38) < .55) { const k = ['dc_khoan_cat', 'dc_hut_ham', 'dc_khoan_cat', 'dc_giay_dan'][hash(seed, 39) * 4 | 0], u = (g > 0 ? 1 : -1) * (hw - 1.1 - hash(seed, 40) * 2.2) * -1; B.P.at0(e, k, u, .005, 1.35 + hash(seed, 41) * .7, 0, .85 + hash(seed, 42) * .4); }
-  if (hash(seed, 35) < .7) pipe(B, e, (hash(seed, 36) - .5) * L * .7, low, top, 0, hash(seed, 37) < .5 ? 0xd9dcdb : 0x8b979d);
+  const L=q1-q0, top=H0+(fl-1)*H, hw=L/2;
+  const e=sub(f,x,0,(q0+q1)/2,g>0?-Math.PI/2:Math.PI/2);
+  // Một số tường hông lộ ra trên phố lớn có quảng cáo quán địa phương.
+  // Chừa mảng vữa đặc giữa cửa sổ, dùng cùng vị trí ở cả hai mức chi tiết.
+  const paint = f.lit>=90 && fl>=2 && L>=6 && hash(seed,124)<.32;
+  const w=Math.min(L-.8,7.1), u=-g*(hw-w/2-.38);
+  if (paint) rect(B,e,[u-w/2,H0+.35,.026],[w,0,0],[0,w*.34,0],muralUV(hash(seed,125)*4|0),col,K.MURAL);
+  const n=Math.max(1, Math.round(L/5)), ho=[];
+  for(let k=0;k<fl;k++) for(let i=0;i<n;i++) {
+    if(hash(seed,k*7+i,33)>=.54) continue;
+    const c=-hw+L*(i+.5)/n, y=k?H0+(k-1)*H+.9:1.5, W=.7+hash(seed,i,34)*.5;
+    if(k===1 && paint && Math.abs(c-u)<(w+W)/2+.18) continue;
+    ho.push([c-W/2,c+W/2,y,y+(k?1.2:.8)]);
+  }
+  if(B.lod!==0) {
+    rect(B,e,[-hw,low,0],[L,0,0],[0,top-low,0],[0,low,L,top-low],col,kind,.7,1);
+    // Khi lùi xa, giữ lại ô cửa, lược bỏ khung và song sắt.
+    for(const [a,b,y,Y] of ho) {
+      rect(B,e,[a-.055,y-.06,.036],[b-a+.11,0,0],[0,Y-y+.12,0],null,0x80776b,K.CEMENT);
+      rect(B,e,[a,y,.061],[b-a,0,0],[0,Y-y,0],null,0x314149,K.CURTAIN);
+    }
+    return;
+  }
+  wall(B,e,-hw,hw,low,top,0,ho,col,kind,.7,1);
+  for(const o of ho) win(B,e,...o,0,{fr:FRAMES[hash(seed,4)*4|0],wallc:col,bars:1,hood:1,d:.1,seed});
+  if (B.P?.at0 && hash(seed,38)<.55) {
+    const k=['dc_khoan_cat','dc_hut_ham','dc_khoan_cat','dc_giay_dan'][hash(seed,39)*4|0];
+    B.P.at0(e,k,-g*(hw-1.1-hash(seed,40)*2.2),.005,1.35+hash(seed,41)*.7,0,.85+hash(seed,42)*.4);
+  }
+  if (!paint && hash(seed, 35) < .7) pipe(B, e, (hash(seed, 36) - .5) * L * .7, low, top, 0, hash(seed, 37) < .5 ? 0xd9dcdb : 0x8b979d);
 }
 // đất trước nhà: sân lát hoặc láng xi măng ra tới mép vỉa hè. fd: khoảng cách từ mặt tiền tới vỉa hè
 function apron(B, f, w, fd, seed, low) { if (!(fd > .3)) return; const q = Math.min(fd + .25, 9), k = hash(seed, 81); rect(B, f, [-w / 2, -.02, q], [w, 0, 0], [0, 0, -q], null, k < .4 ? 0xb7aea2 : k < .75 ? 0xa9a59c : 0xc2a18a, k < .4 ? K.CEMENT : k < .75 ? K.CONCRETE : K.TILES, .95, .72); if (B.lod === 0) box(B, f, -w / 2, w / 2, Math.min(low, -.2), -.02, q - .02, q, 0x9d978d, K.CONCRETE, 'F', .7); }

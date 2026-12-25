@@ -178,3 +178,26 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 
 #mayanh .moanh{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}#mayanh .sokhop{position:absolute;right:calc(var(--r) + 4px);top:calc(var(--t) + 58px);width:150px;padding:9px 12px;border-radius:14px;background:rgba(12,15,17,.7);display:grid;grid-template-columns:1fr auto;gap:5px 8px;align-items:center;font-size:13px}#mayanh .sokhop i{grid-column:1/3;height:7px;border-radius:4px;background:rgba(255,255,255,.16);overflow:hidden}#mayanh .sokhop u{display:block;height:100%;background:#f0a03c;transition:width .2s}#mayanh .sokhop.duoc u{background:#6fd488}#mayanh .sokhop.duoc span{color:#6fd488}#mayanh .sokhop .so{grid-row:1;grid-column:2;font-weight:700}#mayanh .sokhop input{width:100%;grid-column:1/3}#mayanh .sokhop small{opacity:.75}
 #sosanh{position:fixed;inset:0;z-index:62;background:rgba(6,7,8,.9);display:grid;place-content:center;justify-items:center;gap:10px;opacity:0;transition:opacity .4s;text-align:center;padding:20px}#sosanh.co{opacity:1}#sosanh .doi{display:flex;gap:14px}#sosanh figure{margin:0;padding:8px 8px 4px;background:#f1ead9;color:#2a2320;transform:rotate(-1.6deg);max-width:38vw}#sosanh figure+figure{transform:rotate(1.4deg)}#sosanh img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}#sosanh figcaption{font-size:13px;font-weight:650;padding-top:4px}#sosanh p{margin:6px 0 0;font-size:17px;font-style:italic;max-width:640px}#sosanh b{font-size:14px;color:#f3c969}.doc #sosanh .doi{flex-direction:column}.doc #sosanh figure{max-width:74vw}
+
+/* Tựa game trên nền quảng trường. Chừa mép tai thỏ và thanh Home của iPhone. */
+#menu .canh{position:absolute;right:calc(var(--r) + 16px);bottom:calc(var(--b) + 14px);display:grid;justify-items:end;gap:3px;pointer-events:none;text-shadow:0 2px 6px #101815,0 0 22px #101815}
+#menu .canh span{font-size:10px;text-transform:uppercase;font-weight:750;letter-spacing:.18em;color:#ffe5a1}
+#menu .canh strong{font-size:clamp(15px,2vw,24px);letter-spacing:-.02em}
+#menu .ten{letter-spacing:-.045em;text-shadow:0 3px 14px #0c152c3a}
+#menu .ten small{font-size:.263em;text-transform:uppercase;letter-spacing:.175em;color:#ffda87;font-weight:780;margin:.55em 0 .35em .14em}
+#menu li button{min-height:clamp(36px,9.6vh,50px);text-shadow:0 1px 6px #0b161e66}
+#menu li button:disabled{color:#dddfde99}
+.hang select[aria-label="Điểm xuất phát"]{width:min(222px,55vw);height:44px;font-size:14px}
+@media(orientation:landscape){
+  #menu{background:linear-gradient(90deg,#071520df,rgba(10,19,22,.48) 34%,transparent 65%),linear-gradient(0deg,#09111580,transparent 26%)}
+}
+@media(orientation:portrait){
+  #menu .canh{top:calc(var(--t) + 12px);bottom:auto}
+}
+@media(max-height:354px){#menu .cot{gap:2px}#menu li button{min-height:30px}#menu{overflow:auto;align-items:safe center}}
+
+#menu .canh[hidden]{display:none}
+#dia{top:calc(var(--t) + 64px);max-width:54vw;font-size:clamp(16px,2.2vw,28px);line-height:1.22;text-shadow:0 1px 5px #151b1de6,0 1px 18px #17222cc4}
+#dia small{font-size:.74em}
+@media (orientation:portrait){#dia{top:24%;max-width:90vw;font-size:20px}}
+@media (orientation:landscape) and (min-width:760px){#dia{left:54%;max-width:34vw;top:calc(var(--t) + 8px);font-size:clamp(16px,2vw,26px)}}

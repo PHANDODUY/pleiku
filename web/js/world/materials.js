@@ -15,6 +15,16 @@ export async function loadFacades(assets, size, aniso) {
 const FADE_V = `attribute vec4 aH; uniform float uR0; uniform vec2 uEye; flat varying float vFade;
 float lodFade(){ int fl_=int(aH.w*255.+.5); if(fl_==0) return 1.; float d_=distance(uEye,modelMatrix[3].xz+aH.xy*255.), f_=clamp((d_-uR0*.88)/max(uR0*.12,.01),0.,1.); return fl_==1?(uR0<1.?1.:f_):(f_>=1.?0.:-max(1.-f_,.0001)); }`;
 const FADE_B = `vFade=lodFade(); if(vFade==0.) transformed=vec3(0.,-1e5,0.);`;
+// Cùng pha ở lượt tô màu và đổ bóng, mép gắn với cột đứng yên.
+const FLAG_WIND = `
+if (aK.x==58.) {
+  float x=aUv.x, t=uTime*(2.1+uWind), a=9.*x-t+.55*aUv.y;
+  float gust=.52+.32*sin(.84*t)+.16*sin(1.47*t);
+  float fold=sin(a)*.44+.12*sin(2.4*a+.63*t);
+  transformed.xz+=vec2(.562,.827)*x*fold*(.72+.48*gust);
+  transformed.y-=x*(.68-.46*gust+.14*sin(a));
+}
+`;
 const WALL_V = { vPars: `attribute vec2 aUv; attribute vec4 aC,aK; flat varying vec4 vK; flat varying int vHv; varying float vGh; varying vec4 vCo; varying vec2 vU; varying vec3 vWN; ${FADE_V}`,
   vBegin: `vK=aK; vHv=int(aH.z*255.+.5); vGh=aK.w*.125; vCo=aC; vU=aUv; vec3 wn_=normal;
 #if defined(USE_INSTANCING)
@@ -23,6 +33,7 @@ wn_=mat3(instanceMatrix)*wn_; vFade=1.;
 wn_=mat3(batchingMatrix)*wn_; vFade=1.; { int i_=int(getIndirectIndex(gl_DrawID)), z_=textureSize(batchingColorTexture,0).x; vK.y=255.*texelFetch(batchingColorTexture,ivec2(i_%z_,i_/z_),0).a; }
 #else
 ${FADE_B}
+${FLAG_WIND}
 #endif
 vWN=normalize(mat3(modelMatrix)*wn_);` };
 const WALL_F = `#define TIN_N 61.
@@ -49,13 +60,15 @@ else if(k==29){ vec4 t=texture2D(uFac,uv); if(t.a<.5) discard; c*=t.rgb*1.1; }
 else if(k==23){ vec2 g=abs(fract(vec2(uv.x+uv.y,uv.x-uv.y)*3.2)-.5); if(max(g.x,g.y)<.38) discard; }
 else if(k==30){ float a=abs(fract(uv.x*6.)-.5); if(a<.24&&abs(uv.y-.25)>.06&&abs(uv.y-.8)>.06) discard; }
 else { float a=texture2D(uNoise,uv*.9+sd*.1).g*.6+texture2D(uNoise,uv*2.3).a*.4; if(a<.46) discard; c*=.55+a*.95; }` : `
-if(k==4){ ly=h1(sd*5.7)<.62?M_PLASTER:M_PLASTER2; bp=.8; }
+if(k==4){ ly=h1(sd*5.7)<.62?M_PLASTER:M_PLASTER2; bp=.5; }
 else if(k==5) ly=M_CEMENT; else if(k==38){ ly=M_CONCRETE; tn=.75; } else if(k==2){ ly=M_TIN; q=uv; bp=1.25; ro=.5; } else if(k==3||k==16) ly=M_ROOFTILE; else if(k==50) ly=M_ROOFOLD; else if(k==6||k==21) { ly=M_WOOD; } else if(k==12) { ly=M_STONEWALL; tn=.5; } else if(k==13) { ly=M_BRICK; tn=.25; } else if(k==8) { ly=M_THATCH; tn=.4; } else if(k==39) ly=M_SHUTTER; else if(k==45||k==17) { ly=M_GRANITE; } else if(k==26) ly=M_TERRAZZO; else if(k==48) ly=M_WALLTILE; else if(k==49) { ly=M_BASALT; tn=0.; } else if(k==51) { ly=M_BAMBOO; tn=.2; } else if(k==7) { ly=M_METAL; q=uv*.7; bp=.6; }
 if(ly>=0){ Mt m; if(k==2){ float fb=1.+13.*smoothstep(9.,38.,dst); dx*=fb; dy*=fb; // nhìn xa thì lấy màu trung bình để không lộ đốm lặp, vết ố lớn do nhiễu tạo ra
     // tôn: trượt mẫu dọc theo sóng tôn và sang ngang đúng bội số bước sóng để không thấy ô lặp
     float z=texture2D(uNoise,uv*.034+sd*.7).g*8., i=floor(z), f=smoothstep(.35,.65,z-i); vec2 o1=vec2(floor(fract(sin(i*7.13+sd)*43.7)*TIN_N)/TIN_N,fract(sin(i*3.31+sd)*71.3))*2., o2=vec2(floor(fract(sin(i*7.13+7.13+sd)*43.7)*TIN_N)/TIN_N,fract(sin(i*3.31+3.31+sd)*71.3))*2.; m=mtx(ly,q+o1,dx,dy); if(f>.01){ Mt b=mtx(ly,q+o2,dx,dy); m=Mt(mix(m.c,b.c,f),mix(m.h,b.h,f),mix(m.n,b.n,f),mix(m.r,b.r,f)); } } else m=mtx(ly,q,dx,dy); vec3 av=textureLod(uMA,vec3(.5,.5,float(ly)),12.).rgb; bool fl=k==4||k==5||k==38; float nb=nk; if(fl){ nb=1.-smoothstep(4.,24.,dst)*.95; m.h=mix(.8,m.h,.5); }   // tường trát, xi măng: vân nổi chỉ thấy khi đứng gần
   vec3 rt=m.c/max(av,vec3(.004)); c=mix(m.c,c0*mix(vec3(dot(rt,vec3(.3,.5,.2))),rt,.35),tn); ro=m.r; Nw=bumpN(N,m.n*bp*(fl?nb:mix(.35,1.,nk)),q,vW); gAO*=mix(1.,.72+.28*m.h,nk);
   if(k==4||k==5){ // bụi đất, vệt nước mưa, rêu mốc
+    c=mix(c,c0,.32);
+    c*=mix(vec3(.70,.56,.46),vec3(1.),smoothstep(.02,.86,vGh+.14*nz.g));
     float st=texture2D(uNoise,vec2(uv.x*1.35+sd*3.1,uv.y*.045)).g, sf=texture2D(uNoise,vec2(uv.x*6.1+sd,uv.y*.16)).r, ag=.25+.75*h1(sd*17.), tp=texture2D(uNoise,uv*.045+sd).b; c*=1.-.26*ag*smoothstep(.52,.90,st*.55+sf*.32+tp*.25-.06); c=mix(c,vec3(.155,.066,.038)*(.7+.6*nz.g),(.10+.42*ag)*smoothstep(.95,.02,vGh+nz.r*.5-.15)*step(.02,vK.w)); float mo=ag*smoothstep(.55,.88,tp*.42+st*.34+sf*.22+smoothstep(1.4,.0,vGh)*.22+(k==5?.04:0.)); if(mo>.02){ Mt w=mtx(M_MOSSWALL,q,dx,dy); c=mix(c,w.c*.9,mo*.55); } ro=mix(ro,.95,.5); }
   else if(k==2){ float ag=h1(sd*31.7); c=mix(c,c0*clamp(dot(c,vec3(.33))/max(dot(c0,vec3(.33)),.01),.75,1.25),.55); float r1=texture2D(uNoise,vec2(uv.x*.8+sd*2.,uv.y*.05)).r, r2=texture2D(uNoise,uv*.33+sd).g; float ru=ag*ag*smoothstep(.52,.78,r1*.6+r2*.5); if(ru>.02){ Mt w=mtx(M_TINRUST,q,dx,dy); c=mix(c,w.c*1.35,ru*.8); ro=mix(ro,.9,ru); } float r3=texture2D(uNoise,vec2(uv.x*.37+sd*5.,uv.y*.021+sd)).b; c*=.80+.42*r3; c=mix(c,vec3(.20,.10,.065),.06+.18*r2*r3); ro=mix(.42,.72,r2); me=.12; }
   else if(k==3||k==16){ c=mix(c,vec3(.055,.060,.035),.55*h1(sd*9.)*smoothstep(.52,.80,nz.r*.7+nz.g*.4)); }
@@ -79,6 +92,29 @@ else if(k==19){ c*=.75+.45*nz.g; me=.9; ro=.45; }
 else if(k==20) em=c*(.7+.3*sin(uTime*7.+sd))*1.3;
 else if(k==22) c*=.6+.8*texture2D(uNoise,uv*1.1).a;
 else if(k==24) em=c*(.35+uNight*2.4);
+else if(k==58){
+  vec2 p=(uv-.5)*vec2(1.5,1.);
+  float a=abs(mod(atan(p.x,p.y)+.62831853,1.25663706)-.62831853);
+  float sd=length(p)*cos(a-1.25663706)-.278*.30901699;
+  float star=1.-smoothstep(-.005,.005,sd);
+  float t=uTime*(2.1+uWind), fold=cos(9.*uv.x-t+.55*uv.y);
+  c=mix(vec3(.69,.006,.009),vec3(1.,.79,.008),star)*(.82+.18*fold);
+  em=c*(.09+.075*uNight);
+  ro=.92;
+}
+else if(k==60){ em=c*.17; ro=.7; }
+else if(k==61){
+  vec4 ink=texture2D(uSign,uv);
+  vec4 grain=texture2D(uNoise,vW.xy*.24+vW.z*.31);
+  c=mix(ink.rgb,c0,.11+.29*smoothstep(.48,.92,grain.g));
+  ro=.88;
+}
+else if(k==59){
+  float pane=floor(uv.x*.44);
+  c*=.76+.26*h1(pane+sd*23.);
+  ro=.16; me=.34;
+  em=vec3(1.,.69,.31)*uLit.z*.33*step(.67,h1(sd*5.3+pane));
+}
 else if(k==25){ ro=1.; c*=.9+.15*nz.g; }
 else if(k==28){ c=ic; ro=.20+.16*nz.g; c=mix(c,vec3(.17,.075,.045),.30*smoothstep(.45,.0,vGh)*nz.r+.06*nz.g); }
 else if(k==32){ c*=.8+.3*nz.a; ro=.86; c=mix(c,vec3(.13,.06,.038),.34*smoothstep(.35,.0,vGh)*(.4+.9*nz.r)); }
@@ -98,7 +134,7 @@ export function wallMaterials(tx, bake) {
 // vật liệu cho đồ vật tự dựng vẽ gộp (web/assets/models/vietnam): cùng công thức với tường, gồm cả chất liệu trong suốt
 export const propMaterial = tx => standard({ side: T.DoubleSide }, { key: 'wallprop', uniforms: { uFac: { value: tx.fac }, uSign: { value: tx.sign }, uNoise: { value: tx.noise }, ...L, ...MU, ...FU }, ...WALL_V, fPars: WALL_F, fSurf: `if(int(vK.x+.5)==47&&ignW(gl_FragCoord.xy)>.30) discard;\n` + wallColor(false) });
 // vật liệu đổ bóng của nhà: cùng cách ẩn hiện theo mức chi tiết
-export const wallCast = () => { const o = { uniforms: L, vPars: FADE_V, vBegin: FADE_B }; return [caster(o, T.FrontSide), caster(o, T.DoubleSide)]; };
+export const wallCast = () => { const o = { uniforms: L, vPars: FADE_V + `attribute vec2 aUv; attribute vec4 aK;`, vBegin: FADE_B+FLAG_WIND }; return [caster(o, T.FrontSide), caster(o, T.DoubleSide)]; };
 
 // Mặt đường, vỉa hè, bó vỉa, đường đất. u: mét từ tim đường sang phải, v: mét dọc đường.
 export function roadMaterial(tx, nrm) {

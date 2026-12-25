@@ -45,8 +45,8 @@ void main(){
   float ct=dot(d,uSunD), j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))+uJ), dz=0., wsum=0., dt=46.*exp2(floor(max(log2(t0*.0075/46.),0.)*3.)/3.), t=(floor(t0/dt)+j)*dt;
   if(t0<95000.) for(int i=0;i<${steps};i++){ if(T<.012||t>t1) break; vec3 p=d*t; float y=hgt(vec3(0.),d,t), h=(y-B)/H; p.y=y; float q=dens(p,h,true); dt=max(46.,t*.0075);
     if(q>.002){ float od=0.,st=55.,s=0.; for(int k=0;k<6;k++){ s+=st; vec3 lp=p+uSunD*(s-st*.4); float lh=(lp.y-B)/H; if(lh>1.) break; od+=dens(lp,lh,k<2)*st; st*=1.8; }
-      float ext=q*.042*(1.+uDark), tau=od*.042*(1.+uDark), a=1.,b=1.,c=1.; vec3 S=vec3(0.); for(int m=0;m<4;m++){ S+=uSunC*a*exp(-tau*b)*mix(hg(ct,.80*c),hg(ct,-.18*c),.42); a*=.62; b*=.27; c*=.5; }
-      S*=1.55*(1.-.42*exp(-q*7.)*(1.-.5*max(ct,0.))); S+=uAmbT*(.62+.45*h)+uAmbB*(1.-h)*.55; float e=exp(-ext*dt); L+=T*S*(1.-e); wsum+=T*(1.-e); dz+=t*T*(1.-e); T*=e; }
+      float ext=q*.018*(1.+uDark), tau=od*.027*(1.+uDark), a=1.,b=1.,c=1.; vec3 S=vec3(0.); for(int m=0;m<4;m++){ S+=uSunC*a*exp(-tau*b)*mix(hg(ct,.80*c),hg(ct,-.18*c),.42); a*=.62; b*=.27; c*=.5; }
+      S*=1.55*(1.-.42*exp(-q*7.)*(1.-.5*max(ct,0.))); S+=uAmbT*(.31+.63*h)+uAmbB*(1.-h)*.43; float e=exp(-ext*dt); L+=T*S*(1.-e); wsum+=T*(1.-e); dz+=t*T*(1.-e); T*=e; }
     else if(cov(p.xz+uP.xy)<.985-uP.z) dt*=2.; t+=dt; }
   // mây ti mỏng trên cao
   { float tc=hit(d,8600.); vec2 q=(d.xz*tc+uP.xy*1.6)/vec2(26000.,9000.); float n=texture2D(uCloudW,q).r*.6+texture2D(uCloudW,q*vec2(2.7,2.1)+.21).g*.4; float a=smoothstep(.52,.95,n)*.42*smoothstep(.02,.22,d.y); vec3 c=uSunC*(hg(ct,.72)*.9+.045)+uAmbT*.8; L+=T*c*a; T*=1.-a*.75; }

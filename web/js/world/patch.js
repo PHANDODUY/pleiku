@@ -4,15 +4,16 @@ import { hash } from '../core/util.js';
 import { patchSites } from './sites.js';
 
 // Quảng trường Đại Đoàn Kết. Trục mẫu: X dọc đường Trần Hưng Đạo (sang phải khi nhìn vào tượng), Z về phía bãi cỏ; gốc là chân bệ tượng.
-const C = .5724, S = -.8200;   // hướng thật của đoạn Trần Hưng Đạo cắt qua quảng trường
-export const QT = { id: 'quang_truong', x: -37.1, z: -79.5, y: 63.7, a: Math.atan2(-S, C), T: 1.2, Z0: 11.4, Z1: 15, XT: 30, XS: 12, RC: 46, ZC: 26,
+import { AX, POLE, OFFICE, toW, toL, inField } from './square-layout.js';
+export { toW, toL };
+const { c: C, s: S } = AX;   // hướng thật của đoạn Trần Hưng Đạo cắt qua quảng trường
+export const QT = { id: 'quang_truong', x: AX.x, z: AX.z, y: 63.7, a: Math.atan2(-S, C), T: 1.2, Z0: 11.4, Z1: 15, XT: 30, XS: 12, RC: 46, ZC: 26,
   // sân lát: theo ranh giới giữa mặt đá và cây trên ảnh Sentinel-2; trùng SAN trong tools/landmarks/square.py
   san: [[-60, 35.2], [-57.5, 28.2], [-52, 14], [-46, 0], [-38, -14.9], [-31, -21], [-22, -26], [-12, -29.6], [-3.5, -31.2], [6, -30.6], [15, -28], [23.5, -23.5], [34, -18.5], [44.5, -12.5], [51, -5], [56, 3.3], [57.5, 16], [58, 35.2]],
   da: [25, 24], thap: [-25, 24], chau: [[9.5, -9.5, 1.15], [15.5, -7.8, 1], [21, -5.2, 1.15], [26.2, -1.2, 1], [7, 7.6, .85], [16.5, 8.2, .85], [26, 8, .85]],
   den: [[29, 68], [-31, 25], [64, -115], [125, -74]], cong: [[-56, 22], [69, -174]] };   // bốn trụ đèn và hai cổng chặn xe: vị trí thật trên OpenStreetMap
 // Vòng xoay Phù Đổng: tâm và bán kính sân lấy từ các lối đi tròn đồng tâm trên OpenStreetMap; tháp dựng theo ảnh trong REFERENCES.md
 export const PD = { x: 943.5, z: 1225.4, y: 61, a: .35, R: 9.45, san: 14.5 };
-export const toW = (X, Z) => [QT.x + X * C - Z * S, QT.z + X * S + Z * C], toL = (x, z) => { const a = x - QT.x, b = z - QT.z; return [a * C + b * S, -a * S + b * C]; };
 export const inPoly = (P, x, z) => { let r = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) r = !r; } return r; };
 const LAWN = 14, TREE = 5;
 // rừng cây và bãi cỏ đọc từ ảnh vệ tinh (toạ độ thế giới)
@@ -22,7 +23,7 @@ export function patchWorld(W) {
   // san phẳng sân và bãi cỏ, đắp gò cây phía sau phù điêu (ngoài đời là núi nhân tạo)
   const set = (x, z, v) => { const i = Math.round((x - W.hx0) / W.cellH), j = Math.round((z - W.hz0) / W.cellH); if (i >= 0 && j >= 0 && i < W.hw && j < W.hh) W.height[j * W.hw + i] = v; };
   for (let z = -120; z <= 0; z += 40) for (let x = -80; x <= 40; x += 40) set(x, z, QT.y); set(-120, -80, 65.0); set(-120, -120, 69.6); set(-80, -160, 69.4); set(-120, -160, 73.0); set(-40, -160, 64.6); set(0, -160, 63.8);
-  for (let j = Math.floor((-190 - W.z0) / W.cellC); j <= (180 - W.z0) / W.cellC; j++) for (let i = Math.floor((-160 - W.x0) / W.cellC); i <= (165 - W.x0) / W.cellC; i++) { const x = W.x0 + i * W.cellC, z = W.z0 + j * W.cellC; for (const [c, P] of VUNG) if (inPoly(P, x, z)) W.cover[j * W.cw + i] = c; }
+  for (let j = Math.floor((-190 - W.z0) / W.cellC); j <= (180 - W.z0) / W.cellC; j++) for (let i = Math.floor((-160 - W.x0) / W.cellC); i <= (165 - W.x0) / W.cellC; i++) { const x = W.x0 + i * W.cellC, z = W.z0 + j * W.cellC; const [u,v]=toL(x,z); if (inField(x,z) || (Math.abs(u)<115 && v>40 && v<166 && v+.4*u<189) || (Math.abs(u)<86 && v>=-22 && v<40)) { W.cover[j * W.cw + i] = LAWN; continue; } for (const [c, P] of VUNG) if (inPoly(P, x, z)) W.cover[j * W.cw + i] = c; }
   for (const [x, z, v] of [[920, 1200, 61.4], [960, 1200, 60.4], [1000, 1200, 63.3], [920, 1240, 61.7], [960, 1240, 60.1], [1000, 1240, 63.5], [960, 1280, 61.7]]) set(x, z, v); /* nghiệm bình phương tối thiểu để đĩa bán kính 15 m phẳng, đổi nút lưới ít nhất */ { let b = -1, bd = 14; const c = W.chunkOf(886, 1217); for (let i = W.bptr[c]; i < W.bptr[c + 1]; i++) { const d = Math.hypot(W.bx[i] - 886, W.bz[i] - 1217); if (d < bd) { bd = d; b = i; } } if (b >= 0) W.bf[b] = 1; }   // căn nhà nhỏ trong vườn hoa: nhà trệt
   // đoạn Trần Hưng Đạo giữa hai cổng: xe không chạy, không cột điện, không cây phố che tượng
   W.closed = new Set(); const n = W.meta.streets.indexOf('Trần Hưng Đạo'), o = [0, 0, 0, 0]; for (const e of W.edgesIn(W.chunkOf(-4, -54))) if (W.en[e] === n) { W.at(e, W.elen[e] / 2, o); if (Math.hypot(o[0] + 4, o[1] + 60) < 40) W.closed.add(e); }
@@ -30,6 +31,9 @@ export function patchWorld(W) {
   W.deck = (x, z) => { if (Math.abs(x - PD.x) < 15 && Math.abs(z - PD.z) < 15) return Math.hypot(x - PD.x, z - PD.z) < PD.san ? PD.y + .14 : -1e9; if (Math.abs(x - QT.x) > 75 || Math.abs(z - QT.z) > 75) return -1e9; const [X, Z] = toL(x, z), A = Math.abs(X); if (A <= QT.XT && Z <= QT.Z0 && Z > QT.ZC - Math.sqrt(QT.RC * QT.RC - X * X) - 1.6) return QT.y + QT.T; if (A < QT.XS && Z < QT.Z1 && Z > QT.Z0) return QT.y + QT.T * (QT.Z1 - Z) / (QT.Z1 - QT.Z0) + .04; return inPoly(QT.san, X, Z) ? QT.y + .11 : -1e9; };
   // vật cản: hộp [X, Z, nửa rộng, nửa sâu, góc] và vòng tròn [X, Z, bán kính] theo trục mẫu
   const L = W.xs = [], box = (X, Z, w, d, t = 0) => { const p = toW(X, Z), c = Math.cos(t), s = Math.sin(t); L.push({ x: p[0], z: p[1], w, d, c: C * c - S * s, s: S * c + C * s }); }, tron = (X, Z, r) => { const p = toW(X, Z); L.push({ x: p[0], z: p[1], r }); };
+  box(...POLE, 2.95, 1.94);
+  box(...OFFICE, 19, 9.5);
+  box(OFFICE[0], OFFICE[1] + 12.2, 9.2, 2.8);
   box(0, .15, 4.0, 4.2); box(0, 5.65, 1.25, .5); for (let i = -6; i <= 6; i++) { const t = i * 4.45 / QT.RC; box(QT.RC * Math.sin(t), QT.ZC - QT.RC * Math.cos(t) + .1, 2.35, 1.5, t); } for (const s of [-1, 1]) { box(s * 21, 13, 9, 2.2); box(s * 30, -1, .3, 12.6); box(s * 12.45, 13.2, .5, 2.0); for (const [x, z, k] of QT.chau) tron(s * x, z, 1.05 * k); } tron(...QT.da, 4.65); tron(...QT.thap, 4.65); for (const [x, z] of QT.den) L.push({ x, z, r: .55 });
   for (const [x, z] of QT.cong) for (const s of [-1, 1]) { const k = 2.75 * s; L.push({ x: x - S * k, z: z + C * k, w: 1.75, d: .14, c: -S, s: C }); }
   L.push({ x: PD.x, z: PD.z, r: PD.R }); for (let i = 0; i < 6; i++) L.push({ x: PD.x + Math.sin(i * 1.0472 + .5) * 13.3, z: PD.z + Math.cos(i * 1.0472 + .5) * 13.3, r: .55 }); for (const s of [-1, 1]) for (const [x, z] of [[43, 6], [49, 14], [53, 23]]) tron(s * x, z, .55);

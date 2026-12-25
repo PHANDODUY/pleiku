@@ -34,7 +34,7 @@ export class Env {
   constructor(scene, renderer, noise) {
     Object.assign(this, { scene, r: renderer, hour: START_HOUR, day: 1, rate: 1 / 60, auto: true, kind: 'nang_nhe', left: 240, flash: 0, nextBolt: 6, onThunder: null, elev: 8, night: 0, exposure: 1, frame: 0, envAge: 1e9 });
     this.w = { cloud: .4, haze: 1, mist: 0, rain: 0, wind: .7, sun: 1, wet: 0, bow: 0, season: 0, hot: 0, storm: 0 };
-    this.look = { key: .88, pow: .62, amb: 1.45, sat: .5, wb: .50 };   // key: mức sáng, pow: mắt thích nghi, amb: ánh sáng trời, sat: độ màu của ánh sáng trời, wb: cân bằng trắng
+    this.look = { key: .88, pow: .62, amb: 1.04, sat: .64, wb: .42 };   // key: mức sáng, pow: mắt thích nghi, amb: ánh sáng trời, sat: độ màu của ánh sáng trời, wb: cân bằng trắng
     this.sd = new T.Vector3(); this.moon = new T.Vector3(); this.key = new T.Vector3(); this.off = new T.Vector2(); this.sunC = [1, 1, 1]; this.atm = new Atmos(2);
     this.half = new Uint16Array(SKY_W * SKY_H * 2 * 4); const lt = this.lut = new T.DataTexture(this.half, SKY_W, SKY_H * 2, T.RGBAFormat, T.HalfFloatType); lt.minFilter = lt.magFilter = T.LinearFilter; G.uSkyLut.value = lt; noise.wrapS = noise.wrapT = T.RepeatWrapping; G.uCloudW.value = noise;
     this.clouds = new Clouds(renderer, noise);
@@ -43,12 +43,20 @@ export class Env {
       fragmentShader: /* glsl */`varying vec3 vD; uniform sampler2D uCA,uCB,uNoise; uniform float uCMix,uFlash,uBow,uStar,uMoonK,uEnv; uniform vec3 uMoon,uSunL,uGroundL; ${SKY_FN}
 vec4 cub(sampler2D t,vec2 q){ vec2 s=vec2(textureSize(t,0)), p=q*s-.5, i=floor(p), f=p-i; f=f*f*(3.-2.*f); return textureLod(t,(i+f+.5)/s,0.); }
 void main(){ vec3 d=normalize(vD), dh=normalize(vec3(d.x,max(d.y,.0005),d.z)); vec3 c=skyLut(dh); vec4 cl=vec4(0.,0.,0.,1.);
-if(d.y>0.){ vec2 q=vec2(atan(d.z,d.x)/6.2831853+.5,sqrt(asin(clamp(d.y,0.,1.))*.6366198)); cl=mix(cub(uCA,q),cub(uCB,q),uCMix); }
+if(d.y>0.){ vec2 q=vec2(atan(d.z,d.x)/6.2831853+.5,sqrt(asin(clamp(d.y,0.,1.))*.6366198)); // Biến thiên nhỏ ở mép mây, cố định trong không gian thay vì bám màn hình.
+  vec2 air=d.xz/(d.y+.23);
+  vec2 grain=texture2D(uNoise,air*.12).rg-.5;
+  grain+=.41*(texture2D(uNoise,air*.55).ba-.5);
+  q+=grain*vec2(.005,.019)*smoothstep(.015,.24,d.y);
+  cl=mix(cub(uCA,q),cub(uCB,q),uCMix); }
 if(uEnv<.5){ float sd=dot(d,uSunDir), r=acos(clamp(sd,-1.,1.))/.0052; if(r<1.6){ float m=sqrt(max(0.,1.-r*r)); c+=uSunL*smoothstep(1.06,.94,r)*(.45+.55*m)*smoothstep(-.012,.004,d.y); }
  float md=dot(d,uMoon); if(uMoonK>.01&&md>.999){ vec3 x=normalize(cross(uMoon,vec3(0.,1.,.01))), y=cross(x,uMoon); vec2 p=vec2(dot(d,x),dot(d,y))/.0068; float a=smoothstep(1.03,.95,length(p)); vec4 n=texture2D(uNoise,p*.09+.3), n2=texture2D(uNoise,p*.31+.6); c+=vec3(.95,.97,1.)*uMoonK*a*(.72+.42*smoothstep(.35,.7,n.r)-.16*n2.g); }
  if(uMoonK>.01) c+=vec3(.55,.68,1.)*uMoonK*(pow(max(md,0.),900.)*.055+pow(max(md,0.),60.)*.006);
  if(uStar>.01&&d.y>0.){ vec3 a=d*230.,i=floor(a); float h=fract(sin(dot(i,vec3(12.99,78.23,37.72)))*43758.55), g=fract(h*913.7), s=smoothstep(.36,.0,length(fract(a)-.5))*step(.9962,h); c+=mix(vec3(1.,.86,.7),vec3(.78,.88,1.),g)*s*uStar*(.12+g*g*.9)*smoothstep(0.,.25,d.y);
   float mw=dot(d,vec3(.62,.35,.7)); vec2 mp=vec2(mw,dot(d,vec3(-.7,.1,.7))); c+=vec3(.10,.115,.17)*uStar*.09*smoothstep(.36,.0,abs(mw))*(.35+texture2D(uNoise,mp*1.3).r)*smoothstep(0.,.3,d.y); } }
+// Khí trời trong xanh hơn ở cao độ lớn, giữ sắc ấm ở chân trời lúc chiều và mây mưa.
+float clear=smoothstep(.01,.43,uSunDir.y)*(1.-uGrey.w);
+c*=mix(vec3(1.),vec3(.54,.85,1.19),clear*smoothstep(.01,.44,d.y));
 c=c*cl.a+cl.rgb; c+=vec3(.62,.72,1.)*uFlash*(.25+(1.-cl.a)*1.6);
 if(uBow>.01&&d.y>-.01){ float a=degrees(acos(clamp(dot(d,-uSunDir),-1.,1.))), t=(a-40.4)/2.2, t2=(a-50.6)/3.2; vec3 b=vec3(0.); if(t>-.3&&t<1.3) b=clamp(vec3(1.-abs(t-1.)*2.1,1.-abs(t-.52)*2.3,1.-abs(t-.08)*2.3),0.,1.); if(t2>-.3&&t2<1.3) b+=.22*clamp(vec3(1.-abs(t2)*2.1,1.-abs(t2-.5)*2.3,1.-abs(t2-.95)*2.3),0.,1.); c+=(b*.17+vec3(.028)*step(a,40.4))*uBow*smoothstep(-.02,.08,d.y); }
 if(d.y<0.) c=mix(c,uGroundL,uEnv>.5?smoothstep(.02,-.10,d.y):smoothstep(0.,-.05,d.y)*.6); gl_FragColor=vec4(c,0.); }` }));
@@ -99,7 +107,7 @@ if(d.y<0.) c=mix(c,uGroundL,uEnv>.5?smoothstep(.02,-.10,d.y):smoothstep(0.,-.05,
     this.u.uGroundL.value.set(...gr); this.u.uSunL.value.set(...st.map(v => v * 950 * w.sun)); this.u.uMoonK.value = mk * .9; this.u.uStar.value = smooth(-6, -13, el) * (1 - grey) * .5; this.u.uFlash.value = fl * .8; this.u.uBow.value = w.bow * sat(el / 5) * (el < 42 ? 1 : 0) * .5 * clearSun / 3;
 
     // không khí và sương
-    const dawn = smooth(4.4, 5.6, this.hour) * (1 - smooth(6.9, 8.4, this.hour)), mist = Math.max(w.mist, dawn * .42), hk = w.haze * (1 + dawn * 1.1); G.uBeta.value.set(9.5e-6 + 4.6e-5 * hk, 1.95e-5 + 4.7e-5 * hk, 4.3e-5 + 4.9e-5 * hk);
+    const dawn = smooth(4.4, 5.6, this.hour) * (1 - smooth(6.9, 8.4, this.hour)), mist = Math.max(w.mist, dawn * .42), hk = w.haze * (1 + dawn * 1.1); G.uBeta.value.set(3.4e-5 + 4.6e-5 * hk, 6.3e-5 + 4.7e-5 * hk, 1.13e-4 + 4.9e-5 * hk);
     G.uMist.value.set(mist * .0052 + w.rain * .0006, .034 - .016 * w.mist, this.fogY ?? 60, .62); G.uMistC.value.set(...mixE.map(v => v / Math.PI * .92));
     // Phơi sáng cơ sở như máy đo sáng: trung bình có trọng số của mặt đất, tường và bầu trời, đưa về mức xám trung bình.
     // Số mũ dưới 1 để trưa vẫn sáng hơn chiều, như mắt người thích nghi một phần. Trưa khoảng 1,19; 16:45 khoảng 1,85.

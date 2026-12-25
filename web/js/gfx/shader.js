@@ -92,7 +92,7 @@ float sunShadow(vec3 wp,vec3 n,float ndl,vec2 frag){ return 1.; }
 #if CLOUD_SHADOW == 1
 uniform sampler2D uCloudW; uniform vec4 uCloudP;
 float cloudCov(vec2 p){ float a=texture2D(uCloudW,p/21000.).r, b=texture2D(uCloudW,p/6700.+.37).g; return a*.68+b*.32; }
-float cloudShade(vec3 wp){ vec2 p=wp.xz+uKeyDir.xz/max(uKeyDir.y,.12)*2100.+uCloudP.xy; float c=cloudCov(p), k=1.-uCloudP.z; return mix(1.,.24,smoothstep(k-.03,k+.12,c)*uCloudP.w); }
+float cloudShade(vec3 wp){ vec2 p=wp.xz+uKeyDir.xz/max(uKeyDir.y,.12)*2100.+uCloudP.xy; float c=cloudCov(p), k=1.-uCloudP.z; return mix(1.,.48,smoothstep(k-.03,k+.12,c)*uCloudP.w); }
 #else
 float cloudShade(vec3 wp){ return 1.; }
 #endif

@@ -1,4 +1,5 @@
 // Địa hình nhiều mức chi tiết (CDLOD): cây tứ phân chọn ô trên CPU, độ cao nội suy B-spline trong vertex shader, khớp với World.H
+import { LAWN_GLSL } from './square-layout.js';
 import { T, G, standard } from '../gfx/shader.js';
 import { CLS } from './ground.js';
 import { MU, MAT_FN } from '../gfx/mats.js';
@@ -24,7 +25,8 @@ vec4 bs(float f){ float a=1.-f; vec4 w; w.x=a*a*a/6.; w.y=(3.*f*f*f-6.*f*f+4.)/6
 float HH(vec2 p){ vec2 q=(p-uHg.xy)/uHg.z,b=floor(q); ivec2 i=ivec2(b)-1; vec4 wx=bs(q.x-b.x),wy=bs(q.y-b.y); float s=0.; for(int j=0;j<4;j++) s+=wy[j]*dot(wx,vec4(hT(i+ivec2(0,j)),hT(i+ivec2(1,j)),hT(i+ivec2(2,j)),hT(i+ivec2(3,j)))); return s; }`,
       vBegin: `vec2 g_=position.xz, w_=aT.xy+g_*aT.z; float d_=length(vec3(w_.x-uCamR.x,uCamR.y,w_.y-uCamR.z)), m_=clamp((d_/aT.w-.8)/.18,0.,1.); g_-=fract(g_*.5)*2.*m_; w_=aT.xy+g_*aT.z; transformed=vec3(w_.x,HH(w_+uOrg),w_.y); vLv=aT.z;`,
       vNormal: `objectNormal=vec3(0.,1.,0.);`,
-      fPars: `uniform sampler2D uCov,uNrm,uNoise,uFar,uGm; uniform vec4 uCg,uHg,uFr,uGmO; uniform vec2 uCs,uHs; uniform vec4 uCa[15],uCb[15],uCc[15]; uniform float uCk[15],uCq[15]; varying float vLv; vec3 gN; ${MAT_FN}
+      fPars: `${LAWN_GLSL}
+uniform sampler2D uCov,uNrm,uNoise,uFar,uGm; uniform vec4 uCg,uHg,uFr,uGmO; uniform vec2 uCs,uHs; uniform vec4 uCa[15],uCb[15],uCc[15]; uniform float uCk[15],uCq[15]; varying float vLv; vec3 gN; ${MAT_FN}
 int cv(ivec2 p){ return int(texelFetch(uCov,clamp(p,ivec2(0),ivec2(uCs)-1),0).r*255.+.5); }
 // ba vật liệu cho mỗi lớp phủ, pha theo độ cao bề mặt: t quyết định a hay b, u quyết định mảng vật liệu thứ ba
 Mt cls(int c,vec2 P,vec2 gx,vec2 gy,float t,float z,float u){ float k=1.-uCk[c], m=smoothstep(k-.16,k+.16,t); vec4 A=uCa[c],B=uCb[c]; Mt a,b; if(m<.97){ a=mtn(int(A.w+.5),P,gx,gy,z); a.c*=A.rgb; } if(m>.03){ b=mtn(int(B.w+.5),P,gx,gy,fract(z+.37)); b.c*=B.rgb; if(m>=.97) a=b; else a=mBlend(a,b,m); }
@@ -48,6 +50,24 @@ if(dst<14.){ float dk=1.-smoothstep(5.,14.,dst); vec2 p2=P*4.7+nS.rg*.3; vec4 a2
 #endif
 vec3 c=m.c; c*=.80+.42*nL.g; c*=mix(vec3(1.),mix(vec3(1.10,1.02,.86),vec3(.90,1.0,.94),nL.b),.7); c*=.86+.28*nM.g;
 if(ca==3||ca==8){ float r=sin((P.x*.55+P.y*.84+nM.r*1.5)*(ca==3?4.2:3.2)); c=mix(c,ca==8?c*.5:vec3(.05,.085,.022),smoothstep(.2,.9,r)*(ca==3?.55:.5)*(1.-smoothstep(160.,600.,dst))); }
+// Lát lối đi theo địa hình, lọc mép theo kích thước điểm ảnh khi nhìn xiên.
+vec2 lawn=sqLocal(P), ls=vec2(length(gx),length(gy));
+if(sqInside(lawn)){
+  float edge=sqGrass(lawn), bw=clamp(.42*max(ls.x,ls.y),.016,.82);
+  float k=smoothstep(-bw,bw,edge+(nS.a-.5)*.058);
+  vec2 slab=vec2(.56,.56), joints=(.5-abs(fract(lawn/slab)-.5))*slab;
+  float seam=1.-smoothstep(.003,.003+bw,min(joints.x,joints.y));
+  float line=1.-smoothstep(.045,.065+bw,abs(edge+.085));
+  float variety=textureLod(uNoise,(floor(lawn/slab)+.5)*.031,0.).g;
+  vec3 stone=mix(vec3(.39,.275,.192),vec3(.172,.083,.054),line);
+  stone*=(.83+.21*nM.r+.15*nS.g)*mix(1.,.80+.36*variety-.28*seam,1.-smoothstep(9.,60.,dst));
+  vec3 turf=c*vec3(.72,1.12,.82);
+  turf=mix(turf,vec3(.075,.162,.045)*(.64+.61*nM.g),.28);
+  turf*=.87+.13*smoothstep(.0,.26,edge);
+  c=mix(stone,turf,k);
+  m.n*=mix(.15,1.,k);
+  m.r=mix(.51,m.r,k);
+}
 if(inF&&dst>250.){ vec2 fu=(P-uFr.xy)/uFr.zw; vec3 fc=texture2D(uFar,vec2(fu.x,1.-fu.y)).rgb; c=mix(c,fc*(.80+.40*nM.g),smoothstep(260.,760.,dst)); }
 float nk=1.-smoothstep(25.,140.,dst), pud=uWet*smoothstep(.62,.40,m.h*.35+nM.g*.8); c*=mix(1.,.46,uWet*.85); gAO=mix(1.,.5+.5*m.h,nk*.8); diffuseColor.rgb=c; roughnessFactor=mix(mix(m.r,.42,uWet*.7),.07,pud*step(sl,.12)); vec2 tn=m.n*(1.-pud*.9)*mix(.45,1.,nk); vec3 Nw=normalize(vec3(gN.x+tn.x,gN.y,gN.z+tn.y)); normal=normalize((viewMatrix*vec4(Nw,0.)).xyz);`,
     });

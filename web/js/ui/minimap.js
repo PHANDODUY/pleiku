@@ -1,9 +1,11 @@
+import { squareMap } from './square-map.js';
 // Bản đồ nhỏ: vẽ từ mạng đường thật. Lớp nền vẽ sẵn cho vùng 640 m quanh xe, mỗi khung hình chỉ xoay và dán lại.
 const R = 320, N = 512, COL = ['#c9ced2', '#c9ced2', '#a9b0b6', '#98a0a7', '#79828a', '#79828a', '#626b73', '#6b5648', '#55605c'], ZOOM = [120, 190, 300];
 export class MiniMap {
   constructor(cv, W) { this.cv = cv; this.W = W; this.base = document.createElement('canvas'); this.base.width = this.base.height = N; this.bx = 1e9; this.bz = 1e9; this.zoom = 0; this.n = 0; }
   draw(x, z) { // lớp nền: hồ, đường
     const W = this.W, g = this.base.getContext('2d'), k = N / (2 * R), X = v => (v - this.bx + R) * k, Z = v => (v - this.bz + R) * k; this.bx = x; this.bz = z; g.fillStyle = '#1d242a'; g.fillRect(0, 0, N, N); const cl = { 7: '#2f5f80', 14: '#2c3f33', 4: '#26382e', 3: '#2c4030', 13: '#3a4046' }, C = W.cellC, st = Math.max(1, C * k); for (let q = Math.floor((x - R - W.x0) / C); q <= (x + R - W.x0) / C; q++) for (let r = Math.floor((z - R - W.z0) / C); r <= (z + R - W.z0) / C; r++) { const c = cl[W.coverAt(W.x0 + q * C, W.z0 + r * C)]; if (c) { g.fillStyle = c; g.fillRect(X(W.x0 + (q - .5) * C), Z(W.z0 + (r - .5) * C), st + 1, st + 1); } }
+    squareMap(g,X,Z,k);
     const E = new Set(); for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) for (const e of W.edgesIn(W.chunkOf(x + i * R / 2, z + j * R / 2))) E.add(e); g.lineCap = g.lineJoin = 'round'; for (const pass of [0, 1]) for (const e of [...E].sort((a, b) => W.ec[b] - W.ec[a])) { const c = W.ec[e]; if (c === 8 && !pass) continue; g.beginPath(); for (let i = W.eptr[e]; i < W.eptr[e + 1]; i++) i === W.eptr[e] ? g.moveTo(X(W.px[i]), Z(W.pz[i])) : g.lineTo(X(W.px[i]), Z(W.pz[i])); const w = Math.max(c > 5 ? 1.6 : 3, W.ew[e] * k * 1.25); g.lineWidth = pass ? w : w + 2.4; g.strokeStyle = pass ? COL[c] : 'rgba(12,16,19,.75)'; g.stroke(); }
   }
   update(x, z, yaw, marks = [], face = yaw, path) {

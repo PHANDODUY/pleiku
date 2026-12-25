@@ -52,7 +52,7 @@ export class Plants {
   constructor(scene, assets) {
     this.scene = scene; this.as = assets; this.pool = {}; this.near = []; this.q = 1; this.org = new T.Vector3(1e9, 0, 0); this.fr = new T.Frustum(); this.m4 = new T.Matrix4(); this.sph = new T.Sphere(); this.now = 0; this.on = true;
     this.sp = {}; SPECIES.forEach((s, i) => { this.sp[s.id] = { ...s, i, state: 'idle', used: 0 }; });
-    const g = () => ({ value: null }); this.u = { uLA: g(), uLN: g(), uBA: g(), uBN: g(), uIA: g(), uIN: g(), uSz: { value: SPECIES.map(s => new T.Vector4(s.R, s.H, s.imp, 0)) }, uImpR: { value: LODS[2] }, uLeaf: { value: new T.Vector4(.74, 1.12, 0, 0) }, uRho: { value: Array.from({ length: 32 }, (_, i) => new T.Vector4(...[0, 1, 2, 3].map(k => RHO.leaf[i * 4 + k] ?? .5))) } }; this.materials(); this.far();
+    const g = () => ({ value: null }); this.u = { uLA: g(), uLN: g(), uBA: g(), uBN: g(), uIA: g(), uIN: g(), uSz: { value: SPECIES.map(s => new T.Vector4(s.R, s.H, s.imp, 0)) }, uImpR: { value: LODS[2] }, uLeaf: { value: new T.Vector4(.86, 1.04, 0, 0) }, uRho: { value: Array.from({ length: 32 }, (_, i) => new T.Vector4(...[0, 1, 2, 3].map(k => RHO.leaf[i * 4 + k] ?? .5))) } }; this.materials(); this.far();
   }
   async load(size, aniso) {
     const s = size >= 2048 ? ['512', '1k', '256'] : size >= 1024 ? ['256', '512', '256'] : ['256', '512', '128'], V = 'textures/vegetation/', C = T.ClampToEdgeWrapping, a = Math.min(aniso, 8); if (this.size === s.join()) return; const old = this.ids;

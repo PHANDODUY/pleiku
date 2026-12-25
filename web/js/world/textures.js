@@ -1,4 +1,5 @@
 // Toàn bộ texture được vẽ bằng mã khi vào game: không tải ảnh nào từ ngoài.
+import { drawStreetArt } from './street-art.js';
 import { T } from '../gfx/shader.js';
 import { hash, rng, clamp, lerp } from '../core/util.js';
 import { CELL, SIGNS, BIG, bigRow } from './atlas.js';
@@ -138,6 +139,7 @@ function signs(S) {
     const w = W * 2, x = (i % 4) * w, y = bigRow(i) * H, [bg, fg, sub] = B[s] || ['#7a1f2b', '#ffe9b0', '']; g.save(); g.beginPath(); g.rect(x, y, w, H); g.clip(); g.fillStyle = bg; g.fillRect(x, y, w, H); g.strokeStyle = fg; g.globalAlpha = .6; g.lineWidth = 2 * k; g.strokeRect(x + 4 * k, y + 4 * k, w - 8 * k, H - 8 * k); g.globalAlpha = 1; g.fillStyle = fg;
     const script = s === 'La La Land' || s.startsWith('U-ories'); if (script) { g.font = `italic 700 ${42 * k}px "Brush Script MT","Segoe Script",cursive,${FONT}`; g.fillText(s, x + w / 2, y + (sub ? 27 : 33) * k); } else fit(g, s, x + w / 2, y + (sub ? 26 : 33) * k, w - 34 * k, 38 * k, 900); if (sub) { g.globalAlpha = .85; fit(g, sub, x + w / 2, y + 52 * k, w - 60 * k, 11.5 * k, 600); } if (s === 'CYBERCORE') { g.fillStyle = '#ff2a2a'; g.fillRect(x + 20 * k, y + 57 * k, w - 40 * k, 2.5 * k); } g.restore();
   });
+  drawStreetArt(g,k);
   const t = new T.CanvasTexture(cv); return tex(t, { srgb: true, aniso: 8 });
 }
 
