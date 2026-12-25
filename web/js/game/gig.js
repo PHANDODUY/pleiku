@@ -1,0 +1,9 @@
+// Biểu diễn guitar: người đi đường dừng lại xem, vỗ tay, bỏ tiền; bạn bè ngồi quanh; điểm kỹ năng guitar 1..100. Nhạc chỉ phát từ tệp người chơi tự thêm (ui/music.js).
+export class Gig {
+  constructor(app) { this.a = app; app.sys.push(this); this.t = 0; }
+  update(dt) {
+    const a = this.a, c = a.act.cur, id = c && c.e.id, on = c && c.e.cam && c.ph === 'lap'; if (!on) { if (this.on) this.end(); return; } if (!this.on) { this.on = id; this.t = 0; this.tip = 0; this.n = 0; this.tm = 4; this.lv = a.S.level(a.set.nv, 'guitar').l; if (a.music) a.music.play(); } this.t += dt; this.tm -= dt; const p = a.me.w.p, pho = id === 'dan_pho', L = this.lv;
+    if (this.tm < 0) { this.tm = 5 + Math.random() * 5; if (pho && a.traffic && a.traffic.on) { const n = a.traffic.P.filter(q => q.go && q.go.fx === p.x).length, max = Math.min(9, 2 + Math.floor(L / 11)); if (n < max) a.traffic.call(1 + (Math.random() * 2 | 0), p.x, p.z, { r: 2.7, t: 26, face: a.me.w.yaw }); this.n = a.traffic.P.filter(q => q.go && q.go.at && q.go.fx === p.x).length; if (this.n && Math.random() < .30 + L * .006) { const v = [5000, 10000, 10000, 20000, 20000, 50000][Math.min(5, Math.random() * (3 + L / 25) | 0)]; this.tip += v; a.S.money(a.set.nv, v, 'Tiền biểu diễn'); a.au.tone(1318, .09, .05, 'triangle'); a.au.tone(1760, .16, .05, 'triangle', 1760, .08); a.S.stat1('bieudien', v); } } a.S.xp(a.set.nv, 'guitar', pho ? 3 : 2); if (pho) a.S.d.danh = Math.min(100, a.S.d.danh + .1); const F = a.friends ? a.friends.close(6) : []; for (const f of F) a.S.befriend(a.set.nv, f.id, .35); }
+  }
+  end() { const a = this.a; if (a.music) a.music.stop(); if (this.t > 6) { const l = a.S.level(a.set.nv, 'guitar'); a.hud.note('guitar', 'Guitar cấp ' + l.l + '/100', this.tip ? 'Khán giả cho ' + (this.tip / 1000) + ' nghìn đồng' : Math.round(l.k * 100) + '% tới cấp sau'); if (a.missions) a.missions.event('gig', { id: this.on, t: this.t, tip: this.tip }); } this.on = null; }
+}

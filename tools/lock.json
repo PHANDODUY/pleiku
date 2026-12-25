@@ -1,0 +1,5621 @@
+{
+ "ambientcg/AsphaltDamageSet001": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 5049956,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "mặt đất",
+  "title": "AsphaltDamageSet001",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=AsphaltDamageSet001",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/AsphaltDamageSet002": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 4406635,
+  "files": 12,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "mặt đất",
+  "title": "AsphaltDamageSet002",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=AsphaltDamageSet002",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/Foliage001": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 3897823,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "lá, cỏ",
+  "title": "Foliage001",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Foliage001",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/Foliage002": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 3187217,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "lá, cỏ",
+  "title": "Foliage002",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Foliage002",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/Foliage003": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 3209925,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "lá, cỏ",
+  "title": "Foliage003",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Foliage003",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/Foliage006": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 2277728,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "lá, cỏ",
+  "title": "Foliage006",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Foliage006",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/Foliage007": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 2703415,
+  "files": 12,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "lá, cỏ",
+  "title": "Foliage007",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Foliage007",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/Foliage008": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 2858127,
+  "files": 12,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "lá, cỏ",
+  "title": "Foliage008",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Foliage008",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/Grass001": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 10708129,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "mặt đất",
+  "title": "Grass001",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Grass001",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/Grass002": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 10639953,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "mặt đất",
+  "title": "Grass002",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Grass002",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/Grass003": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 10725859,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "mặt đất",
+  "title": "Grass003",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Grass003",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/Grass004": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 28224278,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu GRASS",
+  "title": "Grass004",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Grass004",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/GRASS"
+  ]
+ },
+ "ambientcg/Grass005": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 10440517,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "mặt đất",
+  "title": "Grass005",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Grass005",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/Grass006": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 10399737,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "mặt đất",
+  "title": "Grass006",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Grass006",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/Grass007": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 10166259,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "mặt đất",
+  "title": "Grass007",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Grass007",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/Grass008": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 10045750,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "mặt đất",
+  "title": "Grass008",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Grass008",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/Ground022": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 10443693,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "mặt đất",
+  "title": "Ground022",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Ground022",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/Ground023": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 10509319,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "mặt đất",
+  "title": "Ground023",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Ground023",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/Ground026": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 9454748,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "mặt đất",
+  "title": "Ground026",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Ground026",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/Ground027": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 6886072,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "mặt đất",
+  "title": "Ground027",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Ground027",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/Ground029": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 9393566,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "mặt đất",
+  "title": "Ground029",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Ground029",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/Ground037": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 25898206,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu DRYGRASS",
+  "title": "Ground037",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Ground037",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/DRYGRASS"
+  ]
+ },
+ "ambientcg/Ground039": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 9690948,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "mặt đất",
+  "title": "Ground039",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Ground039",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/Ground042": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 10757864,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "mặt đất",
+  "title": "Ground042",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Ground042",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/Ground048": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 10652881,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "mặt đất",
+  "title": "Ground048",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Ground048",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/Ground049A": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 8296476,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "mặt đất",
+  "title": "Ground049A",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Ground049A",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/Ground051": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 8266078,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "mặt đất",
+  "title": "Ground051",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Ground051",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/Ground052": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 6959533,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "mặt đất",
+  "title": "Ground052",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Ground052",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/Ground054": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 8672929,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "mặt đất",
+  "title": "Ground054",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Ground054",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/Ground063": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 10082605,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "mặt đất",
+  "title": "Ground063",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Ground063",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/Ground066": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 10098712,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "mặt đất",
+  "title": "Ground066",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Ground066",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/Ground068": {
+  "status": "RENDER VERIFIED",
+  "type": "atlas",
+  "bytes": 10146879,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "mặt đất",
+  "title": "Ground068",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Ground068",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/MOSS"
+  ]
+ },
+ "ambientcg/Ground070": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 9866808,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "mặt đất",
+  "title": "Ground070",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Ground070",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/Ground080": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 6926144,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "mặt đất",
+  "title": "Ground080",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Ground080",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/Ground103": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 9594519,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "mặt đất",
+  "title": "Ground103",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Ground103",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/Ground104": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 9756525,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "mặt đất",
+  "title": "Ground104",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Ground104",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/Ground106": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 9707806,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "mặt đất",
+  "title": "Ground106",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Ground106",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/Ground107": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 9785991,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "mặt đất",
+  "title": "Ground107",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Ground107",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/Ground108": {
+  "status": "RENDER VERIFIED",
+  "type": "atlas",
+  "bytes": 9833452,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "mặt đất",
+  "title": "Ground108",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Ground108",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/STONY"
+  ]
+ },
+ "ambientcg/Ground109": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 9099035,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "mặt đất",
+  "title": "Ground109",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Ground109",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/Ground110": {
+  "status": "RENDER VERIFIED",
+  "type": "atlas",
+  "bytes": 10413070,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "mặt đất",
+  "title": "Ground110",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Ground110",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/GRAVEL"
+  ]
+ },
+ "ambientcg/Ground111": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 9759698,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "mặt đất",
+  "title": "Ground111",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Ground111",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/Ground112": {
+  "status": "RENDER VERIFIED",
+  "type": "atlas",
+  "bytes": 9762840,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "mặt đất",
+  "title": "Ground112",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=Ground112",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/ROADSIDE"
+  ]
+ },
+ "ambientcg/LeafSet004": {
+  "status": "RENDER VERIFIED",
+  "type": "atlas",
+  "bytes": 4111659,
+  "files": 12,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "lá, cỏ",
+  "title": "LeafSet004",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=LeafSet004",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/vegetation/bode",
+   "models/vegetation/hoagiay"
+  ]
+ },
+ "ambientcg/LeafSet005": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 3256672,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "lá, cỏ",
+  "title": "LeafSet005",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=LeafSet005",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/LeafSet009": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 5019302,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "lá, cỏ",
+  "title": "LeafSet009",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=LeafSet009",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/LeafSet010": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 3859992,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "lá, cỏ",
+  "title": "LeafSet010",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=LeafSet010",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/LeafSet013": {
+  "status": "RENDER VERIFIED",
+  "type": "atlas",
+  "bytes": 2264541,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "lá, cỏ",
+  "title": "LeafSet013",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=LeafSet013",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/vegetation/xoai",
+   "models/vegetation/bamboo",
+   "models/vegetation/palm"
+  ]
+ },
+ "ambientcg/LeafSet014": {
+  "status": "RENDER VERIFIED",
+  "type": "atlas",
+  "bytes": 3866234,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "lá, cỏ",
+  "title": "LeafSet014",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=LeafSet014",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/vegetation/che",
+   "models/vegetation/hoagiay"
+  ]
+ },
+ "ambientcg/LeafSet015": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 4354955,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "lá, cỏ",
+  "title": "LeafSet015",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=LeafSet015",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/LeafSet016": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 4149092,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "lá, cỏ",
+  "title": "LeafSet016",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=LeafSet016",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/LeafSet017": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 3904587,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "lá, cỏ",
+  "title": "LeafSet017",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=LeafSet017",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/LeafSet018": {
+  "status": "RENDER VERIFIED",
+  "type": "atlas",
+  "bytes": 2826542,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "lá, cỏ",
+  "title": "LeafSet018",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=LeafSet018",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/vegetation/banglang",
+   "models/vegetation/coffee",
+   "models/vegetation/banana"
+  ]
+ },
+ "ambientcg/LeafSet019": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 5542505,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "lá, cỏ",
+  "title": "LeafSet019",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=LeafSet019",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/LeafSet021": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 2763135,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "lá, cỏ",
+  "title": "LeafSet021",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=LeafSet021",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/LeafSet022": {
+  "status": "RENDER VERIFIED",
+  "type": "atlas",
+  "bytes": 4310590,
+  "files": 12,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "lá, cỏ",
+  "title": "LeafSet022",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=LeafSet022",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/vegetation/tall"
+  ]
+ },
+ "ambientcg/LeafSet023": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 5727829,
+  "files": 12,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "lá, cỏ",
+  "title": "LeafSet023",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=LeafSet023",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/LeafSet024": {
+  "status": "RENDER VERIFIED",
+  "type": "atlas",
+  "bytes": 4742307,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "lá, cỏ",
+  "title": "LeafSet024",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=LeafSet024",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/vegetation/hedge"
+  ]
+ },
+ "ambientcg/LeafSet025": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 5087072,
+  "files": 12,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "lá, cỏ",
+  "title": "LeafSet025",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=LeafSet025",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/LeafSet026": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 3057099,
+  "files": 12,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "lá, cỏ",
+  "title": "LeafSet026",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=LeafSet026",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/LeafSet027": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 4683223,
+  "files": 12,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "lá, cỏ",
+  "title": "LeafSet027",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=LeafSet027",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/LeafSet028": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 3180441,
+  "files": 12,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "lá, cỏ",
+  "title": "LeafSet028",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=LeafSet028",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/LeafSet029": {
+  "status": "RENDER VERIFIED",
+  "type": "atlas",
+  "bytes": 3998964,
+  "files": 12,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "lá, cỏ",
+  "title": "LeafSet029",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=LeafSet029",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/vegetation/daquy"
+  ]
+ },
+ "ambientcg/LeafSet030": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 4044821,
+  "files": 12,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "lá, cỏ",
+  "title": "LeafSet030",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=LeafSet030",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/ScatteredLeaves001": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 9918718,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "lá, cỏ",
+  "title": "ScatteredLeaves001",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=ScatteredLeaves001",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/ScatteredLeaves008": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 9695562,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "lá, cỏ",
+  "title": "ScatteredLeaves008",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=ScatteredLeaves008",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "ambientcg/ScatteredLeaves009": {
+  "status": "VALIDATED",
+  "type": "atlas",
+  "bytes": 10945515,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1K",
+  "use": "lá, cỏ",
+  "title": "ScatteredLeaves009",
+  "author": "Lennart Demes (ambientCG)",
+  "url": "https://ambientcg.com/view?id=ScatteredLeaves009",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "makehuman/makehuman": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 134051446,
+  "files": 1577,
+  "date": "2026-12-24",
+  "res": "",
+  "use": "thân người, bộ xương, các bản nặn dáng và nét mặt",
+  "title": "MakeHuman – phần dữ liệu (base mesh, targets, rig)",
+  "author": "MakeHuman Community",
+  "url": "https://github.com/makehumancommunity/makehuman",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "characters/duccong",
+   "characters/duyno",
+   "characters/npc_bac_trai",
+   "characters/npc_co_hang",
+   "characters/npc_nam_somi",
+   "characters/npc_nam_tre",
+   "characters/npc_nu_nang",
+   "characters/npc_nu_tre",
+   "characters/npc_nu_vp",
+   "characters/npc_tai_xe",
+   "characters/rom",
+   "characters/tienno",
+   "models/landmarks/quang_truong"
+  ]
+ },
+ "polyhaven/Barrel_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 692947,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Barrel_01",
+  "author": "Jorge Camacho",
+  "url": "https://polyhaven.com/a/Barrel_01",
+  "license": "CC0 1.0",
+  "raw_tris": 2682,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/thung_phuy_1"
+  ]
+ },
+ "polyhaven/Camera_01": {
+  "status": "VALIDATED",
+  "type": "model",
+  "bytes": 2439882,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Camera 01",
+  "author": "Rajil Jose Macatangay",
+  "url": "https://polyhaven.com/a/Camera_01",
+  "license": "CC0 1.0",
+  "raw_tris": 26987,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "polyhaven/CoffeeCart_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 1835504,
+  "files": 8,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Coffee Cart 01",
+  "author": "Joe Seabuhr",
+  "url": "https://polyhaven.com/a/CoffeeCart_01",
+  "license": "CC0 1.0",
+  "raw_tris": 27659,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/xe_ca_phe"
+  ]
+ },
+ "polyhaven/Television_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 531294,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Television 01",
+  "author": "Gabriel Radić",
+  "url": "https://polyhaven.com/a/Television_01",
+  "license": "CC0 1.0",
+  "raw_tris": 1918,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/tivi"
+  ]
+ },
+ "polyhaven/WetFloorSign_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 266447,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đường phố, hạ tầng",
+  "title": "Wet Floor Sign 01",
+  "author": "Fran Calvente",
+  "url": "https://polyhaven.com/a/WetFloorSign_01",
+  "license": "CC0 1.0",
+  "raw_tris": 228,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/bien_san_uot"
+  ]
+ },
+ "polyhaven/WoodenTable_01": {
+  "status": "VALIDATED",
+  "type": "model",
+  "bytes": 554348,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "bàn ghế quán, vỉa hè",
+  "title": "Wooden Table 01",
+  "author": "Ethan Place",
+  "url": "https://polyhaven.com/a/WoodenTable_01",
+  "license": "CC0 1.0",
+  "raw_tris": 952,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "polyhaven/anthurium_botany_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 3285901,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "cỏ, hoa, cây bụi, cây cảnh",
+  "title": "Anthurium Botany 01",
+  "author": "Rob Tuytel, Rico Cilliers",
+  "url": "https://polyhaven.com/a/anthurium_botany_01",
+  "license": "CC0 1.0",
+  "raw_tris": 4134,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/hong_mon"
+  ]
+ },
+ "polyhaven/asphalt_02": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 13421165,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu ASPHCRACK",
+  "title": "Asphalt 02",
+  "author": "Rob Tuytel",
+  "url": "https://polyhaven.com/a/asphalt_02",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/ASPHCRACK"
+  ]
+ },
+ "polyhaven/asphalt_04": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 14819025,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu ASPHOLD",
+  "title": "Asphalt 04",
+  "author": "Jenelle van Heerden, Sergej Majboroda",
+  "url": "https://polyhaven.com/a/asphalt_04",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/ASPHOLD"
+  ]
+ },
+ "polyhaven/bamboo_wall_02": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 13006415,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu BAMBOO",
+  "title": "Bamboo Wall 02",
+  "author": "Amal Kumar",
+  "url": "https://polyhaven.com/a/bamboo_wall_02",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/vegetation/bamboo",
+   "models/vegetation/banana",
+   "mat/BAMBOO"
+  ]
+ },
+ "polyhaven/bananas": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 2479500,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Bananas",
+  "author": "Alexander Shulha",
+  "url": "https://polyhaven.com/a/bananas",
+  "license": "CC0 1.0",
+  "raw_tris": 46868,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/nai_chuoi"
+  ]
+ },
+ "polyhaven/bark_debris_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 8067781,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đá, đất rừng",
+  "title": "Bark Debris 01",
+  "author": "Greg Zaal, Jenelle van Heerden",
+  "url": "https://polyhaven.com/a/bark_debris_01",
+  "license": "CC0 1.0",
+  "raw_tris": 362632,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/nature/vo_cay_1",
+   "models/nature/vo_cay_2"
+  ]
+ },
+ "polyhaven/barrel_03": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 574136,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Barrel 03",
+  "author": "Serhii Khromov",
+  "url": "https://polyhaven.com/a/barrel_03",
+  "license": "CC0 1.0",
+  "raw_tris": 1473,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/thung_phuy_2"
+  ]
+ },
+ "polyhaven/belfast_sunset_puresky": {
+  "status": "VALIDATED",
+  "type": "hdri",
+  "bytes": 1190247,
+  "files": 1,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "tham chiếu ánh sáng, trang xem tài nguyên",
+  "title": "Belfast Sunset (Pure Sky)",
+  "author": "Greg Zaal, Dimitrios Savva, Jarod Guest",
+  "url": "https://polyhaven.com/a/belfast_sunset_puresky",
+  "license": "CC0 1.0",
+  "raw_tris": null,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "polyhaven/boulder_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 5771986,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đá, đất rừng",
+  "title": "Boulder 01",
+  "author": "Rico Cilliers",
+  "url": "https://polyhaven.com/a/boulder_01",
+  "license": "CC0 1.0",
+  "raw_tris": 123976,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/nature/da_1"
+  ]
+ },
+ "polyhaven/brown_mud_02": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 10258927,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu SHORE",
+  "title": "Brown Mud 02",
+  "author": "Rob Tuytel",
+  "url": "https://polyhaven.com/a/brown_mud_02",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/SHORE"
+  ]
+ },
+ "polyhaven/brown_mud_leaves_01": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 18252024,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu PATCHY",
+  "title": "Brown Mud Leaves 01",
+  "author": "Rob Tuytel",
+  "url": "https://polyhaven.com/a/brown_mud_leaves_01",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/PATCHY"
+  ]
+ },
+ "polyhaven/calathea_orbifolia_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 1933491,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "cỏ, hoa, cây bụi, cây cảnh",
+  "title": "Calathea Orbifolia 01",
+  "author": "Rob Tuytel, Rico Cilliers",
+  "url": "https://polyhaven.com/a/calathea_orbifolia_01",
+  "license": "CC0 1.0",
+  "raw_tris": 16688,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/trau_ba",
+   "models/props/tran_bi"
+  ]
+ },
+ "polyhaven/cardboard_box_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 2168437,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Cardboard Box 01",
+  "author": "Rahul Chaudhary",
+  "url": "https://polyhaven.com/a/cardboard_box_01",
+  "license": "CC0 1.0",
+  "raw_tris": 16952,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/thung_giay"
+  ]
+ },
+ "polyhaven/celandine_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 1822066,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "cỏ, hoa, cây bụi, cây cảnh",
+  "title": "Celandine 01",
+  "author": "Rob Tuytel, Rico Cilliers",
+  "url": "https://polyhaven.com/a/celandine_01",
+  "license": "CC0 1.0",
+  "raw_tris": 1746764,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "herb/flowers"
+  ]
+ },
+ "polyhaven/cement_bag": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 1448049,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Cement Bag",
+  "author": "PierreB3D",
+  "url": "https://polyhaven.com/a/cement_bag",
+  "license": "CC0 1.0",
+  "raw_tris": 844,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/bao_xi_mang"
+  ]
+ },
+ "polyhaven/clay_roof_tiles_03": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 12561142,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu ROOFTILE",
+  "title": "Clay Roof Tiles 03",
+  "author": "Amal Kumar",
+  "url": "https://polyhaven.com/a/clay_roof_tiles_03",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/ROOFTILE"
+  ]
+ },
+ "polyhaven/compost_bags": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 2601336,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Compost Bags",
+  "author": "James Ray Cock",
+  "url": "https://polyhaven.com/a/compost_bags",
+  "license": "CC0 1.0",
+  "raw_tris": 18708,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/bao_phan",
+   "models/props/bao_dung"
+  ]
+ },
+ "polyhaven/concrete_floor_02": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 7795375,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu CONCRETE",
+  "title": "Concrete Floor 02",
+  "author": "Rob Tuytel",
+  "url": "https://polyhaven.com/a/concrete_floor_02",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/CONCRETE"
+  ]
+ },
+ "polyhaven/concrete_pavers": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 11899430,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu PAVEI",
+  "title": "Concrete Pavers",
+  "author": "Amal Kumar",
+  "url": "https://polyhaven.com/a/concrete_pavers",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/PAVEI"
+  ]
+ },
+ "polyhaven/concrete_road_barrier": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 3750787,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đường phố, hạ tầng",
+  "title": "Concrete Road Barrier",
+  "author": "Amal Kumar",
+  "url": "https://polyhaven.com/a/concrete_road_barrier",
+  "license": "CC0 1.0",
+  "raw_tris": 80776,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/dai_phan_cach"
+  ]
+ },
+ "polyhaven/corrugated_iron_03": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 6855948,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu TIN",
+  "title": "Corrugated Iron 03",
+  "author": "Charlotte Baglioni",
+  "url": "https://polyhaven.com/a/corrugated_iron_03",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/TIN"
+  ]
+ },
+ "polyhaven/covered_car": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 2349276,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Covered Car",
+  "author": "MP",
+  "url": "https://polyhaven.com/a/covered_car",
+  "license": "CC0 1.0",
+  "raw_tris": 12592,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/o_to_phu_bat"
+  ]
+ },
+ "polyhaven/dandelion_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 3230906,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "cỏ, hoa, cây bụi, cây cảnh",
+  "title": "Dandelion 01",
+  "author": "Rob Tuytel, Rico Cilliers",
+  "url": "https://polyhaven.com/a/dandelion_01",
+  "license": "CC0 1.0",
+  "raw_tris": 64099,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "herb/weeds"
+  ]
+ },
+ "polyhaven/dead_tree_trunk": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 4787539,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đá, đất rừng",
+  "title": "Dead Tree Trunk",
+  "author": "Rob Tuytel",
+  "url": "https://polyhaven.com/a/dead_tree_trunk",
+  "license": "CC0 1.0",
+  "raw_tris": 101802,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/nature/than_cay_kho"
+  ]
+ },
+ "polyhaven/dry_branches_medium_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 3251642,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đá, đất rừng",
+  "title": "Dry Branches Medium 01",
+  "author": "Rico Cilliers",
+  "url": "https://polyhaven.com/a/dry_branches_medium_01",
+  "license": "CC0 1.0",
+  "raw_tris": 16803,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/nature/canh_kho_1",
+   "models/nature/canh_kho_2",
+   "models/nature/canh_kho_3"
+  ]
+ },
+ "polyhaven/exterior_aircon_unit": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 7944928,
+  "files": 16,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đường phố, hạ tầng",
+  "title": "Exterior Aircon Unit",
+  "author": "Monsta3D",
+  "url": "https://polyhaven.com/a/exterior_aircon_unit",
+  "license": "CC0 1.0",
+  "raw_tris": 18986,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/ac",
+   "models/props/ac_ri"
+  ]
+ },
+ "polyhaven/farm_soil": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 15231661,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu FARM",
+  "title": "Farm Soil",
+  "author": "Amal Kumar",
+  "url": "https://polyhaven.com/a/farm_soil",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/FARM"
+  ]
+ },
+ "polyhaven/fern_02": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 1260950,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "cỏ, hoa, cây bụi, cây cảnh",
+  "title": "Fern 02",
+  "author": "Rob Tuytel, Rico Cilliers",
+  "url": "https://polyhaven.com/a/fern_02",
+  "license": "CC0 1.0",
+  "raw_tris": 6232,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/nature/duong_xi_1",
+   "models/nature/duong_xi_2",
+   "models/nature/duong_xi_3",
+   "herb/fern"
+  ]
+ },
+ "polyhaven/fire_hydrant": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 5521480,
+  "files": 8,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đường phố, hạ tầng",
+  "title": "Fire Hydrant",
+  "author": "Gonçalo Felício",
+  "url": "https://polyhaven.com/a/fire_hydrant",
+  "license": "CC0 1.0",
+  "raw_tris": 86316,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/tru_cuu_hoa"
+  ]
+ },
+ "polyhaven/flood_lights": {
+  "status": "VALIDATED",
+  "type": "model",
+  "bytes": 7762487,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đường phố, hạ tầng",
+  "title": "Flood Lights",
+  "author": "James Ray Cock",
+  "url": "https://polyhaven.com/a/flood_lights",
+  "license": "CC0 1.0",
+  "raw_tris": 76868,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "polyhaven/flower_gazania": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 2959066,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "cỏ, hoa, cây bụi, cây cảnh",
+  "title": "Flower Gazania",
+  "author": "James Ray Cock, Jenelle van Heerden",
+  "url": "https://polyhaven.com/a/flower_gazania",
+  "license": "CC0 1.0",
+  "raw_tris": 25819,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/nature/hoa_cuc"
+  ]
+ },
+ "polyhaven/flower_heliophila": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 3890933,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "cỏ, hoa, cây bụi, cây cảnh",
+  "title": "Flower Heliophila",
+  "author": "Jenelle van Heerden",
+  "url": "https://polyhaven.com/a/flower_heliophila",
+  "license": "CC0 1.0",
+  "raw_tris": 324914,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/nature/hoa_trang",
+   "herb/flowers"
+  ]
+ },
+ "polyhaven/folding_wooden_stool": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 2267932,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "bàn ghế quán, vỉa hè",
+  "title": "Folding Wooden Stool",
+  "author": "Ulan Cabanilla",
+  "url": "https://polyhaven.com/a/folding_wooden_stool",
+  "license": "CC0 1.0",
+  "raw_tris": 6324,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/ghe_xep"
+  ]
+ },
+ "polyhaven/football": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 2762037,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Football",
+  "author": "Amal Kumar",
+  "url": "https://polyhaven.com/a/football",
+  "license": "CC0 1.0",
+  "raw_tris": 4296,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/bong_da"
+  ]
+ },
+ "polyhaven/forest_leaves_03": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 15291662,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu LITTER",
+  "title": "Forest Leaves 03",
+  "author": "Rob Tuytel, Dimitrios Savva",
+  "url": "https://polyhaven.com/a/forest_leaves_03",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/LITTER"
+  ]
+ },
+ "polyhaven/forest_leaves_04": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 6713634,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu NEEDLE",
+  "title": "Forest Leaves 04",
+  "author": "Rob Tuytel",
+  "url": "https://polyhaven.com/a/forest_leaves_04",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/NEEDLE"
+  ]
+ },
+ "polyhaven/garden_hose_wall_mounted_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 2584957,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Garden Hose Wall Mounted 01",
+  "author": "Kuutti Siitonen",
+  "url": "https://polyhaven.com/a/garden_hose_wall_mounted_01",
+  "license": "CC0 1.0",
+  "raw_tris": 11684,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/voi_nuoc"
+  ]
+ },
+ "polyhaven/granite_tile_03": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 11941333,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu GRANITE",
+  "title": "Granite Tile 03",
+  "author": "Charlotte Baglioni",
+  "url": "https://polyhaven.com/a/granite_tile_03",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/GRANITE"
+  ]
+ },
+ "polyhaven/grass_bermuda_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 1510094,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "cỏ, hoa, cây bụi, cây cảnh",
+  "title": "Grass Bermuda 01",
+  "author": "Rico Cilliers",
+  "url": "https://polyhaven.com/a/grass_bermuda_01",
+  "license": "CC0 1.0",
+  "raw_tris": 223596,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "herb/lawn_a",
+   "herb/lawn_b"
+  ]
+ },
+ "polyhaven/grass_medium_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 5881647,
+  "files": 7,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "cỏ, hoa, cây bụi, cây cảnh",
+  "title": "Grass Medium 01",
+  "author": "Rob Tuytel, Rico Cilliers",
+  "url": "https://polyhaven.com/a/grass_medium_01",
+  "license": "CC0 1.0",
+  "raw_tris": 1606633,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "herb/lawn_a",
+   "herb/mid_a",
+   "herb/mid_b",
+   "herb/mid_dry",
+   "herb/tall_a",
+   "herb/tall_dry",
+   "herb/weeds",
+   "herb/flowers",
+   "herb/shrub",
+   "herb/reed"
+  ]
+ },
+ "polyhaven/grass_medium_02": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 1737520,
+  "files": 7,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "cỏ, hoa, cây bụi, cây cảnh",
+  "title": "Grass Medium 02",
+  "author": "Rico Cilliers",
+  "url": "https://polyhaven.com/a/grass_medium_02",
+  "license": "CC0 1.0",
+  "raw_tris": 1043926,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "herb/lawn_b",
+   "herb/mid_b",
+   "herb/tall_a",
+   "herb/tall_dry"
+  ]
+ },
+ "polyhaven/green_metal_rust": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 4337409,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu METAL",
+  "title": "Green Metal Rust",
+  "author": "Rob Tuytel",
+  "url": "https://polyhaven.com/a/green_metal_rust",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/METAL"
+  ]
+ },
+ "polyhaven/hand_truck": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 3179347,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Hand Truck",
+  "author": "Mutanzom3D",
+  "url": "https://polyhaven.com/a/hand_truck",
+  "license": "CC0 1.0",
+  "raw_tris": 13220,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/xe_day"
+  ]
+ },
+ "polyhaven/industrial_pastic_container": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 1567997,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Industrial Plastic Container",
+  "author": "Galo Benivegna",
+  "url": "https://polyhaven.com/a/industrial_pastic_container",
+  "license": "CC0 1.0",
+  "raw_tris": 7118,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/thung_nhua"
+  ]
+ },
+ "polyhaven/industrial_wall_lamp": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 4819315,
+  "files": 10,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đường phố, hạ tầng",
+  "title": "Industrial Wall Lamp",
+  "author": "Kuutti Siitonen",
+  "url": "https://polyhaven.com/a/industrial_wall_lamp",
+  "license": "CC0 1.0",
+  "raw_tris": 4446,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/den_tuong"
+  ]
+ },
+ "polyhaven/island_tree_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 137981402,
+  "files": 2,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "cây",
+  "title": "Island Tree 01",
+  "author": "Rob Tuytel, Rico Cilliers",
+  "url": "https://polyhaven.com/a/island_tree_01",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/vegetation/ficus1"
+  ]
+ },
+ "polyhaven/island_tree_02": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 118124244,
+  "files": 2,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "cây",
+  "title": "Island Tree 02",
+  "author": "Rob Tuytel, Rico Cilliers",
+  "url": "https://polyhaven.com/a/island_tree_02",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/vegetation/ficus2"
+  ]
+ },
+ "polyhaven/island_tree_03": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 151484987,
+  "files": 2,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "cây",
+  "title": "Island Tree 03",
+  "author": "Rob Tuytel, Rico Cilliers",
+  "url": "https://polyhaven.com/a/island_tree_03",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/vegetation/ficus3"
+  ]
+ },
+ "polyhaven/jacaranda_tree": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 300042484,
+  "files": 2,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "cây",
+  "title": "Jacaranda Tree",
+  "author": "Rob Tuytel, Rico Cilliers",
+  "url": "https://polyhaven.com/a/jacaranda_tree",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/vegetation/broad",
+   "models/vegetation/phuong"
+  ]
+ },
+ "polyhaven/japanese_camphor_bark": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 17039194,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu BARKTREE",
+  "title": "Japanese Camphor Bark",
+  "author": "Charlotte Baglioni",
+  "url": "https://polyhaven.com/a/japanese_camphor_bark",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/vegetation/tall",
+   "models/vegetation/xoai",
+   "models/vegetation/coffee",
+   "models/vegetation/daquy",
+   "models/vegetation/che",
+   "models/vegetation/hedge",
+   "models/vegetation/hoagiay"
+  ]
+ },
+ "polyhaven/kloofendal_48d_partly_cloudy_puresky": {
+  "status": "VALIDATED",
+  "type": "hdri",
+  "bytes": 1435119,
+  "files": 1,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "tham chiếu ánh sáng, trang xem tài nguyên",
+  "title": "Kloofendal 48d Partly Cloudy (Pure Sky)",
+  "author": "Greg Zaal, Jarod Guest",
+  "url": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+  "license": "CC0 1.0",
+  "raw_tris": null,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "polyhaven/kloppenheim_06_puresky": {
+  "status": "VALIDATED",
+  "type": "hdri",
+  "bytes": 1173154,
+  "files": 1,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "tham chiếu ánh sáng, trang xem tài nguyên",
+  "title": "Kloppenheim 06 (Pure Sky)",
+  "author": "Greg Zaal, Jarod Guest",
+  "url": "https://polyhaven.com/a/kloppenheim_06_puresky",
+  "license": "CC0 1.0",
+  "raw_tris": null,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "polyhaven/ladder_sectioned_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 2572183,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Ladder Sectioned 01",
+  "author": "MP",
+  "url": "https://polyhaven.com/a/ladder_sectioned_01",
+  "license": "CC0 1.0",
+  "raw_tris": 29140,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/thang_nhom"
+  ]
+ },
+ "polyhaven/large_iron_gate": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 3128181,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đường phố, hạ tầng",
+  "title": "Large Iron Gate",
+  "author": "Josh Dean",
+  "url": "https://polyhaven.com/a/large_iron_gate",
+  "license": "CC0 1.0",
+  "raw_tris": 38140,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/cua_cong"
+  ]
+ },
+ "polyhaven/long_white_tiles": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 9630952,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu WALLTILE",
+  "title": "Long White Tiles",
+  "author": "Jenelle van Heerden, Sergej Majboroda",
+  "url": "https://polyhaven.com/a/long_white_tiles",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/WALLTILE"
+  ]
+ },
+ "polyhaven/metal_jerrycan": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 3034558,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Metal Jerrycan",
+  "author": "Sean Buckley",
+  "url": "https://polyhaven.com/a/metal_jerrycan",
+  "license": "CC0 1.0",
+  "raw_tris": 20022,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/can_sat"
+  ]
+ },
+ "polyhaven/metal_stool_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 2286960,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "bàn ghế quán, vỉa hè",
+  "title": "Metal Stool 01",
+  "author": "Ulan Cabanilla",
+  "url": "https://polyhaven.com/a/metal_stool_01",
+  "license": "CC0 1.0",
+  "raw_tris": 8334,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/ghe_quay"
+  ]
+ },
+ "polyhaven/metal_stool_02": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 2545342,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "bàn ghế quán, vỉa hè",
+  "title": "Metal Stool 02",
+  "author": "Ulan Cabanilla",
+  "url": "https://polyhaven.com/a/metal_stool_02",
+  "license": "CC0 1.0",
+  "raw_tris": 6532,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/ghe_dau"
+  ]
+ },
+ "polyhaven/metal_stool_03": {
+  "status": "VALIDATED",
+  "type": "model",
+  "bytes": 2289619,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "bàn ghế quán, vỉa hè",
+  "title": "Metal Stool 03",
+  "author": "Flo Tasser",
+  "url": "https://polyhaven.com/a/metal_stool_03",
+  "license": "CC0 1.0",
+  "raw_tris": 6576,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "polyhaven/metal_trash_can": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 4994983,
+  "files": 8,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Metal Trash Can",
+  "author": "GurJas Studios",
+  "url": "https://polyhaven.com/a/metal_trash_can",
+  "license": "CC0 1.0",
+  "raw_tris": 13960,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/thung_rac",
+   "models/props/thung_rac_ri"
+  ]
+ },
+ "polyhaven/modular_chainlink_fence": {
+  "status": "VALIDATED",
+  "type": "model",
+  "bytes": 7664515,
+  "files": 11,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đường phố, hạ tầng",
+  "title": "Modular Chainlink Fence",
+  "author": "James Ray Cock, Amal Kumar",
+  "url": "https://polyhaven.com/a/modular_chainlink_fence",
+  "license": "CC0 1.0",
+  "raw_tris": 89232,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "polyhaven/modular_electric_cables": {
+  "status": "VALIDATED",
+  "type": "model",
+  "bytes": 6018719,
+  "files": 8,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đường phố, hạ tầng",
+  "title": "Modular Electric Cables",
+  "author": "Kuutti Siitonen",
+  "url": "https://polyhaven.com/a/modular_electric_cables",
+  "license": "CC0 1.0",
+  "raw_tris": 42078,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "polyhaven/modular_electricity_poles": {
+  "status": "VALIDATED",
+  "type": "model",
+  "bytes": 12423631,
+  "files": 8,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đường phố, hạ tầng",
+  "title": "Modular Electricity Poles",
+  "author": "James Ray Cock",
+  "url": "https://polyhaven.com/a/modular_electricity_poles",
+  "license": "CC0 1.0",
+  "raw_tris": 200610,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "polyhaven/modular_metal_gutter": {
+  "status": "VALIDATED",
+  "type": "model",
+  "bytes": 2213355,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đường phố, hạ tầng",
+  "title": "Modular Metal Gutter",
+  "author": "Maxim Domnin",
+  "url": "https://polyhaven.com/a/modular_metal_gutter",
+  "license": "CC0 1.0",
+  "raw_tris": 16490,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "polyhaven/modular_pipes_plastic_01": {
+  "status": "VALIDATED",
+  "type": "model",
+  "bytes": 3120005,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đường phố, hạ tầng",
+  "title": "Modular Pipes Plastic 01",
+  "author": "Amal Kumar",
+  "url": "https://polyhaven.com/a/modular_pipes_plastic_01",
+  "license": "CC0 1.0",
+  "raw_tris": 49708,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "polyhaven/modular_street_seating": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 7617972,
+  "files": 14,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "bàn ghế quán, vỉa hè",
+  "title": "Modular Street Seating",
+  "author": "Stuart Attenborrow",
+  "url": "https://polyhaven.com/a/modular_street_seating",
+  "license": "CC0 1.0",
+  "raw_tris": 25156,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/bang_cho"
+  ]
+ },
+ "polyhaven/namaqualand_boulder_02": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 5139304,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đá, đất rừng",
+  "title": "Namaqualand Boulder 02",
+  "author": "Greg Zaal, Rico Cilliers",
+  "url": "https://polyhaven.com/a/namaqualand_boulder_02",
+  "license": "CC0 1.0",
+  "raw_tris": 183681,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/nature/da_2"
+  ]
+ },
+ "polyhaven/namaqualand_boulder_03": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 3778955,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đá, đất rừng",
+  "title": "Namaqualand Boulder 03",
+  "author": "Jenelle van Heerden, Dario Barresi",
+  "url": "https://polyhaven.com/a/namaqualand_boulder_03",
+  "license": "CC0 1.0",
+  "raw_tris": 121546,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/nature/da_3"
+  ]
+ },
+ "polyhaven/namaqualand_boulder_04": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 3715812,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đá, đất rừng",
+  "title": "Namaqualand Boulder 04",
+  "author": "Jenelle van Heerden",
+  "url": "https://polyhaven.com/a/namaqualand_boulder_04",
+  "license": "CC0 1.0",
+  "raw_tris": 110746,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/nature/da_4"
+  ]
+ },
+ "polyhaven/namaqualand_boulder_05": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 4699992,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đá, đất rừng",
+  "title": "Namaqualand Boulder 05",
+  "author": "Jenelle van Heerden, Dario Barresi",
+  "url": "https://polyhaven.com/a/namaqualand_boulder_05",
+  "license": "CC0 1.0",
+  "raw_tris": 117622,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/nature/da_5"
+  ]
+ },
+ "polyhaven/namaqualand_boulder_06": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 5252430,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đá, đất rừng",
+  "title": "Namaqualand Boulder 06",
+  "author": "Greg Zaal, Jenelle van Heerden",
+  "url": "https://polyhaven.com/a/namaqualand_boulder_06",
+  "license": "CC0 1.0",
+  "raw_tris": 204584,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/nature/da_6"
+  ]
+ },
+ "polyhaven/nettle_plant": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 6201244,
+  "files": 7,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "cỏ, hoa, cây bụi, cây cảnh",
+  "title": "Nettle Plant",
+  "author": "Rob Tuytel, Rico Cilliers",
+  "url": "https://polyhaven.com/a/nettle_plant",
+  "license": "CC0 1.0",
+  "raw_tris": 46195,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/nature/tam_ma",
+   "herb/weeds"
+  ]
+ },
+ "polyhaven/old_tyre": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 2237203,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Old Tyre",
+  "author": "MP",
+  "url": "https://polyhaven.com/a/old_tyre",
+  "license": "CC0 1.0",
+  "raw_tris": 2880,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/lop_xe"
+  ]
+ },
+ "polyhaven/outdoor_table_chair_set_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 1242380,
+  "files": 8,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "bàn ghế quán, vỉa hè",
+  "title": "Outdoor Table Chair Set 01",
+  "author": "James Ray Cock",
+  "url": "https://polyhaven.com/a/outdoor_table_chair_set_01",
+  "license": "CC0 1.0",
+  "raw_tris": 9828,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/ghe_cafe",
+   "models/props/ban_cafe"
+  ]
+ },
+ "polyhaven/overcast_soil_puresky": {
+  "status": "VALIDATED",
+  "type": "hdri",
+  "bytes": 1195816,
+  "files": 1,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "tham chiếu ánh sáng, trang xem tài nguyên",
+  "title": "Overcast Soil (Pure Sky)",
+  "author": "Jarod Guest, Sergej Majboroda",
+  "url": "https://polyhaven.com/a/overcast_soil_puresky",
+  "license": "CC0 1.0",
+  "raw_tris": null,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "polyhaven/painted_metal_shutter": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 10040136,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu SHUTTER",
+  "title": "Painted Metal Shutter",
+  "author": "Dario Barresi, Rico Cilliers, Charlotte Baglioni",
+  "url": "https://polyhaven.com/a/painted_metal_shutter",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/SHUTTER"
+  ]
+ },
+ "polyhaven/painted_plaster_wall": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 12518185,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu PLASTER",
+  "title": "Painted Plaster Wall",
+  "author": "Amal Kumar",
+  "url": "https://polyhaven.com/a/painted_plaster_wall",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/PLASTER"
+  ]
+ },
+ "polyhaven/painted_wooden_bench": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 1989639,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "bàn ghế quán, vỉa hè",
+  "title": "Painted Wooden Bench",
+  "author": "Kirill Sannikov",
+  "url": "https://polyhaven.com/a/painted_wooden_bench",
+  "license": "CC0 1.0",
+  "raw_tris": 630,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/bang_ghe"
+  ]
+ },
+ "polyhaven/palm_tree_bark": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 27328524,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu BARKPALM",
+  "title": "Palm Tree Bark",
+  "author": "Dimitrios Savva, Rico Cilliers",
+  "url": "https://polyhaven.com/a/palm_tree_bark",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/vegetation/palm"
+  ]
+ },
+ "polyhaven/park_dirt": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 19809966,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu DIRT",
+  "title": "Park Dirt",
+  "author": "Christopher Melani",
+  "url": "https://polyhaven.com/a/park_dirt",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/DIRT"
+  ]
+ },
+ "polyhaven/patterned_concrete_pavers": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 12354036,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu PAVESQ",
+  "title": "Patterned Concrete Pavers",
+  "author": "Amal Kumar",
+  "url": "https://polyhaven.com/a/patterned_concrete_pavers",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/PAVESQ"
+  ]
+ },
+ "polyhaven/periwinkle_plant": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 3011015,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "cỏ, hoa, cây bụi, cây cảnh",
+  "title": "Periwinkle Plant",
+  "author": "Amal Kumar",
+  "url": "https://polyhaven.com/a/periwinkle_plant",
+  "license": "CC0 1.0",
+  "raw_tris": 67388,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/nature/hoa_tim"
+  ]
+ },
+ "polyhaven/pine_bark": {
+  "status": "VALIDATED",
+  "type": "material",
+  "bytes": 14023023,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu BARKPINE",
+  "title": "Pine Bark",
+  "author": "Dimitrios Savva",
+  "url": "https://polyhaven.com/a/pine_bark",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "polyhaven/pine_sapling_medium": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 284920199,
+  "files": 2,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "cây",
+  "title": "Pine Sapling Medium",
+  "author": "Rob Tuytel, Rico Cilliers",
+  "url": "https://polyhaven.com/a/pine_sapling_medium",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/vegetation/pine_s"
+  ]
+ },
+ "polyhaven/pine_tree_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 777444806,
+  "files": 2,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "cây",
+  "title": "Pine Tree 01",
+  "author": "Rob Tuytel, Rico Cilliers",
+  "url": "https://polyhaven.com/a/pine_tree_01",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/vegetation/pine_a",
+   "models/vegetation/pine_c"
+  ]
+ },
+ "polyhaven/planter_box_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 2339417,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Planter Box 01",
+  "author": "James Ray Cock",
+  "url": "https://polyhaven.com/a/planter_box_01",
+  "license": "CC0 1.0",
+  "raw_tris": 8094,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/bon_hoa_1"
+  ]
+ },
+ "polyhaven/planter_box_02": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 2468360,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Planter Box 02",
+  "author": "James Ray Cock",
+  "url": "https://polyhaven.com/a/planter_box_02",
+  "license": "CC0 1.0",
+  "raw_tris": 10944,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/bon_hoa_2"
+  ]
+ },
+ "polyhaven/planter_box_03": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 2558372,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Planter Box 03",
+  "author": "James Ray Cock",
+  "url": "https://polyhaven.com/a/planter_box_03",
+  "license": "CC0 1.0",
+  "raw_tris": 13112,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/bon_hoa_3"
+  ]
+ },
+ "polyhaven/planter_pot_clay": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 1797158,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Planter Pot Clay",
+  "author": "Amal Kumar",
+  "url": "https://polyhaven.com/a/planter_pot_clay",
+  "license": "CC0 1.0",
+  "raw_tris": 3080,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/chau_dat"
+  ]
+ },
+ "polyhaven/plastered_wall_03": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 6386037,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu CEMENT",
+  "title": "Plastered Wall 03",
+  "author": "Rob Tuytel",
+  "url": "https://polyhaven.com/a/plastered_wall_03",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/CEMENT"
+  ]
+ },
+ "polyhaven/plastic_bottle_gallon": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 1385300,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Plastic Bottle Gallon",
+  "author": "Rahul Chaudhary",
+  "url": "https://polyhaven.com/a/plastic_bottle_gallon",
+  "license": "CC0 1.0",
+  "raw_tris": 13728,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/can_nuoc"
+  ]
+ },
+ "polyhaven/plastic_broom": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 1510086,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Plastic Broom",
+  "author": "L",
+  "url": "https://polyhaven.com/a/plastic_broom",
+  "license": "CC0 1.0",
+  "raw_tris": 18736,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/choi"
+  ]
+ },
+ "polyhaven/plastic_crate_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 3188865,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Plastic Crate 01",
+  "author": "PierreB3D",
+  "url": "https://polyhaven.com/a/plastic_crate_01",
+  "license": "CC0 1.0",
+  "raw_tris": 18320,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/thung_1"
+  ]
+ },
+ "polyhaven/plastic_crate_02": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 1872113,
+  "files": 7,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Plastic Crate 02",
+  "author": "Fabi_G",
+  "url": "https://polyhaven.com/a/plastic_crate_02",
+  "license": "CC0 1.0",
+  "raw_tris": 5840,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/thung_2"
+  ]
+ },
+ "polyhaven/plastic_crate_03": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 3340367,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Plastic Crate 03",
+  "author": "Pacific Penguin",
+  "url": "https://polyhaven.com/a/plastic_crate_03",
+  "license": "CC0 1.0",
+  "raw_tris": 21740,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/thung_3"
+  ]
+ },
+ "polyhaven/plastic_jerrycan": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 2506291,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Plastic Jerrycan",
+  "author": "Ulan Cabanilla",
+  "url": "https://polyhaven.com/a/plastic_jerrycan",
+  "license": "CC0 1.0",
+  "raw_tris": 7348,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/can_nhua"
+  ]
+ },
+ "polyhaven/plastic_monobloc_chair_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 1952867,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "bàn ghế quán, vỉa hè",
+  "title": "Plastic Monobloc Chair 01",
+  "author": "Kuutti Siitonen",
+  "url": "https://polyhaven.com/a/plastic_monobloc_chair_01",
+  "license": "CC0 1.0",
+  "raw_tris": 3356,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/ghe_nhua"
+  ]
+ },
+ "polyhaven/plastic_thermos": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 1506773,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Plastic Thermos",
+  "author": "PierreB3D",
+  "url": "https://polyhaven.com/a/plastic_thermos",
+  "license": "CC0 1.0",
+  "raw_tris": 5514,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/phich"
+  ]
+ },
+ "polyhaven/potted_plant_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 6415793,
+  "files": 9,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "cỏ, hoa, cây bụi, cây cảnh",
+  "title": "Potted Plant 01",
+  "author": "Rico Cilliers",
+  "url": "https://polyhaven.com/a/potted_plant_01",
+  "license": "CC0 1.0",
+  "raw_tris": 96030,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/chau_cay_1"
+  ]
+ },
+ "polyhaven/potted_plant_02": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 2735521,
+  "files": 9,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "cỏ, hoa, cây bụi, cây cảnh",
+  "title": "Potted Plant 02",
+  "author": "Rico Cilliers",
+  "url": "https://polyhaven.com/a/potted_plant_02",
+  "license": "CC0 1.0",
+  "raw_tris": 69806,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/chau_cay_2"
+  ]
+ },
+ "polyhaven/potted_plant_04": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 2122625,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "cỏ, hoa, cây bụi, cây cảnh",
+  "title": "Potted Plant 04",
+  "author": "James Ray Cock",
+  "url": "https://polyhaven.com/a/potted_plant_04",
+  "license": "CC0 1.0",
+  "raw_tris": 6097,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/chau_cay_3"
+  ]
+ },
+ "polyhaven/power_box_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 2725643,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đường phố, hạ tầng",
+  "title": "Power Box 01",
+  "author": "Rico Cilliers, Yann Kervran",
+  "url": "https://polyhaven.com/a/power_box_01",
+  "license": "CC0 1.0",
+  "raw_tris": 21272,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/cong_to"
+  ]
+ },
+ "polyhaven/propane_tank": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 2214101,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Propane Tank",
+  "author": "Slinc",
+  "url": "https://polyhaven.com/a/propane_tank",
+  "license": "CC0 1.0",
+  "raw_tris": 5238,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/binh_ga_du_lich"
+  ]
+ },
+ "polyhaven/qwantani_puresky": {
+  "status": "VALIDATED",
+  "type": "hdri",
+  "bytes": 1142401,
+  "files": 1,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "tham chiếu ánh sáng, trang xem tài nguyên",
+  "title": "Qwantani (Pure Sky)",
+  "author": "Greg Zaal, Jarod Guest",
+  "url": "https://polyhaven.com/a/qwantani_puresky",
+  "license": "CC0 1.0",
+  "raw_tris": null,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "polyhaven/red_brick": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 12044313,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu BRICK",
+  "title": "Red Brick",
+  "author": "Rob Tuytel",
+  "url": "https://polyhaven.com/a/red_brick",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/BRICK"
+  ]
+ },
+ "polyhaven/red_dirt_mud_01": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 10810582,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu REDGRAVEL",
+  "title": "Red Dirt Mud 01",
+  "author": "Rob Tuytel",
+  "url": "https://polyhaven.com/a/red_dirt_mud_01",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/REDGRAVEL"
+  ]
+ },
+ "polyhaven/red_laterite_soil_stones": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 18421689,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu RED",
+  "title": "Red Laterite Soil Stones",
+  "author": "Amal Kumar",
+  "url": "https://polyhaven.com/a/red_laterite_soil_stones",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/RED"
+  ]
+ },
+ "polyhaven/red_mud_stones": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 12106254,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu REDMUD",
+  "title": "Red Mud Stones",
+  "author": "Rob Tuytel",
+  "url": "https://polyhaven.com/a/red_mud_stones",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/REDMUD"
+  ]
+ },
+ "polyhaven/road_damaged": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 13720393,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu ASPHBAD",
+  "title": "Road Damaged",
+  "author": "Dimitrios Savva",
+  "url": "https://polyhaven.com/a/road_damaged",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/ASPHBAD"
+  ]
+ },
+ "polyhaven/rock_07": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 2184088,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đá, đất rừng",
+  "title": "Rock 07",
+  "author": "Jenelle van Heerden",
+  "url": "https://polyhaven.com/a/rock_07",
+  "license": "CC0 1.0",
+  "raw_tris": 27830,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/nature/da_nho_1"
+  ]
+ },
+ "polyhaven/rock_09": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 1964421,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đá, đất rừng",
+  "title": "Rock 09",
+  "author": "Jenelle van Heerden",
+  "url": "https://polyhaven.com/a/rock_09",
+  "license": "CC0 1.0",
+  "raw_tris": 23280,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/nature/da_nho_2"
+  ]
+ },
+ "polyhaven/rock_face_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 3049988,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đá, đất rừng",
+  "title": "Rock Face 01",
+  "author": "Dario Barresi",
+  "url": "https://polyhaven.com/a/rock_face_01",
+  "license": "CC0 1.0",
+  "raw_tris": 20174,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/nature/vach_da_1"
+  ]
+ },
+ "polyhaven/rock_face_02": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 3528386,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đá, đất rừng",
+  "title": "Rock Face 02",
+  "author": "Dario Barresi, Rico Cilliers",
+  "url": "https://polyhaven.com/a/rock_face_02",
+  "license": "CC0 1.0",
+  "raw_tris": 29566,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/nature/vach_da_2"
+  ]
+ },
+ "polyhaven/rock_face_04": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 12950478,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu ROCK",
+  "title": "Rock Face 04",
+  "author": "Dimitrios Savva",
+  "url": "https://polyhaven.com/a/rock_face_04",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/ROCK"
+  ]
+ },
+ "polyhaven/rock_moss_set_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 1937065,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đá, đất rừng",
+  "title": "Rock Moss Set 01",
+  "author": "Kless Gyzen",
+  "url": "https://polyhaven.com/a/rock_moss_set_01",
+  "license": "CC0 1.0",
+  "raw_tris": 63127,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/nature/da_reu_1",
+   "models/nature/da_reu_2",
+   "models/nature/da_reu_3",
+   "models/nature/da_reu_4",
+   "models/nature/da_reu_5",
+   "models/nature/da_reu_6"
+  ]
+ },
+ "polyhaven/rock_wall_08": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 12998730,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu STONEWALL",
+  "title": "Rock Wall 08",
+  "author": "Amal Kumar",
+  "url": "https://polyhaven.com/a/rock_wall_08",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/STONEWALL"
+  ]
+ },
+ "polyhaven/rollershutter_door": {
+  "status": "VALIDATED",
+  "type": "model",
+  "bytes": 2342983,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đường phố, hạ tầng",
+  "title": "Rollershutter Door",
+  "author": "MP",
+  "url": "https://polyhaven.com/a/rollershutter_door",
+  "license": "CC0 1.0",
+  "raw_tris": 1104,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "polyhaven/rollershutter_window_01": {
+  "status": "VALIDATED",
+  "type": "model",
+  "bytes": 2236225,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đường phố, hạ tầng",
+  "title": "Rollershutter Window 01",
+  "author": "MP",
+  "url": "https://polyhaven.com/a/rollershutter_window_01",
+  "license": "CC0 1.0",
+  "raw_tris": 1104,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "polyhaven/rollershutter_window_02": {
+  "status": "VALIDATED",
+  "type": "model",
+  "bytes": 2124903,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đường phố, hạ tầng",
+  "title": "Rollershutter Window 02",
+  "author": "MP",
+  "url": "https://polyhaven.com/a/rollershutter_window_02",
+  "license": "CC0 1.0",
+  "raw_tris": 1120,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "polyhaven/rollershutter_window_03": {
+  "status": "VALIDATED",
+  "type": "model",
+  "bytes": 2283373,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đường phố, hạ tầng",
+  "title": "Rollershutter Window 03",
+  "author": "MP",
+  "url": "https://polyhaven.com/a/rollershutter_window_03",
+  "license": "CC0 1.0",
+  "raw_tris": 1120,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "polyhaven/roof_07": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 6002974,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu ROOFOLD",
+  "title": "Roof 07",
+  "author": "Rob Tuytel",
+  "url": "https://polyhaven.com/a/roof_07",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/ROOFOLD"
+  ]
+ },
+ "polyhaven/root_cluster_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 9453108,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đá, đất rừng",
+  "title": "Root Cluster 01",
+  "author": "Jenelle van Heerden, Rico Cilliers",
+  "url": "https://polyhaven.com/a/root_cluster_01",
+  "license": "CC0 1.0",
+  "raw_tris": 225261,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/nature/re_cay"
+  ]
+ },
+ "polyhaven/round_wooden_table_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 550374,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "bàn ghế quán, vỉa hè",
+  "title": "Round Wooden Table 01",
+  "author": "Ulan Cabanilla",
+  "url": "https://polyhaven.com/a/round_wooden_table_01",
+  "license": "CC0 1.0",
+  "raw_tris": 8640,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/ban_tron"
+  ]
+ },
+ "polyhaven/rural_asphalt_road": {
+  "status": "VALIDATED",
+  "type": "hdri",
+  "bytes": 1482793,
+  "files": 1,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "tham chiếu ánh sáng, trang xem tài nguyên",
+  "title": "Rural Asphalt Road",
+  "author": "Alexander Scholten",
+  "url": "https://polyhaven.com/a/rural_asphalt_road",
+  "license": "CC0 1.0",
+  "raw_tris": null,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "polyhaven/rusted_wheel_rim_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 2597489,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Rusted Wheel Rim 01",
+  "author": "John Hutcheson",
+  "url": "https://polyhaven.com/a/rusted_wheel_rim_01",
+  "license": "CC0 1.0",
+  "raw_tris": 16440,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/mam_xe"
+  ]
+ },
+ "polyhaven/rusty_corrugated_iron": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 9175347,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu TINRUST",
+  "title": "Rusty Corrugated Iron",
+  "author": "Charlotte Baglioni",
+  "url": "https://polyhaven.com/a/rusty_corrugated_iron",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/TINRUST"
+  ]
+ },
+ "polyhaven/sakura_bark": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 15910098,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu BARKSMOOTH",
+  "title": "Sakura Bark",
+  "author": "Charlotte Baglioni",
+  "url": "https://polyhaven.com/a/sakura_bark",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/vegetation/banglang",
+   "models/vegetation/phuong",
+   "models/vegetation/bode"
+  ]
+ },
+ "polyhaven/searsia_lucida": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 30453832,
+  "files": 2,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "cây",
+  "title": "Searsia Lucida",
+  "author": "James Ray Cock, Jenelle van Heerden",
+  "url": "https://polyhaven.com/a/searsia_lucida",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/vegetation/bush_a",
+   "models/vegetation/bush_b"
+  ]
+ },
+ "polyhaven/security_camera_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 1778477,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đường phố, hạ tầng",
+  "title": "Security Camera 01",
+  "author": "Alexander Otterbeck, Yann Kervran",
+  "url": "https://polyhaven.com/a/security_camera_01",
+  "license": "CC0 1.0",
+  "raw_tris": 13571,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/camera_1"
+  ]
+ },
+ "polyhaven/security_camera_02": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 1705683,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đường phố, hạ tầng",
+  "title": "Security Camera 02",
+  "author": "Garrison Gager, Yann Kervran",
+  "url": "https://polyhaven.com/a/security_camera_02",
+  "license": "CC0 1.0",
+  "raw_tris": 12477,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/camera_2"
+  ]
+ },
+ "polyhaven/security_light": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 2589559,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đường phố, hạ tầng",
+  "title": "Security Light",
+  "author": "Maximilian Schuster",
+  "url": "https://polyhaven.com/a/security_light",
+  "license": "CC0 1.0",
+  "raw_tris": 4668,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/den_pha"
+  ]
+ },
+ "polyhaven/shanghai_bund": {
+  "status": "VALIDATED",
+  "type": "hdri",
+  "bytes": 1640377,
+  "files": 1,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "tham chiếu ánh sáng, trang xem tài nguyên",
+  "title": "Shanghai Bund",
+  "author": "Greg Zaal",
+  "url": "https://polyhaven.com/a/shanghai_bund",
+  "license": "CC0 1.0",
+  "raw_tris": null,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "polyhaven/shrub_01": {
+  "status": "VALIDATED",
+  "type": "model",
+  "bytes": 7010124,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "cỏ, hoa, cây bụi, cây cảnh",
+  "title": "Shrub 01",
+  "author": "Rico Cilliers",
+  "url": "https://polyhaven.com/a/shrub_01",
+  "license": "CC0 1.0",
+  "raw_tris": 282224,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "polyhaven/shrub_02": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 2058166,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "cỏ, hoa, cây bụi, cây cảnh",
+  "title": "Shrub 02",
+  "author": "Rico Cilliers",
+  "url": "https://polyhaven.com/a/shrub_02",
+  "license": "CC0 1.0",
+  "raw_tris": 52317,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/nature/bui_la_1",
+   "models/nature/bui_la_2",
+   "models/nature/bui_la_3",
+   "models/nature/bui_la_4"
+  ]
+ },
+ "polyhaven/shrub_03": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 1707862,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "cỏ, hoa, cây bụi, cây cảnh",
+  "title": "Shrub 03",
+  "author": "Rico Cilliers",
+  "url": "https://polyhaven.com/a/shrub_03",
+  "license": "CC0 1.0",
+  "raw_tris": 16955,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "herb/shrub"
+  ]
+ },
+ "polyhaven/shrub_04": {
+  "status": "VALIDATED",
+  "type": "model",
+  "bytes": 1950420,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "cỏ, hoa, cây bụi, cây cảnh",
+  "title": "Shrub 04",
+  "author": "Rico Cilliers",
+  "url": "https://polyhaven.com/a/shrub_04",
+  "license": "CC0 1.0",
+  "raw_tris": 47813,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "polyhaven/shrub_sorrel_01": {
+  "status": "VALIDATED",
+  "type": "model",
+  "bytes": 1250741,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "cỏ, hoa, cây bụi, cây cảnh",
+  "title": "Shrub Sorrel 01",
+  "author": "Rico Cilliers",
+  "url": "https://polyhaven.com/a/shrub_sorrel_01",
+  "license": "CC0 1.0",
+  "raw_tris": 3319,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "polyhaven/side_table_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 505268,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "bàn ghế quán, vỉa hè",
+  "title": "Side Table 01",
+  "author": "James Ray Cock",
+  "url": "https://polyhaven.com/a/side_table_01",
+  "license": "CC0 1.0",
+  "raw_tris": 2756,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/ban_canh"
+  ]
+ },
+ "polyhaven/small_lpg_tank": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 2780440,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Small Lpg Tank",
+  "author": "Ulan Cabanilla",
+  "url": "https://polyhaven.com/a/small_lpg_tank",
+  "license": "CC0 1.0",
+  "raw_tris": 15042,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/binh_gas"
+  ]
+ },
+ "polyhaven/small_wooden_table_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 414763,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "bàn ghế quán, vỉa hè",
+  "title": "Small Wooden Table 01",
+  "author": "Ulan Cabanilla",
+  "url": "https://polyhaven.com/a/small_wooden_table_01",
+  "license": "CC0 1.0",
+  "raw_tris": 3410,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/ban_nho"
+  ]
+ },
+ "polyhaven/standing_chalkboard_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 2617256,
+  "files": 8,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Standing Chalkboard 01",
+  "author": "ParzivalCG",
+  "url": "https://polyhaven.com/a/standing_chalkboard_01",
+  "license": "CC0 1.0",
+  "raw_tris": 2372,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/bang_phan"
+  ]
+ },
+ "polyhaven/stone_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 3724420,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đá, đất rừng",
+  "title": "Stone 01",
+  "author": "Dario Barresi, Rico Cilliers",
+  "url": "https://polyhaven.com/a/stone_01",
+  "license": "CC0 1.0",
+  "raw_tris": 71916,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/nature/da_nho_3"
+  ]
+ },
+ "polyhaven/street_lamp_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 2443378,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đường phố, hạ tầng",
+  "title": "Street Lamp 01",
+  "author": "Josh Dean",
+  "url": "https://polyhaven.com/a/street_lamp_01",
+  "license": "CC0 1.0",
+  "raw_tris": 30610,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/den_vuon_1"
+  ]
+ },
+ "polyhaven/street_lamp_02": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 2210948,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đường phố, hạ tầng",
+  "title": "Street Lamp 02",
+  "author": "Josh Dean",
+  "url": "https://polyhaven.com/a/street_lamp_02",
+  "license": "CC0 1.0",
+  "raw_tris": 20338,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/den_vuon_2"
+  ]
+ },
+ "polyhaven/studio_small_09": {
+  "status": "VALIDATED",
+  "type": "hdri",
+  "bytes": 1615248,
+  "files": 1,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "tham chiếu ánh sáng, trang xem tài nguyên",
+  "title": "Studio Small 09",
+  "author": "Sergej Majboroda",
+  "url": "https://polyhaven.com/a/studio_small_09",
+  "license": "CC0 1.0",
+  "raw_tris": null,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "polyhaven/syferfontein_18d_clear_puresky": {
+  "status": "VALIDATED",
+  "type": "hdri",
+  "bytes": 1107348,
+  "files": 1,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "tham chiếu ánh sáng, trang xem tài nguyên",
+  "title": "Syferfontein 18d Clear (Pure Sky)",
+  "author": "Greg Zaal, Jarod Guest",
+  "url": "https://polyhaven.com/a/syferfontein_18d_clear_puresky",
+  "license": "CC0 1.0",
+  "raw_tris": null,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "polyhaven/tarred_gravel": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 14715919,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu ASPHALT",
+  "title": "Tarred Gravel",
+  "author": "Dimitrios Savva",
+  "url": "https://polyhaven.com/a/tarred_gravel",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/ASPHALT"
+  ]
+ },
+ "polyhaven/terrazzo_tiles": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 8655603,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu TERRAZZO",
+  "title": "Terrazzo Tiles",
+  "author": "Amal Kumar",
+  "url": "https://polyhaven.com/a/terrazzo_tiles",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/TERRAZZO"
+  ]
+ },
+ "polyhaven/thatch_roof_angled": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 15012012,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu THATCH",
+  "title": "Thatch Roof Angled",
+  "author": "Rob Tuytel, Dimitrios Savva",
+  "url": "https://polyhaven.com/a/thatch_roof_angled",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/THATCH"
+  ]
+ },
+ "polyhaven/trashbag": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 1699464,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Trashbag",
+  "author": "Benny Weimer",
+  "url": "https://polyhaven.com/a/trashbag",
+  "license": "CC0 1.0",
+  "raw_tris": 4482,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/bao_rac"
+  ]
+ },
+ "polyhaven/tree_small_02": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 129052477,
+  "files": 2,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "cây",
+  "title": "Tree Small 02",
+  "author": "Rico Cilliers",
+  "url": "https://polyhaven.com/a/tree_small_02",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/vegetation/small"
+  ]
+ },
+ "polyhaven/tree_stump_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 3939674,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đá, đất rừng",
+  "title": "Tree Stump 01",
+  "author": "Rob Tuytel",
+  "url": "https://polyhaven.com/a/tree_stump_01",
+  "license": "CC0 1.0",
+  "raw_tris": 41046,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/nature/goc_cay_1"
+  ]
+ },
+ "polyhaven/tree_stump_02": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 4469340,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đá, đất rừng",
+  "title": "Tree Stump 02",
+  "author": "Rob Tuytel",
+  "url": "https://polyhaven.com/a/tree_stump_02",
+  "license": "CC0 1.0",
+  "raw_tris": 62345,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/nature/goc_cay_2"
+  ]
+ },
+ "polyhaven/utility_box_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 1977061,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đường phố, hạ tầng",
+  "title": "Utility Box 01",
+  "author": "James Ray Cock",
+  "url": "https://polyhaven.com/a/utility_box_01",
+  "license": "CC0 1.0",
+  "raw_tris": 4404,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/tu_dien_1"
+  ]
+ },
+ "polyhaven/utility_box_02": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 2029240,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đường phố, hạ tầng",
+  "title": "Utility Box 02",
+  "author": "James Ray Cock",
+  "url": "https://polyhaven.com/a/utility_box_02",
+  "license": "CC0 1.0",
+  "raw_tris": 6268,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/tu_dien_2"
+  ]
+ },
+ "polyhaven/venice_sunset": {
+  "status": "VALIDATED",
+  "type": "hdri",
+  "bytes": 1440400,
+  "files": 1,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "tham chiếu ánh sáng, trang xem tài nguyên",
+  "title": "Venice Sunset",
+  "author": "Greg Zaal",
+  "url": "https://polyhaven.com/a/venice_sunset",
+  "license": "CC0 1.0",
+  "raw_tris": null,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED"
+  ],
+  "used_by": []
+ },
+ "polyhaven/volcanic_rock_tiles": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 12788377,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu BASALT",
+  "title": "Volcanic Rock Tiles",
+  "author": "Charlotte Baglioni",
+  "url": "https://polyhaven.com/a/volcanic_rock_tiles",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/BASALT"
+  ]
+ },
+ "polyhaven/water_manhole_cover": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 2333492,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đường phố, hạ tầng",
+  "title": "Water Manhole Cover",
+  "author": "Raunox",
+  "url": "https://polyhaven.com/a/water_manhole_cover",
+  "license": "CC0 1.0",
+  "raw_tris": 6301,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/nap_cong"
+  ]
+ },
+ "polyhaven/weathered_planks": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 9779907,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu WOOD",
+  "title": "Weathered Planks",
+  "author": "Dario Barresi, Dimitrios Savva",
+  "url": "https://polyhaven.com/a/weathered_planks",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/WOOD"
+  ]
+ },
+ "polyhaven/weed_plant_02": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 2230912,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "cỏ, hoa, cây bụi, cây cảnh",
+  "title": "Weed Plant 02",
+  "author": "Rob Tuytel, Rico Cilliers",
+  "url": "https://polyhaven.com/a/weed_plant_02",
+  "license": "CC0 1.0",
+  "raw_tris": 17062,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/nature/co_dai",
+   "herb/weeds"
+  ]
+ },
+ "polyhaven/white_plaster_02": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 10700829,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu PLASTER2",
+  "title": "White Plaster 02",
+  "author": "Rob Tuytel",
+  "url": "https://polyhaven.com/a/white_plaster_02",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/PLASTER2"
+  ]
+ },
+ "polyhaven/wicker_basket_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 2730151,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Wicker Basket 01",
+  "author": "Kuutti Siitonen",
+  "url": "https://polyhaven.com/a/wicker_basket_01",
+  "license": "CC0 1.0",
+  "raw_tris": 22276,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/gio_may"
+  ]
+ },
+ "polyhaven/wooden_crate_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 2277087,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Wooden Crate 01",
+  "author": "James Ray Cock",
+  "url": "https://polyhaven.com/a/wooden_crate_01",
+  "license": "CC0 1.0",
+  "raw_tris": 6576,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/thung_go_1"
+  ]
+ },
+ "polyhaven/wooden_crate_02": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 2236220,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Wooden Crate 02",
+  "author": "James Ray Cock, Jurita Burger",
+  "url": "https://polyhaven.com/a/wooden_crate_02",
+  "license": "CC0 1.0",
+  "raw_tris": 5176,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/thung_go_2"
+  ]
+ },
+ "polyhaven/wooden_ladder": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 2593249,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "đồ dùng trước nhà, quán, chợ",
+  "title": "Wooden Ladder",
+  "author": "Miroslav Turura",
+  "url": "https://polyhaven.com/a/wooden_ladder",
+  "license": "CC0 1.0",
+  "raw_tris": 8492,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/thang_go"
+  ]
+ },
+ "polyhaven/wooden_picnic_table": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 4308296,
+  "files": 8,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "bàn ghế quán, vỉa hè",
+  "title": "Wooden Picnic Table",
+  "author": "Ulan Cabanilla",
+  "url": "https://polyhaven.com/a/wooden_picnic_table",
+  "license": "CC0 1.0",
+  "raw_tris": 10210,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/ban_da_ngoai"
+  ]
+ },
+ "polyhaven/wooden_stool_01": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 961720,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "bàn ghế quán, vỉa hè",
+  "title": "Wooden Stool 01",
+  "author": "Kuutti Siitonen",
+  "url": "https://polyhaven.com/a/wooden_stool_01",
+  "license": "CC0 1.0",
+  "raw_tris": 10946,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/ghe_go_1"
+  ]
+ },
+ "polyhaven/wooden_stool_02": {
+  "status": "RENDER VERIFIED",
+  "type": "model",
+  "bytes": 2656017,
+  "files": 5,
+  "date": "2026-12-24",
+  "res": "1k",
+  "use": "bàn ghế quán, vỉa hè",
+  "title": "Wooden Stool 02",
+  "author": "Kuutti Siitonen",
+  "url": "https://polyhaven.com/a/wooden_stool_02",
+  "license": "CC0 1.0",
+  "raw_tris": 11146,
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "models/props/ghe_go_2"
+  ]
+ },
+ "polyhaven/worn_mossy_plasterwall": {
+  "status": "RENDER VERIFIED",
+  "type": "material",
+  "bytes": 14113983,
+  "files": 6,
+  "date": "2026-12-24",
+  "res": "2k",
+  "use": "vật liệu MOSSWALL",
+  "title": "Worn Mossy Plasterwall",
+  "author": "Amal Kumar",
+  "url": "https://polyhaven.com/a/worn_mossy_plasterwall",
+  "license": "CC0 1.0",
+  "states": [
+   "FOUND",
+   "DOWNLOADED",
+   "VALIDATED",
+   "OPTIMIZED",
+   "INTEGRATED",
+   "RENDER VERIFIED"
+  ],
+  "used_by": [
+   "mat/MOSSWALL"
+  ]
+ }
+}

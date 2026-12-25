@@ -1,0 +1,9 @@
+#!/usr/bin/env node
+// Mở trang asset-viewer, chụp các mục chỉ định. node tests/viewer.cjs --out=<tiền tố> --ids="cay:tall@0,do:xe_so@1" [--light=ngay] [--map=0] [--w=640] [--h=480] [--ui]
+const { open, arg } = require('./lib.cjs');
+(async () => {
+  const g = await open({ url: '/asset-viewer.html?manual', w: +arg('w', 640), h: +arg('h', 480) }); if (!g.ready) { console.log('không mở được', JSON.stringify(g.log).slice(0, 2500)); process.exit(1); }
+  const L = String(arg('ids', 'cay:pine_a@0')).split(','), out = arg('out', 'v'), az = +arg('az', .7), el = +arg('el', .18), z = +arg('zoom', 1); if (!arg('ui')) await g.p.addStyleTag({ content: '#side,#bar,#info,#menu{display:none!important}#app{grid-template-columns:1fr!important}' });
+  for (const s of L) { const [id, lod] = s.split('@'), t = Date.now(), r = await g.p.evaluate(async ([id, lod, light, map, az, el, z, wire, paint, js]) => { const v = viewer; v.resize(); v.setLight(light); v.setMap(map); v.wire = wire; if (paint) v.paint = paint; if (js) await (0, eval)(`(async()=>{${js}})()`); await pick(id, lod); v.az = az; v.el = el; v.dist *= z; for (let i = 0; i < 200; i++) { v.trees.update(v.cam, 0); v.props.update(v.cam); if (!v.as.stats().load && !v.props.dirty) break; await new Promise(r => setTimeout(r, 25)); } for (let i = 0; i < 3; i++) { v.dirty = 2; v.frame(1 / 30); await new Promise(r => setTimeout(r, 0)); } return { tris: v.tris(), draw: v.post.stats.tris }; }, [id, +(lod || 0), arg('light', 'ngay'), +arg('map', 0), az, el, z, !!arg('wire'), arg('paint', ''), arg('js', '')]); await g.p.screenshot({ path: `${out}${id.replace(/\W+/g, '_')}_${lod || 0}.jpg`, type: 'jpeg', quality: 88 }); console.log(s, ((Date.now() - t) / 1000).toFixed(1), JSON.stringify(r)); }
+  for (const k in g.log) if (g.log[k].length) console.log(k, [...new Set(g.log[k])].slice(0, 4).join('\n').slice(0, 1800)); await g.close();
+})();

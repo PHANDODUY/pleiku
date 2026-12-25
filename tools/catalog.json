@@ -1,0 +1,777 @@
+{
+ "_ghi_chu": "Tài nguyên cần tải. src: polyhaven hoặc ambientcg (đều CC0). Trạng thái tải, tác giả, giấy phép ghi ở lock.json.",
+ "assets": [
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "concrete_road_barrier",
+   "use": "đường phố, hạ tầng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "exterior_aircon_unit",
+   "use": "đường phố, hạ tầng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "modular_electricity_poles",
+   "use": "đường phố, hạ tầng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "modular_electric_cables",
+   "use": "đường phố, hạ tầng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "power_box_01",
+   "use": "đường phố, hạ tầng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "utility_box_01",
+   "use": "đường phố, hạ tầng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "utility_box_02",
+   "use": "đường phố, hạ tầng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "water_manhole_cover",
+   "use": "đường phố, hạ tầng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "security_camera_01",
+   "use": "đường phố, hạ tầng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "security_camera_02",
+   "use": "đường phố, hạ tầng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "security_light",
+   "use": "đường phố, hạ tầng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "flood_lights",
+   "use": "đường phố, hạ tầng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "industrial_wall_lamp",
+   "use": "đường phố, hạ tầng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "modular_metal_gutter",
+   "use": "đường phố, hạ tầng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "modular_pipes_plastic_01",
+   "use": "đường phố, hạ tầng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "modular_chainlink_fence",
+   "use": "đường phố, hạ tầng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "large_iron_gate",
+   "use": "đường phố, hạ tầng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "rollershutter_door",
+   "use": "đường phố, hạ tầng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "rollershutter_window_01",
+   "use": "đường phố, hạ tầng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "rollershutter_window_02",
+   "use": "đường phố, hạ tầng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "rollershutter_window_03",
+   "use": "đường phố, hạ tầng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "WetFloorSign_01",
+   "use": "đường phố, hạ tầng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "street_lamp_01",
+   "use": "đường phố, hạ tầng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "street_lamp_02",
+   "use": "đường phố, hạ tầng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "fire_hydrant",
+   "use": "đường phố, hạ tầng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "plastic_monobloc_chair_01",
+   "use": "bàn ghế quán, vỉa hè"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "outdoor_table_chair_set_01",
+   "use": "bàn ghế quán, vỉa hè"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "metal_stool_01",
+   "use": "bàn ghế quán, vỉa hè"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "metal_stool_02",
+   "use": "bàn ghế quán, vỉa hè"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "metal_stool_03",
+   "use": "bàn ghế quán, vỉa hè"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "wooden_stool_01",
+   "use": "bàn ghế quán, vỉa hè"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "wooden_stool_02",
+   "use": "bàn ghế quán, vỉa hè"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "folding_wooden_stool",
+   "use": "bàn ghế quán, vỉa hè"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "painted_wooden_bench",
+   "use": "bàn ghế quán, vỉa hè"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "modular_street_seating",
+   "use": "bàn ghế quán, vỉa hè"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "WoodenTable_01",
+   "use": "bàn ghế quán, vỉa hè"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "small_wooden_table_01",
+   "use": "bàn ghế quán, vỉa hè"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "round_wooden_table_01",
+   "use": "bàn ghế quán, vỉa hè"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "side_table_01",
+   "use": "bàn ghế quán, vỉa hè"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "wooden_picnic_table",
+   "use": "bàn ghế quán, vỉa hè"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "metal_trash_can",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "trashbag",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "cardboard_box_01",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "plastic_crate_01",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "plastic_crate_02",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "plastic_crate_03",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "barrel_03",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "Barrel_01",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "industrial_pastic_container",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "propane_tank",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "small_lpg_tank",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "metal_jerrycan",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "plastic_jerrycan",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "wooden_crate_01",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "wooden_crate_02",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "wicker_basket_01",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "planter_box_01",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "planter_box_02",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "planter_box_03",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "plastic_bottle_gallon",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "cement_bag",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "compost_bags",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "planter_pot_clay",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "standing_chalkboard_01",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "bananas",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "plastic_thermos",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "CoffeeCart_01",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "old_tyre",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "rusted_wheel_rim_01",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "ladder_sectioned_01",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "wooden_ladder",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "hand_truck",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "plastic_broom",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "garden_hose_wall_mounted_01",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "Television_01",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "covered_car",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "Camera_01",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "football",
+   "use": "đồ dùng trước nhà, quán, chợ"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "boulder_01",
+   "use": "đá, đất rừng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "rock_07",
+   "use": "đá, đất rừng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "rock_09",
+   "use": "đá, đất rừng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "stone_01",
+   "use": "đá, đất rừng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "namaqualand_boulder_02",
+   "use": "đá, đất rừng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "namaqualand_boulder_03",
+   "use": "đá, đất rừng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "namaqualand_boulder_04",
+   "use": "đá, đất rừng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "namaqualand_boulder_05",
+   "use": "đá, đất rừng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "namaqualand_boulder_06",
+   "use": "đá, đất rừng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "rock_moss_set_01",
+   "use": "đá, đất rừng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "rock_face_01",
+   "use": "đá, đất rừng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "rock_face_02",
+   "use": "đá, đất rừng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "bark_debris_01",
+   "use": "đá, đất rừng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "dry_branches_medium_01",
+   "use": "đá, đất rừng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "tree_stump_01",
+   "use": "đá, đất rừng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "tree_stump_02",
+   "use": "đá, đất rừng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "root_cluster_01",
+   "use": "đá, đất rừng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "dead_tree_trunk",
+   "use": "đá, đất rừng"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "grass_medium_01",
+   "use": "cỏ, hoa, cây bụi, cây cảnh"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "grass_medium_02",
+   "use": "cỏ, hoa, cây bụi, cây cảnh"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "grass_bermuda_01",
+   "use": "cỏ, hoa, cây bụi, cây cảnh"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "weed_plant_02",
+   "use": "cỏ, hoa, cây bụi, cây cảnh"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "nettle_plant",
+   "use": "cỏ, hoa, cây bụi, cây cảnh"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "dandelion_01",
+   "use": "cỏ, hoa, cây bụi, cây cảnh"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "periwinkle_plant",
+   "use": "cỏ, hoa, cây bụi, cây cảnh"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "celandine_01",
+   "use": "cỏ, hoa, cây bụi, cây cảnh"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "flower_gazania",
+   "use": "cỏ, hoa, cây bụi, cây cảnh"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "flower_heliophila",
+   "use": "cỏ, hoa, cây bụi, cây cảnh"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "shrub_01",
+   "use": "cỏ, hoa, cây bụi, cây cảnh"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "shrub_02",
+   "use": "cỏ, hoa, cây bụi, cây cảnh"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "shrub_03",
+   "use": "cỏ, hoa, cây bụi, cây cảnh"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "shrub_04",
+   "use": "cỏ, hoa, cây bụi, cây cảnh"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "shrub_sorrel_01",
+   "use": "cỏ, hoa, cây bụi, cây cảnh"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "fern_02",
+   "use": "cỏ, hoa, cây bụi, cây cảnh"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "potted_plant_01",
+   "use": "cỏ, hoa, cây bụi, cây cảnh"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "potted_plant_02",
+   "use": "cỏ, hoa, cây bụi, cây cảnh"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "potted_plant_04",
+   "use": "cỏ, hoa, cây bụi, cây cảnh"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "anthurium_botany_01",
+   "use": "cỏ, hoa, cây bụi, cây cảnh"
+  },
+  {
+   "src": "polyhaven",
+   "type": "model",
+   "name": "calathea_orbifolia_01",
+   "use": "cỏ, hoa, cây bụi, cây cảnh"
+  },
+  {
+   "src": "polyhaven",
+   "type": "hdri",
+   "name": "kloofendal_48d_partly_cloudy_puresky",
+   "use": "tham chiếu ánh sáng, trang xem tài nguyên",
+   "res": "1k"
+  },
+  {
+   "src": "polyhaven",
+   "type": "hdri",
+   "name": "belfast_sunset_puresky",
+   "use": "tham chiếu ánh sáng, trang xem tài nguyên",
+   "res": "1k"
+  },
+  {
+   "src": "polyhaven",
+   "type": "hdri",
+   "name": "kloppenheim_06_puresky",
+   "use": "tham chiếu ánh sáng, trang xem tài nguyên",
+   "res": "1k"
+  },
+  {
+   "src": "polyhaven",
+   "type": "hdri",
+   "name": "overcast_soil_puresky",
+   "use": "tham chiếu ánh sáng, trang xem tài nguyên",
+   "res": "1k"
+  },
+  {
+   "src": "polyhaven",
+   "type": "hdri",
+   "name": "rural_asphalt_road",
+   "use": "tham chiếu ánh sáng, trang xem tài nguyên",
+   "res": "1k"
+  },
+  {
+   "src": "polyhaven",
+   "type": "hdri",
+   "name": "venice_sunset",
+   "use": "tham chiếu ánh sáng, trang xem tài nguyên",
+   "res": "1k"
+  },
+  {
+   "src": "polyhaven",
+   "type": "hdri",
+   "name": "syferfontein_18d_clear_puresky",
+   "use": "tham chiếu ánh sáng, trang xem tài nguyên",
+   "res": "1k"
+  },
+  {
+   "src": "polyhaven",
+   "type": "hdri",
+   "name": "qwantani_puresky",
+   "use": "tham chiếu ánh sáng, trang xem tài nguyên",
+   "res": "1k"
+  },
+  {
+   "src": "polyhaven",
+   "type": "hdri",
+   "name": "shanghai_bund",
+   "use": "tham chiếu ánh sáng, trang xem tài nguyên",
+   "res": "1k"
+  },
+  {
+   "src": "polyhaven",
+   "type": "hdri",
+   "name": "studio_small_09",
+   "use": "tham chiếu ánh sáng, trang xem tài nguyên",
+   "res": "1k"
+  }
+ ]
+}

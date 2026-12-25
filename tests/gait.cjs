@@ -1,0 +1,8 @@
+#!/usr/bin/env node
+// Chụp một chuỗi tư thế của nhân vật để soi chuyển động. node tests/gait.cjs --out=a.jpg [--ai=tienno] [--v=1.5] [--n=8] [--pose=gait] [--az=1.57] [--o='{}']
+const { open, arg } = require('./lib.cjs'), path = require('path');
+(async () => {
+  const g = await open({ url: '/asset-viewer.html?manual', w: 300, h: 460 }); if (!g.ready) { console.log(JSON.stringify(g.log).slice(0, 1500)); process.exit(1); } await g.p.addStyleTag({ content: '#side,#bar,#info,#menu{display:none!important}#app{grid-template-columns:1fr!important}' }); const n = +arg('n', 8), sharp = require(path.join(__dirname, '../tools/cache/node_modules/sharp')), L = [];
+  for (let i = 0; i < n; i++) { await g.p.evaluate(async ([id, pose, o, az, first]) => { const v = viewer; if (first) { v.resize(); v.pose = pose; v.poseO = o; await pick('nguoi:' + id, 0); v.az = az; v.el = .04; v.dist *= .92; } else { const P = await import('./js/actors/poses.js'); P[pose](v.act.rig, o.t || 0, o); v.act.apply(); } for (let k = 0; k < 2; k++) { v.dirty = 2; v.frame(1 / 30); await new Promise(r => setTimeout(r, 0)); } }, [arg('ai', 'tienno'), arg('pose', 'gait'), { v: +arg('v', 1.5), ph: i / n, t: i * .2, ...JSON.parse(arg('o', '{}')) }, +arg('az', 1.57), !i]); L.push({ input: await g.p.screenshot({ type: 'jpeg', quality: 88 }), left: (i % 8) * 300, top: (i / 8 | 0) * 460 }); }
+  await sharp({ create: { width: Math.min(8, n) * 300, height: Math.ceil(n / 8) * 460, channels: 3, background: '#222' } }).composite(L).jpeg({ quality: 86 }).toFile(arg('out', 'gait.jpg')); if (g.log.error.length) console.log(g.log.error.slice(0, 2)); await g.close();
+})();

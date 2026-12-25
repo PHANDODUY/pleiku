@@ -1,0 +1,32 @@
+{
+ "version": 1,
+ "files": [
+  "honda.json",
+  "yamaha.json",
+  "suzuki.json",
+  "vespa.json",
+  "kawasaki.json",
+  "ducati.json",
+  "bmw.json",
+  "vinfast.json",
+  "kia.json",
+  "toyota.json",
+  "hyundai.json",
+  "mazda.json",
+  "ford.json",
+  "mitsubishi.json",
+  "mercedes.json",
+  "lexus.json",
+  "supercars.json",
+  "special.json"
+ ],
+ "states": [
+  "PLANNED",
+  "MODEL_FOUND",
+  "LICENSE_VERIFIED",
+  "MODEL_READY",
+  "INTEGRATED",
+  "DRIVABLE",
+  "TESTED"
+ ]
+}

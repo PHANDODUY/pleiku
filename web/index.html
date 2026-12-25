@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Pleiku – Phố Núi Stories</title>
+<meta name="claude:search" content="Game 3D thế giới mở Pleiku – Phố Núi Stories. Lái xe ga hoặc ô tô SUV trên đường phố Pleiku dựng theo bản đồ thật, có ngày đêm, nắng mưa, bản đồ nhỏ và nút cảm ứng cho điện thoại. Open world driving game set in Pleiku, Gia Lai.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1113"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="css/game.css"></head>
+<body><canvas id="cv"></canvas>
+<div id="tai"><h1 class="ten">PLEIKU<small>Phố Núi Stories</small></h1><div class="thanh" role="progressbar" aria-label="Đang tải"><i></i></div><p></p></div>
+<script type="module">
+const cv = document.getElementById('cv'), dev = new URLSearchParams(location.search).has('dev'), bad = e => { console.error(e); document.title = 'LỖI'; const d = document.createElement('div'); d.id = 'loi'; d.innerHTML = '<strong>Game chưa mở được</strong><span></span>'; d.children[1].textContent = 'Thử tải lại trang. Nếu vẫn lỗi, máy hoặc trình duyệt này có thể chưa hỗ trợ WebGL2. Chi tiết: ' + (e && e.message || e); document.body.append(d); };
+if (dev) { document.getElementById('tai').remove(); import('./js/dev.js').then(m => m.dev(cv)).catch(bad); } else import('./js/main.js').then(m => m.main(cv)).catch(bad);
+</script></body></html>
