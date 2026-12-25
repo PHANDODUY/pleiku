@@ -94,7 +94,7 @@ Yêu cầu: hoàn thiện một xe ga cỡ Air Blade và một SUV cỡ CR-V, l�
 | Nhiệm vụ 10 đến 15, bốn kết thúc | Chưa làm | |
 | Trường bắn, đấu trường sơn, đường đua, bãi tập xe | Chưa dựng; đất trống dự kiến dọc đường Đinh Công Tráng, quanh (−572…−348, −2170) | |
 
-Chưa có chỗ mua vũ khí trong game: vật phẩm đã khai báo ở `game/items.js` nhưng chưa bán ở cửa hàng nào, vì trường bắn chưa dựng.
+Chưa có chỗ mua vũ khí trong game vì trường bắn chưa dựng. Ở chế độ khám phá tự do, túi đồ có sẵn gậy, súng ngắn, súng sơn (`KIT` trong `game/state.js`).
 
 ## 6. Bước tiếp theo
 
