@@ -1,7 +1,7 @@
 // Quy ước chung giữa bộ dựng hình (Worker) và bộ vẽ texture (luồng chính).
 // Mỗi đỉnh công trình mang mã chất liệu K; chất liệu ≥ 2 được vẽ bằng công thức trong shader, không cần ảnh.
 export const K = { ATLAS: 0, SIGN: 1, TIN: 2, TILE: 3, PLASTER: 4, CEMENT: 5, WOOD: 6, METAL: 7, THATCH: 8, AWNING: 9, LAMP: 10, GLASS: 11, STONE: 12, BRICK: 13, LEAF: 14, GOLD: 15, GLAZED: 16, MARBLE: 17, RELIEF: 18, BRONZE: 19, SCREEN: 20, SIDING: 21, GRAVEL: 22, LATTICE: 23, LED: 24, CLOTH: 25, TILES: 26, FAR: 27, PAINT: 28, RAIL: 29, FENCE: 30, FOLIAGE: 31, RUBBER: 32, CHROME: 33, HEAD: 34, TAIL: 35, SIGNAL: 36, SKIN: 37, CONCRETE: 38,
-  SHUTTER: 39, ALU: 40, INOX: 41, PLAIN: 42, INWALL: 43, TUBE: 44, GRANITE: 45, PVC: 46, PANE: 47, WALLTILE: 48, BASALT: 49, ROOFOLD: 50, BAMBOO: 51, FACADE: 52, FARWALL: 53, FRAIL: 54, GOODS: 55 };   // GOODS: hàng bày trên kệ, uv = [mét dọc kệ, 0 đáy..1 đỉnh]
+  SHUTTER: 39, ALU: 40, INOX: 41, PLAIN: 42, INWALL: 43, TUBE: 44, GRANITE: 45, PVC: 46, PANE: 47, WALLTILE: 48, BASALT: 49, ROOFOLD: 50, BAMBOO: 51, FACADE: 52, FARWALL: 53, FRAIL: 54, GOODS: 55, FLOOR: 56, NEN: 57 };   // GOODS: hàng bày trên kệ, uv = [mét dọc kệ, 0 đáy..1 đỉnh]. FLOOR: gạch men bóng 60 × 60 trong nhà. NEN: nền xi măng láng có khe co giãn
 
 // Bảng mặt tiền 8 × 8 ô, mỗi ô 256 px
 export const CELL = {
@@ -27,9 +27,13 @@ export const SIGNS = [
   ...S(12, '#111827', '#ff5a36', 'GYM PHỐ NÚI', 'YOGA AN', 'FITNESS 81'), ...S(13, '#fce6ef', '#b0215c', 'SHOP HOA TƯƠI', 'HOA & QUÀ TẶNG', 'TIỆM BÁNH KEM'), ...S(14, '#274b7a', '#ffd86b', 'VẬT LIỆU XÂY DỰNG', 'SẮT THÉP - TÔN', 'SƠN NƯỚC ĐẠI PHÁT', 'CỬA NHÔM KÍNH'), ...S(15, '#1b7f3b', '#ffffff', 'CỬA HÀNG XĂNG DẦU', 'XĂNG DẦU PHỐ NÚI'),
 ];
 // Biển lớn (512 × 128), dành cho địa danh và quán có thật
-export const BIG = ['V7 COFFEE', 'U-ories', 'U-ories 2', 'La La Land', 'BẢO AN GAMING', 'NET BẢO AN', 'CYBERCORE', 'CHỢ PLEIKU', 'CHỢ ĐÊM PLEIKU', 'SVĐ PLEIKU', 'THPT CHUYÊN HÙNG VƯƠNG', 'THPT PLEIKU', 'CHÙA MINH THÀNH', "BIỂN HỒ T'NƯNG", 'CHƯ ĐANG YA', 'CẢNG HÀNG KHÔNG PLEIKU', 'CÔNG VIÊN DIÊN HỒNG', 'ĐỒI THÔNG DIÊN PHÚ', 'NÚI ĐÁ', 'BIỂN HỒ CHÈ', 'ĐỒI CỎ HỒNG', 'TTC PLAZA', 'KHÁCH SẠN TRE XANH', 'CHUNG CƯ HOÀNG ANH GIA LAI', 'GARA DUYNO', 'TIỆM ĐIỆN TỬ DUCCONG', 'PHỐ NÚI CÀ PHÊ', 'BẢO TÀNG PLEIKU', 'NHÀ LAO PLEIKU', 'BỆNH VIỆN', 'BẾN XE', 'NHÀ RÔNG'];
+export const BIG = ['V7 COFFEE', 'U-ories', 'U-ories 2', 'La La Land', 'BẢO AN GAMING', 'NET BẢO AN', 'CYBERCORE', 'CHỢ PLEIKU', 'CHỢ ĐÊM PLEIKU', 'SVĐ PLEIKU', 'THPT CHUYÊN HÙNG VƯƠNG', 'THPT PLEIKU', 'CHÙA MINH THÀNH', "BIỂN HỒ T'NƯNG", 'CHƯ ĐANG YA', 'CẢNG HÀNG KHÔNG PLEIKU', 'CÔNG VIÊN DIÊN HỒNG', 'ĐỒI THÔNG DIÊN PHÚ', 'NÚI ĐÁ', 'BIỂN HỒ CHÈ', 'ĐỒI CỎ HỒNG', 'TTC PLAZA', 'KHÁCH SẠN TRE XANH', 'CHUNG CƯ HOÀNG ANH GIA LAI', 'GARA DUYNO', 'TIỆM ĐIỆN TỬ DUCCONG', 'PHỐ NÚI CÀ PHÊ', 'BẢO TÀNG PLEIKU', 'NHÀ LAO PLEIKU', 'BỆNH VIỆN', 'BẾN XE', 'NHÀ RÔNG',
+  // từ đây là biển của các địa điểm hư cấu trong cốt truyện và khu vui chơi
+  'XĂNG DẦU PHỐ NÚI', 'SIÊU THỊ PHỐ NÚI', 'SHOWROOM 81', 'BIDA PHỐ NÚI', 'NHẠC CỤ PHỐ NÚI', 'ĐỒ PHƯỢT CAO NGUYÊN', 'TIỆM SỬA MÁY ẢNH', 'TRƯỜNG BẮN PHỐ NÚI', 'ĐẤU TRƯỜNG SƠN MÀU', 'ĐƯỜNG ĐUA PHỐ NÚI', 'NHÀ VỌNG CẢNH', 'BẾN CÂU BIỂN HỒ', 'CHO THUÊ MẶT BẰNG', 'TRẠI ĐỒI THÔNG', 'SÂN ĐỊA HÌNH', 'TRẠM Y TẾ', 'NGÂN HÀNG CAO NGUYÊN', 'CHỢ PLEIKU ẨM THỰC', 'SỞ THÚ BÔNG', 'RẠP PHIM PHỐ NÚI'];
 export const SGN = { W: 8, H: 24, BW: 4, BH: 8 }; // 8 cột × 24 hàng biển nhỏ (256×64) rồi 4 cột × 8... hàng biển lớn (512×64)
 export const signUV = i => [(i % 8) / 8 + .001, 1 - ((i >> 3) + 1) / 32 + .001, 1 / 8 - .002, 1 / 32 - .002];
-export const bigUV = i => [(i % 4) / 4 + .001, 1 - (24 + (i >> 2) + 1) / 32 + .001, 1 / 4 - .002, 1 / 32 - .002];
+export const bigRow = i => i < 32 ? 24 + (i >> 2) : 12 + ((i - 32) >> 2);   // 32 biển đầu ở tám hàng cuối, phần thêm dùng các hàng trống phía trên
+export const bigUV = i => [(i % 4) / 4 + .001, 1 - (bigRow(i) + 1) / 32 + .001, 1 / 4 - .002, 1 / 32 - .002];
+export const signBig = s => bigUV(Math.max(0, BIG.indexOf(s)));
 export const signsOf = (() => { const m = []; SIGNS.forEach((s, i) => (m[s.t] ||= []).push(i)); return m; })();
 export const FRONT = [[0, 13, 14, 1], [4, 4, 2], [5, 5, 1], [3, 3, 0], [10, 10, 2], [9, 9], [6, 6], [7, 7], [8, 8], [12], [11], [34, 13], [31], [38], [39], [2]];

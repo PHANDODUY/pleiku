@@ -66,6 +66,8 @@ else if(k==52||k==53){ int lay; vec2 fu=uv; vec3 wc=c0; float fl0=0., rs=sd; if(
 else if(k==11){ float lit=step(h1(sd*3.3+floor(uv.x*.25+.5)),uLit.x)*uNight; vec4 r=interior(uv,V,N,sd,lit); vec3 dl=uSH[0]*.886*.13; em=r.rgb*mix(dl,vec3(1.,.76,.48)*.55,lit); c=vec3(.012); ro=.045; }
 else if(k==43||k==42){ ro=.82; float room=k==43?1.:0.; c*=.9+.16*nz.g; em=room*c*(uSH[0]*.05+vec3(1.,.93,.82)*uNight*uLit.y*.55); if(k==42) em=c*vec3(1.,.93,.82)*uNight*uLit.y*.10*(1.-step(.95,vCo.a)); }
 else if(k==44) em=vec3(1.,.97,.92)*(.18+uNight*uLit.y*2.2);
+else if(k==57){ vec2 t=uv/3.2, g=abs(fract(t)-.5), id=floor(t); float j=smoothstep(.4955,.4985,max(g.x,g.y))*nk, h=h1(id.x*5.17+id.y*9.31), a=texture2D(uNoise,uv*.043+h).g, b=texture2D(uNoise,uv*.21).r, d=texture2D(uNoise,uv*1.7).g; c=c0*(.80+.22*a+.10*b+.07*(d-.5)+.05*h); c=mix(c,c*vec3(.62,.60,.58),smoothstep(.66,.82,b*.6+a*.5)*.55); c*=1.-.45*j; ro=.72+.14*d; }
+else if(k==56){ vec2 t=uv/.6, g=abs(fract(t)-.5), id=floor(t); float j=smoothstep(.4915,.4965,max(g.x,g.y))*nk, h=h1(id.x*3.17+id.y*7.31), v=texture2D(uNoise,uv*.31+vec2(h,h*.7)).g, w=texture2D(uNoise,uv*.9+h).r; c=c0*(.90+.13*v+.03*h); c=mix(c,c*vec3(.86,.83,.78),smoothstep(.60,.72,w)*.45); c*=1.-.42*j; ro=mix(.20,.6,j)+.10*nz.g; }
 else if(k==1){ vec4 t=texture2D(uSign,uv); c=t.rgb*(.86+.2*nz.g); em=t.rgb*uLit.z*(.35+.35*h1(sd)); ro=.38; }
 else if(k==40){ ro=.38; me=.25; } else if(k==41||k==33){ me=1.; ro=.24+.12*nz.g; c=max(c,vec3(.45)); } else if(k==46) ro=.45;
 else if(k==9){ float s=step(.5,fract(uv.x*1.35)); c=mix(c,vec3(.74,.73,.69),s*.9); c*=(.82+.22*nz.g)*(1.-.25*smoothstep(.55,.8,nz.r)); ro=.92; }

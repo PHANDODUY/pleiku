@@ -1,6 +1,7 @@
 // Chỉnh dữ liệu bản đồ quanh địa danh: san nền, lớp phủ theo ảnh vệ tinh, đoạn đường có cổng chặn xe, mặt thềm đi lên được, vật cản, chỗ người đứng.
 // Chạy trong cả Worker lẫn luồng chính ngay sau khi đọc world.bin, nên hai bên luôn thấy cùng một mặt đất.
 import { hash } from '../core/util.js';
+import { patchSites } from './sites.js';
 
 // Quảng trường Đại Đoàn Kết. Trục mẫu: X dọc đường Trần Hưng Đạo (sang phải khi nhìn vào tượng), Z về phía bãi cỏ; gốc là chân bệ tượng.
 const C = .5724, S = -.8200;   // hướng thật của đoạn Trần Hưng Đạo cắt qua quảng trường
@@ -42,5 +43,5 @@ export function patchWorld(W) {
   for (const [X, Z, s] of [[43, 6, 1], [49, 14, 1], [-49, 14, -1], [-53, 23, -1]]) W.spots.push([...toW(X, Z), QT.y + .10, (s > 0 ? -1.2 : 1.2) + QT.a, 'ngoi2']);
   W.ghe = []; for (const s of [-1, 1]) for (const [x, z] of [[43, 6], [49, 14], [53, 23]]) { const p = toW(s * x, z), y = (s > 0 ? -1.2 : 1.2) + QT.a; for (const k of [-.36, .36]) W.ghe.push({ x: p[0] + Math.cos(y) * k, z: p[1] - Math.sin(y) * k, y: QT.y + .10, yaw: y, h: .47, tua: 1 }); } for (let i = 0; i < 6; i++) { const t = i * 1.0472 + .5; for (const k of [-.36, .36]) W.ghe.push({ x: PD.x + Math.sin(t) * 13.28 + Math.cos(t) * k, z: PD.z + Math.cos(t) * 13.28 - Math.sin(t) * k, y: PD.y + .14, yaw: t + Math.PI, h: .47, tua: 1 }); }   // chỗ ngồi trên ghế đá
   { const p = toW(-7, 32), q = toW(0, 0); W.entry = { quang_truong: { x: p[0], z: p[1], yaw: Math.atan2(q[0] - p[0], q[1] - p[1]) } }; }   // chọn "Quảng trường" trong menu thì đứng ngay trước tượng
-  return W;
+  return patchSites(W);
 }

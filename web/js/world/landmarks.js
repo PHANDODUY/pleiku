@@ -3,9 +3,11 @@ import { K } from './atlas.js';
 import { Buf, frame, box, beam, lathe } from './meshbuf.js';
 import { hash } from '../core/util.js';
 import { QT, PD, toW } from './patch.js';
+import { SITE } from './sites.js';
+import { buildSite } from './sitebuild.js';
 
 export const LANDMARK_LIST = [{ id: 'quang_truong', x: QT.x, z: QT.z, range: 1000 }, { id: 'thap_phu_dong', x: PD.x, z: PD.z, range: 700 }];
-export function buildLandmark(W, id) { return id === 'quang_truong' ? quangTruong(W) : id === 'thap_phu_dong' ? phuDong(W) : { wall: new Buf(16).done(), x: 0, z: 0 }; }
+export function buildLandmark(W, id) { return id === 'quang_truong' ? quangTruong(W) : id === 'thap_phu_dong' ? phuDong(W) : SITE[id] ? buildSite(W, id) : { wall: new Buf(16).done(), x: 0, z: 0 }; }
 
 // ghế đá mài: mặt ngồi, lưng tựa, hai chân. t: hướng mặt ghế nhìn ra (góc quanh trục đứng)
 function gheDa(B, ox, oz, x, y, z, t, c) { const f = { ...frame(x - ox, y, z - oz, 0), rx: Math.cos(t), rz: -Math.sin(t), nx: Math.sin(t), nz: Math.cos(t) }; f.y0 = y; f.seed = (x * 7 + z * 13) & 255; for (const s of [-.52, .52]) box(B, f, s - .07, s + .07, 0, .40, -.19, .19, c, K.TILES, 'FBLR', .7, 1); box(B, f, -.75, .75, .40, .47, -.23, .24, c, K.TILES, 'FBLRTD'); for (const s of [-.52, .52]) box(B, f, s - .06, s + .06, .47, .56, -.22, -.13, c, K.TILES, 'FBLR'); box(B, f, -.75, .75, .54, .90, -.23, -.165, c, K.TILES, 'FBLRTD'); }

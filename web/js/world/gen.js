@@ -96,7 +96,7 @@ export class Gen {
   buildings(c, B, P, only) {
     const W = this.W, ox = W.x0 + (c % W.nx) * W.chunk, oz = W.z0 + (c / W.nx | 0) * W.chunk; B.P = P;
     for (let i = W.bptr[c]; i < W.bptr[c + 1]; i++) {
-      const x = W.bx[i], z = W.bz[i]; if (only && !only(x, z)) continue; if (ZONES.some(q => q.clear && Math.hypot(x - q.x, z - q.z) < q.clear)) continue;
+      const x = W.bx[i], z = W.bz[i]; if (only && !only(x, z)) continue; if (W.gone.has(i) || ZONES.some(q => q.clear && Math.hypot(x - q.x, z - q.z) < q.clear)) continue;
       const a = W.ba[i], cs = Math.cos(a), sn = Math.sin(a), nx = sn, nz = -cs, w = W.bw[i], d = W.bd[i], fl = W.bf[i], t = W.bt[i], cl = W.bc[i], seed = hash(i, 91) * 1e9 | 0, sp = this.sp.get(i), nm = this.named[i];
       const street = cl <= 3 ? 150 : cl === 4 ? 90 : cl === 5 ? 60 : 30, urban = W.coverAt(x, z) === COVER.URBAN || cl <= 4;
       const place = (s, W2, D2, fn) => { const fx = x + nx * d / 2 - cs * s, fz = z + nz * d / 2 - sn * s, y = W.H(fx, fz) + .16; let lo = y; for (const u of [-.5, .5]) for (const v of [0, 1]) lo = Math.min(lo, W.H(fx - cs * u * W2 - nx * v * d, fz - sn * u * W2 - nz * v * d)); let fd = this.frontDist(c, fx, fz, nx, nz); if (fd > 13) fd = urban ? 2.2 : 0; B.hc = [clamp(Math.round(fx - nx * D2 / 2 - ox), 0, 255), clamp(Math.round(fz - nz * D2 / 2 - oz), 0, 255), 0, B.lod === 0 ? 2 : 1]; fn(frame(fx - ox, y, fz - oz, a), lo - y - .3, fd); };
@@ -119,7 +119,7 @@ export class Gen {
   farBuildings(c, B) {
     const W = this.W, ox = W.x0 + (c % W.nx) * W.chunk, oz = W.z0 + (c / W.nx | 0) * W.chunk;
     for (let i = W.bptr[c]; i < W.bptr[c + 1]; i++) {
-      const x = W.bx[i], z = W.bz[i]; if (ZONES.some(q => q.clear && Math.hypot(x - q.x, z - q.z) < q.clear)) continue; const a = W.ba[i], w = W.bw[i], d = W.bd[i], fl = W.bf[i], sd = hash(i, 91) * 1e9 | 0, y = W.H(x, z) - .6, h = (fl === 1 ? 3.6 : fl * 3.35 + .4), f = frame(x + Math.sin(a) * d / 2 - ox, y + .6, z - Math.cos(a) * d / 2 - oz, a), wc = WALLS[hash(sd, 1) * WALLS.length | 0], tin = TINS[hash(sd, 10) * TINS.length | 0]; f.seed = hash(sd, 7) * 255 | 0; f.lit = W.bc[i] <= 3 ? 120 : 50; B.hc = [0, 0, hash(sd, 4) * 8 | 0, 0];
+      const x = W.bx[i], z = W.bz[i]; if (W.gone.has(i) || ZONES.some(q => q.clear && Math.hypot(x - q.x, z - q.z) < q.clear)) continue; const a = W.ba[i], w = W.bw[i], d = W.bd[i], fl = W.bf[i], sd = hash(i, 91) * 1e9 | 0, y = W.H(x, z) - .6, h = (fl === 1 ? 3.6 : fl * 3.35 + .4), f = frame(x + Math.sin(a) * d / 2 - ox, y + .6, z - Math.cos(a) * d / 2 - oz, a), wc = WALLS[hash(sd, 1) * WALLS.length | 0], tin = TINS[hash(sd, 10) * TINS.length | 0]; f.seed = hash(sd, 7) * 255 | 0; f.lit = W.bc[i] <= 3 ? 120 : 50; B.hc = [0, 0, hash(sd, 4) * 8 | 0, 0];
       box(B, f, -w / 2, w / 2, 0, h, -d, 0, wc, K.FARWALL, 'FBLR', .8, 1); box(B, f, -w / 2, w / 2, -.6, 0, -d, 0, 0x8d877e, K.CEMENT, 'FBLR', .6); if (fl > 2 && hash(sd, 9) > .42) { rect(B, f, [-w / 2, h, 0], [w, 0, 0], [0, 0, -d], null, 0x9d998f, K.CONCRETE); if (d > 6) box(B, f, -w * .3, w * .1, h, h + 2.4, -d * .8, -d * .45, tin, K.TIN, 'FBLRT', .9); } else { const m = d / 2, r = Math.min(w, d) * .18; rect(B, f, [-w / 2 - .3, h, .3], [w + .6, 0, 0], [0, r, -m - .3], null, tin, K.TIN); rect(B, f, [w / 2 + .3, h, -d - .3], [-w - .6, 0, 0], [0, r, m + .3], null, tin, K.TIN); tri3(B, f, [w / 2, h, 0], [w / 2, h, -d], [w / 2, h + r, -m], wc, K.PLASTER, .9); tri3(B, f, [-w / 2, h, -d], [-w / 2, h, 0], [-w / 2, h + r, -m], wc, K.PLASTER, .9); }
     } B.hc = [0, 0, 0, 0];
   }
@@ -165,10 +165,12 @@ export class Gen {
       if (far && (cv === COVER.PINE || cv === COVER.TREE)) { if ((i + j) & 1) continue; sc *= 1.18; } if (r > p || (occ && occ(x, z))) continue; const y = W.H(x, z); trees.push(x, y - .1, z, sc, hash(s, 6) * 6.28, k);
     }
   }
+  // dọn cây và đồ vật trước lối vào các địa điểm (W.thoang), giữ lại cột điện và đèn đường
+  thoang(c, trees, props) { const W = this.W, ox = W.x0 + (c % W.nx) * W.chunk, oz = W.z0 + (c / W.nx | 0) * W.chunk, L = W.thoang.filter(q => q.x > ox - q.r - 9 && q.x < ox + 265 + q.r && q.z > oz - q.r - 9 && q.z < oz + 265 + q.r); if (!L.length) return; const loc = a => { let n = 0; for (let i = 0; i < a.length; i += 6) { if (L.some(q => Math.hypot(a[i] - q.x, a[i + 2] - q.z) < q.r)) continue; if (n !== i) for (let k = 0; k < 6; k++) a[n + k] = a[i + k]; n += 6; } a.length = n; }; loc(trees); for (const k in props) if (!/^(pole|lamp|signal)/.test(k)) loc(props[k]); }
   chunk(c, near) {
     const W = this.W, B = new Buf(near ? 16384 : 4096), props = {}, wires = [], trees = [], P = (k, x, z, r, s, sd, dy = .18) => (props[k] ||= []).push(x, W.H(x, z) + dy, z, r, s, sd), occ = this.occupancy(c);
     B.lod = 1; if (near) { this.buildings(c, B, this.propsFor(props, W.x0 + (c % W.nx) * W.chunk, W.z0 + (c / W.nx | 0) * W.chunk, 1)); this.street(c, B, P, wires, trees, props, true); } else { this.farBuildings(c, B); this.street(c, new Buf(16), () => {}, [], trees); }
-    this.forest(c, occ, trees, !near); const o = { c, near, road: this.roads(c, near), wall: B.done(), trees: new Float32Array(trees), wires: near ? new Float32Array(wires) : null, props: {} }; for (const k in props) o.props[k] = new Float32Array(props[k]); return o;
+    this.forest(c, occ, trees, !near); this.thoang(c, trees, props); const o = { c, near, road: this.roads(c, near), wall: B.done(), trees: new Float32Array(trees), wires: near ? new Float32Array(wires) : null, props: {} }; for (const k in props) o.props[k] = new Float32Array(props[k]); return o;
   }
 }
 export function transferables(o) { const t = []; const w = v => { if (v && v.buffer) t.push(v.buffer); else if (v && typeof v === 'object') Object.values(v).forEach(w); }; w(o); return t; }

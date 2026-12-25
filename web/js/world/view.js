@@ -43,9 +43,11 @@ export class View {
     this.mon = await this.guard('địa danh', () => { const m = new Monuments(this.scene, as, tx); m.set(this.q); return m; });
     this.stream = new Stream(this.scene, W, raw, this.mats, this.road, this.props, this.trees, { pset: this.pset, decals: this.decals, near: 300 * this.q.view, far: 1100 * this.q.view, geo: this.q.geo }); return W;
   }
+  // đèn thêm lúc chơi (lửa trại, đèn sân khấu): 12 số như trong lamps.js; trả về hàm tắt đèn
+  lamp(L) { (this.den ||= []).push(L); this.lampV = null; return () => { this.den = this.den.filter(q => q !== L); this.lampV = null; }; }
   frame(dt) {
     const c = this.cam, e = this.env, r = this.r; c.updateMatrixWorld(); this.n++; G.uTime.value = (G.uTime.value + dt) % 3600; L.uSig.value = (G.uTime.value / 48) % 1; e.fogY = this.W.H(c.position.x, c.position.z) + 1; e.tick(dt, this.focus || c.position); L.uLit.value.set(e.lit[0], e.lit[1], e.lit[2], 0);
-    this.terrain.update(c); this.stream.update(c.position); if (this.mon) { this.mon.update(c); if (this.mon.dirty) { this.mon.dirty = false; this.gmap.dirty = 1; } } this.trees.update(c, dt); if (this.pset) this.pset.update(c); if (e.lamp > .01 && (this.lampV !== this.props.version || this.lamps.at.distanceTo(c.position) > 10)) { this.lampV = this.props.version; this.lamps.rebuild(c.position, this.props.lights()); }
+    this.terrain.update(c); this.stream.update(c.position); if (this.mon) { this.mon.update(c); if (this.mon.dirty) { this.mon.dirty = false; this.gmap.dirty = 1; } } this.trees.update(c, dt); if (this.pset) this.pset.update(c); if (e.lamp > .01 && (this.lampV !== this.props.version || this.lamps.at.distanceTo(c.position) > 10)) { this.lampV = this.props.version; this.lamps.rebuild(c.position, this.den && this.den.length ? [...this.props.lights(), ...this.den.flat()] : this.props.lights()); }
     if (this.stream.put_ !== this.putN) { this.putN = this.stream.put_; this.gmap.dirty = 1; } this.gmap.update(this.scene, c, this.q.gi, this.cut); if (this.grass) this.grass.update(c); this.sh.update(this.scene, c, e.key, this.n, this.cut); e.csmN = this.sh.n; e.render(dt); this.post.render(this.scene, c, e, dt); this.cut = false;
   }
 }

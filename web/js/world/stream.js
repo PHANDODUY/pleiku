@@ -7,6 +7,7 @@ const GR = gmMat({ vPars: 'attribute vec4 aR,aE; varying vec4 vR,vE;', vBegin: '
 import { toGeo } from './props.js';
 import { Gen } from './gen.js';
 import { buildLandmark, LANDMARK_LIST } from './landmarks.js';
+import { SITE_LIST } from './sites.js';
 import { wallCast, L } from './materials.js';
 
 const SUB = 64, EDGE = 22;   // cạnh ô con chứa nhà chi tiết (m); phần nhà có thể nhô ra ngoài ô con
@@ -27,7 +28,7 @@ export class Stream {
     if (!this.ready) return; this.gy = this.W.H(cam.x, cam.z); let up = 0; while (this.inbox.length && up < 2) { const m = this.inbox.shift(), q = this.wait.get(m.id); this.wait.delete(m.id); if (q && !m.err) { if (q.sub) m.sub = q.sub; this.put(m); up += m.near || m.lm || m.sub ? 2 : 1; } }
     const list = this.want(cam), seen = new Set(), pend = new Set([...this.wait.values()].map(q => q.lm ? 'L' + q.lm : q.sub ? q.sub : q.c)); this.detail(cam, pend); for (const [d, c] of list) { const h = this.map.get(c), near = d < this.rn || (h && h.near && d < this.rn + 70); if (d < this.rf || h) seen.add(c); if ((!h || h.near !== near) && d < this.rf && this.wait.size < this.max && !pend.has(c)) { this.ask({ c, near }); pend.add(c); } }
     for (const [c, h] of this.map) if (!seen.has(c)) { this.drop(h); this.map.delete(c); this.dirty = true; }
-    for (const l of LANDMARK_LIST) { const d = Math.hypot(l.x - cam.x, l.z - cam.z), h = this.lm.get(l.id); if (!h && d < l.range && this.wait.size < this.max + 1 && !pend.has('L' + l.id)) this.ask({ lm: l.id }); else if (h && d > l.range + 300) { this.drop(h); this.lm.delete(l.id); this.dirty = true; } }
+    for (const l of this.lms ||= [...LANDMARK_LIST, ...SITE_LIST]) { const d = Math.hypot(l.x - cam.x, l.z - cam.z), h = this.lm.get(l.id); if (!h && d < l.range && this.wait.size < this.max + 1 && !pend.has('L' + l.id)) this.ask({ lm: l.id }); else if (h && d > l.range + 300) { this.drop(h); this.lm.delete(l.id); this.dirty = true; } }
     const mv = this.last.distanceTo(cam), A = this.dirty || mv > 45, vals = () => [...this.map.values(), ...this.lm.values(), ...this.sub.values()]; if (A) { this.last.copy(cam); this.dirty = false; const v = vals(); this.trees.refill(v, cam); this.props.refill(v, cam); if (this.pset) this.pset.gather(v, cam); if (this.decals) this.decals.refill(v, cam); }
   }
   // Nhà chi tiết: tải từng ô con 64 m quanh người chơi. Vùng hiện chi tiết (uR0) chỉ mở rộng tới chỗ đã tải xong nên không bao giờ thấy nhà biến mất.

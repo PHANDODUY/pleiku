@@ -22,9 +22,13 @@ export class Talk {
   // phụ đề không chặn điều khiển; xếp hàng
   sub(k, t) { if (this.fast) return Promise.resolve(); return new Promise(r => { this.S.push([k, t, r]); }); }
   hush() { for (const s of this.S) s[2](); this.S.length = 0; if (this.cur) { this.cur[2](); this.cur = null; } this.a.hud.$.phu.hidden = true; }
+  // tin nhắn nhóm hiện lên như trên màn hình khóa điện thoại; toi: người chơi là ai để tin của mình nằm bên phải
+  async tin(k, t, o = {}) { if (!this.nh) { this.nh = el('div', { id: 'tinnhom', hidden: true }, el('header', {}, icon('nhom'), el('b', { textContent: '4 THẰNG PHỐ NÚI' }), el('small', { textContent: 'nhóm chat' })), this.nl = el('div')); document.body.append(this.nh); } if (this.nh.hidden) { this.nl.replaceChildren(); this.nh.hidden = false; requestAnimationFrame(() => this.nh.classList.add('co')); } const [n, c] = this.who(k), me = k === this.a.set.nv, e = el('p', { className: me ? 'toi' : '', style: '--c:' + c }, me ? null : el('b', { textContent: n }), t); this.nl.append(e); while (this.nl.children.length > 5) this.nl.firstChild.remove(); { const T_ = this.a.phone.T; (T_.nhom ||= []).push([k, t, this.a.V.env.hour]); this.a.phone.trim('nhom'); } if (!this.fast) { this.a.au.tone(me ? 700 : 940, .07, .045, 'sine'); this.a.au.tone(me ? 880 : 1250, .09, .04, 'sine', undefined, .08); } const s = o.s ?? .9 + t.length * .045; if (this.fast) return; if (this.film) await this.film.wait(s); else await new Promise(r => { this.tw = { t: s, r }; }); }
+  tinAn() { if (this.nh) { this.nh.classList.remove('co'); setTimeout(() => { if (!this.nh.classList.contains('co')) this.nh.hidden = true; }, 350); } if (this.tw) { const w = this.tw; this.tw = null; w.r(); } }
   skip() { if (!this.film) return; this.fast = 1; if (!this.cho) this.done(); this.hush(); this.film.hurry(); }
-  close() { this.box.hidden = true; this.cho = 0; if (this.res) this.done(); }
+  close() { this.tinAn(); this.box.hidden = true; this.cho = 0; if (this.res) this.done(); }
   update(dt) {
+    if (this.film) this.film.update(dt); if (this.tw && (this.tw.t -= dt) <= 0) { const w = this.tw; this.tw = null; w.r(); }
     if (this.on && !this.cho && this.full !== undefined) { if (this.n < this.full.length) { this.n = Math.min(this.full.length, this.n + dt * 46); this.chu.textContent = this.full.slice(0, Math.floor(this.n)); } else if (this.auto) { this.t += dt; if (this.t > this.auto) this.done(); } }
     const P = this.a.hud.$.phu; if (!this.cur && this.S.length && !this.on) { const s = this.cur = this.S.shift(), [n, c] = this.who(s[0]); P.style.setProperty('--c', c); P.replaceChildren(el('b', { textContent: n + ': ' }), s[1]); P.hidden = false; this.sT = 1.0 + s[1].length * .058; this.a.speaker(s[0], this.sT - .3); } if (this.cur) { if (this.on) P.hidden = true; else P.hidden = false; this.sT -= dt; if (this.sT <= 0) { const s = this.cur; this.cur = null; P.hidden = true; s[2](); } }
   }

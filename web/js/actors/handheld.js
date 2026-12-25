@@ -3,6 +3,7 @@
 // Đồ hai tay (đàn, súng dài) có thêm điểm đặt tay thứ hai trong PT.
 import { T } from '../gfx/shader.js';
 import { G3, propMesh } from './shape3.js';
+import { OBJ } from './objects.js';
 const PI = Math.PI, spl = (P, n) => { const o = [], m = P.length; for (let i = 0; i < m - 1; i++) { const a = P[Math.max(0, i - 1)], b = P[i], c = P[i + 1], d = P[Math.min(m - 1, i + 2)]; for (let j = 0; j < n; j++) { const t = j / n, t2 = t * t, t3 = t2 * t; o.push(b.map((_, k) => .5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t2 + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t3))); } } o.push(P[m - 1]); return o; };
 const ly = (nuoc, da, ong) => G => { G.mat(nuoc, .06, 0, 8).lathe([[0, -.058], [.029, -.058], [.031, -.050], [.036, .040], [.0365, .044]], 20); G.mat('#e8eef0', .05, 0, 8).lathe([[.0365, .044], [.0385, .056], [.036, .056], [.0345, .044]], 20); G.mat('#dfe7ea', .05).lathe([[.028, -.0605], [.030, -.0585], [.030, -.054]], 20); G.mat(nuoc, .1, 0, 8).lathe([[.0355, .040], [0, .0405]], 20); if (da) for (const [x, z, r] of [[.012, .008, .3], [-.013, .010, 1.2], [.002, -.015, 2.1], [-.006, .0, .7]]) G.mat('#e6f0f2', .08).at(x, .043, z, g => g.box(.018, .017, .018, .003), [r * .4, r, .3]); if (ong) G.mat(ong, .4).tube([[.012, -.04, .004], [.020, .05, .010], [.024, .098, .013]], .0032, 7); };
 const chai = (nap, nhan, vo) => G => { G.mat(vo, .10, 0, 8).lathe([[0, -.095], [.028, -.095], [.032, -.088], [.032, -.045], [.030, -.040], [.032, -.034], [.032, .050], [.027, .075], [.0135, .098], [.0135, .108]], 18); G.mat(nhan, .55, 0, 7).lathe([[.0326, -.030], [.0326, .030]], 18); G.mat('#ffffff', .55, 0, 7).lathe([[.0328, -.004], [.0328, .012]], 18); G.mat(nap, .45, 0, 4).lathe([[.0155, .106], [.0155, .122], [.014, .124], [0, .124]], 16); };
@@ -55,6 +56,7 @@ export const DO = {
 };
 // điểm nắm thứ hai và nòng súng, theo trục của món đồ
 export const PT = { sungluc: { nong: [0, .045, .182], hai: 1 }, sungngan: { nong: [0, .056, .150], hai: 1 }, sungtruong: { nong: [0, .054, .58], tay2: [0, .030, .270], vai: [0, .035, -.272] }, sungtia: { nong: [0, .062, .69], tay2: [0, .010, .250], vai: [0, .010, -.322] }, sungdochoi: { nong: [0, .050, .24], hai: 1 }, sungson: { nong: [0, .046, .43], tay2: [0, -.030, .150], vai: [0, .01, -.30] } };
+Object.assign(DO, OBJ);
 const GEO = {};
 export const geo = id => { if (GEO[id]) return GEO[id]; const f = DO[id]; if (!f) return null; const G = new G3(); f(G); return GEO[id] = G.build(); };
 export const propOf = (id, noise) => { const g = geo(id); if (!g) return null; const m = propMesh(g, noise); m.name = id; m.matrixAutoUpdate = false; return m; };
