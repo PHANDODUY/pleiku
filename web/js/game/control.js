@@ -31,7 +31,7 @@ export class Control {
     const a = this.a, H = a.hud; if (a.on === 'xe') { const b = a.cur.b; H.vis('xuong', b.speed < 1.8); H.vis('lui', true); if (b.speed > 2.2) H.panel(null); H.$.hop.classList.toggle('gon', a.cur.S.kind === 'car' && b.speed > 3.4 && b.gear === 'D'); const X = []; for (const f of this.src) f(null, X, a.cur); X.sort((x, y) => (y.uu || 0) - (x.uu || 0)); a.near = null; H.acts(X.length ? X : [], 'xe' + X.map(x => x.ten).join('|')); return; }
     if (a.on === 'khach') return H.acts([], 'khach'); if (a.on !== 'bo' || a.busy()) { a.near = null; return H.acts([], 'cho'); }
     const w = a.me.w, p = w.p, L = []; let n = null, d = 9; for (const v of a.cars) { if (!v.root.visible) continue; const l = Math.hypot(v.b.x - p.x, v.b.z - p.z) - (v.S.kind === 'car' ? 1.2 : .3); if (l < d) { d = l; n = v; } } const v = a.near = d < 1.9 && !(a.act && a.act.cur) ? n : null;
-    if (v) this.vehicle(v, L); for (const f of this.src) f(p, L, null); if (a.act && a.act.cur) for (let i = L.length - 1; i >= 0; i--) if (!L[i].ngoi) L.splice(i, 1); L.sort((x, y) => (y.uu || 0) - (x.uu || 0)); H.acts(L, L.map(x => x.ten + (x.phu || '')).join('|'));
+    if (v) this.vehicle(v, L); for (const f of this.src) f(p, L, null); if (a.act && a.act.cur && a.act.cur.e.id !== 'noi_chuyen') for (let i = L.length - 1; i >= 0; i--) if (!L[i].ngoi) L.splice(i, 1); L.sort((x, y) => (y.uu || 0) - (x.uu || 0)); H.acts(L, L.map(x => x.ten + (x.phu || '')).join('|'));
   }
   vehicle(v, L) {
     const a = this.a, p = a.me.w.p, car = v.S.kind === 'car', b = v.b, dx = p.x - b.x, dz = p.z - b.z, c = Math.cos(b.yaw), s = Math.sin(b.yaw), X = dx * c - dz * s, Z = dx * s + dz * c, mine = !v.own || v.own === a.set.nv || a.hasKey(v), H = a.hud; void X;

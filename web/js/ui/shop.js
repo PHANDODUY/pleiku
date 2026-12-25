@@ -16,6 +16,7 @@ export const SHOP = {
   pho_kho: { ten: 'Phở khô Hai Tô', npc: ['co_hang', 'Cô bán phở', '#b01e1e'], hang: { 'Thực đơn': ['pho_kho', 'bun_cua', 'tra_da', 'nuoc_suoi'] }, an: 1 },
   banh_mi: { ten: 'Bánh mì Cô Bảy', npc: ['co_hang', 'Cô Bảy', '#c99a14'], hang: { 'Thực đơn': ['banh_mi', 'xuc_xich', 'nuoc_suoi', 'tra_da'] }, an: 1 },
   quan: { ten: 'Quán cà phê', npc: ['co_hang', 'Chủ quán', '#6b4a30'], hang: { 'Thực đơn': [...PH, 'nuoc_suoi', 'banh_mi'] }, an: 1 },
+  cho: { ten: 'Chợ Pleiku', thu: .5, npc: ['co_hang', 'Cô bán hàng', '#a3493a'], hang: { 'Đặc sản': ['bo_kho', 'com_lam', 'ga_nuong', 'trai_cay', 'hat_ca_phe', 'tuong_go'], 'Đồ ăn': ['banh_mi', 'xuc_xich', 'pho_kho'], 'Đồ dùng': ['cui', 'ao_mua', 'o', 'bot_bien', 'den_pin'] } },
   may_anh: { ten: 'Tiệm sửa máy ảnh', thu: .6, npc: ['bac_trai', 'Bác thợ máy ảnh', '#6a5a4a'], hang: { 'Trong tủ kính': ['may_anh', 'dong_ho'] } },
 };
 const ngan = v => v >= 1e6 ? (v / 1e6).toFixed(v % 1e6 ? 2 : 0).replace('.', ',').replace(/0$/, '') + ' tr' : Math.round(v / 1000) + 'k';

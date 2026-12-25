@@ -9,7 +9,7 @@ export const ZONES = [
   { id: 'san_van_dong', x: -113, z: 381, r: 95, clear: 88 }, { id: 'chuyen_hung_vuong', x: -700, z: 729, r: 66, clear: 64 }, { id: 'thpt_pleiku', x: 1084, z: -864, r: 62, clear: 58 }, { id: 'san_truoc_chv', x: -716, z: 659, r: 30, clear: 33 }, { id: 'san_truoc_pleiku', x: 1081, z: -826, r: 24, clear: 28 },
   { id: 'cho_pleiku', x: -884, z: 488, r: 48, clear: 44 }, { id: 'phu_dong', x: 943.5, z: 1225.4, r: 31, clear: 28 }, { id: 'hoa_lu', x: 95, z: -376, r: 26, clear: 22 },
   // địa điểm trong sites.js: chỉ dọn cây tự sinh, lô đất vốn trống
-  { id: 'xang_1', x: -1455.3, z: -3690.6, r: 15 }, { id: 'xang_2', x: 383.5, z: 882.2, r: 15 }, { id: 'sieu_thi', x: -767.9, z: 218.7, r: 19 }, { id: 'gara_duyno', x: 393.4, z: 715.1, r: 13 }, { id: 'bien_ho', x: -668.5, z: -6338, r: 14.5 }, { id: 'trai_thong', x: -930, z: 5386, r: 9.5 }, { id: 'nui_da', x: -3117, z: 1372, r: 15 },
+  { id: 'xang_1', x: -1455.3, z: -3690.6, r: 15 }, { id: 'xang_2', x: 383.5, z: 882.2, r: 15 }, { id: 'sieu_thi', x: -767.9, z: 218.7, r: 19 }, { id: 'gara_duyno', x: 393.4, z: 715.1, r: 13 }, { id: 'bien_ho', x: -668.5, z: -6338, r: 14.5 }, { id: 'trai_thong', x: -930, z: 5386, r: 9.5 }, { id: 'nui_da', x: -3117, z: 1372, r: 15 }, { id: 'chua', x: 119, z: 1779, r: 38, clear: 38 }, { id: 'dien_hong', x: -872, z: 1512, r: 14 },
 ];
 // Quán nằm trong dãy phố: dùng đúng ngôi nhà gần toạ độ nhất, đổi mặt tiền, màu và biển. gv: mẫu tầng trệt, uv: mẫu tầng trên (facade.js)
 const V = {

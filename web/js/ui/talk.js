@@ -16,7 +16,7 @@ export class Talk {
   // một câu thoại, chờ người chơi bấm (hoặc tự qua sau khi đọc xong)
   say(k, t, o = {}) { if (this.fast) return Promise.resolve(); const [n, c] = this.who(k); this.box.hidden = false; this.box.style.setProperty('--c', c); this.ten.textContent = o.ten || n; this.full = t; this.n = 0; this.t = 0; this.chu.textContent = ''; this.ch.replaceChildren(); this.go.hidden = false; this.auto = o.auto ?? this.film ? 1.1 + t.length * .055 : 0; this.sayer = k; this.a.speaker(k, t.length * .05 + .4); if (this.film && this.film.auto) this.film.frame(k); return new Promise(r => { this.res = r; }); }
   next() { if (!this.on || this.cho) return; if (this.n < this.full.length) { this.n = this.full.length; this.chu.textContent = this.full; return; } this.done(); }
-  done() { const r = this.res; this.res = null; if (r) { this.box.hidden = true; r(); } }
+  done() { const r = this.res; this.res = null; if (r) { this.box.hidden = true; const m = this.a.men[this.sayer] || this.a.cast[this.sayer]; if (m && m.pf.id === 'noi_chuyen') m.pf.stop(); r(); } }
   // lựa chọn: L là chuỗi hoặc {t, phu, khoa}. Trả về số thứ tự. Bỏ qua phim vẫn phải tự chọn
   choose(k, t, L) { this.fast = 0; const [n, c] = this.who(k); this.box.hidden = false; this.box.style.setProperty('--c', c); this.ten.textContent = n; this.full = t; this.n = t.length; this.chu.textContent = t; this.go.hidden = true; this.cho = 1; this.auto = 0; return new Promise(r => { this.ch.replaceChildren(...L.map((o, i) => el('button', { type: 'button', disabled: !!o.khoa, onclick: () => { this.cho = 0; this.box.hidden = true; r(i); } }, o.t || o, o.phu || o.khoa ? el('small', { textContent: o.khoa || o.phu }) : null))); }); }
   // phụ đề không chặn điều khiển; xếp hàng
