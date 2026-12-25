@@ -7,6 +7,7 @@ Cập nhật 25/12/2026, 14 giờ, giờ Việt Nam. Đọc sau `CLAUDE.md`. **N
 - Repo `PHANDODUY/pleiku` (công khai), nhánh `claude/pho-nui-stories`. Engine: three.js r170, WebGL2; người dùng đã chốt giữ engine này.
 - `web/index.html` là game: menu, khám phá tự do, cốt truyện chương 1 đến 3 (nhiệm vụ 01 đến 09), lưu và chơi tiếp. Yêu cầu đang làm: `docs/YEU_CAU_GAMEPLAY_V4.md` và `docs/YEU_CAU_COT_TRUYEN.md`; bảng từng mục ở mục 5b bên dưới.
 - Người dùng có một trang chơi riêng trên claude.ai tên "Pleiku – Phố Núi Stories" (tìm bằng `list_artifacts`). Cập nhật: `node tools/release.mjs` rồi đăng các tệp đổi trong `tools/cache/release`; mã băm lần đăng trước ở `tools/cache/published.json`. Trang này chỉ chủ nhân mở được đầy đủ: khách mở bằng liên kết công khai không tải được tệp nhị phân.
+- Chơi trên GitHub Pages: `index.html` và `.nojekyll` ở gốc repo đã sẵn sàng, chuyển thẳng vào `web/index.html`. Chủ repo phải tự bật ở Settings → Pages, nhánh `claude/pho-nui-stories`, thư mục gốc; địa chỉ sau khi bật là `https://phandoduy.github.io/pleiku/`. Ngày 25/12 chưa bật.
 - `web/index.html?dev` là trang thử cho các bài kiểm tra hình ảnh, không có giao diện.
 - Lượt 2 đồ họa đã xong: người dùng gửi ảnh mẫu và yêu cầu "ít nhất phải được như này". Mốc đo của ảnh mẫu ghi ở `CLAUDE.md` mục 5, tin 17. Mỗi lần sửa ánh sáng phải đo lại theo mốc đó.
 - Lượt 1 của GRAPHICS OVERHAUL V2 đã xong; bảng từng phase ở `GRAPHICS_ROADMAP.md`.
