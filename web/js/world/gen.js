@@ -101,14 +101,14 @@ export class Gen {
       const street = cl <= 3 ? 150 : cl === 4 ? 90 : cl === 5 ? 60 : 30, urban = W.coverAt(x, z) === COVER.URBAN || cl <= 4;
       const place = (s, W2, D2, fn) => { const fx = x + nx * d / 2 - cs * s, fz = z + nz * d / 2 - sn * s, y = W.H(fx, fz) + .16; let lo = y; for (const u of [-.5, .5]) for (const v of [0, 1]) lo = Math.min(lo, W.H(fx - cs * u * W2 - nx * v * d, fz - sn * u * W2 - nz * v * d)); let fd = this.frontDist(c, fx, fz, nx, nz); if (fd > 13) fd = urban ? 2.2 : 0; B.hc = [clamp(Math.round(fx - nx * D2 / 2 - ox), 0, 255), clamp(Math.round(fz - nz * D2 / 2 - oz), 0, 255), 0, B.lod === 0 ? 2 : 1]; fn(frame(fx - ox, y, fz - oz, a), lo - y - .3, fd); };
       if (sp) { place(0, w, d, (f, lo, fd) => sp.build(B, f, w, d, fl, seed, lo, street, P, fd)); continue; }
-      const key = nm && (nm.n || nm).toUpperCase?.(), big = key && BIG.includes(key) ? bigUV(BIG.indexOf(key)) : null;
+      const key = nm && (nm.n || nm).toUpperCase?.(), ten = W.bien && W.bien.get(i), big = ten ? bigUV(BIG.indexOf(ten)) : key && BIG.includes(key) ? bigUV(BIG.indexOf(key)) : null;
       if (fl >= 5 && w * d > 90 || nm) { place(0, w, d, (f, lo, fd) => tower(B, f, w, d, fl, t || 9, seed, lo, street, big, fd)); continue; }
-      if (fl <= 2 && (w > 24 || (w > 15 && d > 20)) && !(urban && cl <= 3)) { place(0, w, d, (f, lo, fd) => hall(B, f, w, d, fl, t, seed, lo, street, fd)); continue; }
+      if (!ten && fl <= 2 && (w > 24 || (w > 15 && d > 20)) && !(urban && cl <= 3)) { place(0, w, d, (f, lo, fd) => hall(B, f, w, d, fl, t, seed, lo, street, fd)); continue; }
       const row = urban && (fl > 1 || t || cl <= 3) && w > 8.2 && !(fl === 2 && w < 13 && cl >= 5 && !t), n = row ? Math.max(2, Math.round(w / 5)) : 1, lw = w / n;
       for (let k = 0; k < n; k++) {
         const sd = seed + k * 7919, r = hash(sd, 5), s = -w / 2 + lw * (k + .5), main = cl <= 3 || (cl === 4 && r < .22), T = k === (n >> 1) ? t : main ? (hash(sd, 8) < .62 ? 1 + (hash(sd, 9) * 13 | 0) : 0) : 0, F = clamp(fl + (n > 1 ? (r < .25 ? 1 : r > .8 ? -1 : 0) : 0), 1, 7), dd = Math.min(d, n > 1 ? 22 : 40);
         place(s, lw, dd, (f, lo, fd) => {
-          if (F === 1 && !(row && cl <= 3)) cottage(B, f, lw, dd, T, sd, lo, street, P, fd); else if (F <= 2 && n === 1 && w > 8 && !T) villa(B, f, lw, dd, F, sd, lo, street, P, fd); else tube(B, f, lw, dd, F, T, sd, lo, street, P, (k === 0 ? 1 : 0) | (k === n - 1 ? 2 : 0), fd);
+          if (ten && k === (n >> 1)) tube(B, f, lw, dd, Math.max(2, F), T || 3, sd, lo, street, P, (k === 0 ? 1 : 0) | (k === n - 1 ? 2 : 0), fd, { big }); else if (F === 1 && !(row && cl <= 3)) cottage(B, f, lw, dd, T, sd, lo, street, P, fd); else if (F <= 2 && n === 1 && w > 8 && !T) villa(B, f, lw, dd, F, sd, lo, street, P, fd); else tube(B, f, lw, dd, F, T, sd, lo, street, P, (k === 0 ? 1 : 0) | (k === n - 1 ? 2 : 0), fd, ten && k === (n >> 1) ? { big } : undefined);
         });
       }
     } B.hc = [0, 0, 0, 0];

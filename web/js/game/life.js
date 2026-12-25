@@ -18,7 +18,7 @@ export class Life {
   }
   // mất máu; ly: lý do. Trả về true nếu ngất
   hurt(v, ly = '') { const a = this.a, p = a.S.who(a.set.nv); if (a.god || a.film) return false; const g = Math.min(p.giap, v * .7); p.giap -= g; p.mau = clamp(p.mau - (v - g), 0, 100); a.S.touch(); a.hud.root.classList.remove('dau'); void a.hud.root.offsetWidth; a.hud.root.classList.add('dau'); this.why = ly; if (p.mau <= 0) { this.faint(); return true; } return false; }
-  faint() { const a = this.a; if (this.out) return; this.out = 1; const p = a.S.who(a.set.nv); a.fade(1, () => { this.out = 0; p.mau = 60; p.say = 0; p.doi = Math.max(p.doi, 45); p.khat = Math.max(p.khat, 45); const fee = Math.min(p.vi, 200000); if (fee) a.S.money(a.set.nv, -fee, 'Viện phí'); if (a.fainted) a.fainted(); a.S.save(); a.hud.say('Bạn tỉnh lại sau khi được chăm sóc. Viện phí ' + Math.round(fee / 1000) + ' nghìn', 4200); }); }
+  faint() { const a = this.a; if (this.out) return; if (a.law && a.law.n) { a.S.who(a.set.nv).mau = 45; return a.law.bat(); } this.out = 1; const p = a.S.who(a.set.nv); a.fade(1, () => { this.out = 0; p.mau = 60; p.say = 0; p.doi = Math.max(p.doi, 45); p.khat = Math.max(p.khat, 45); const fee = Math.min(p.vi, 200000); if (fee) a.S.money(a.set.nv, -fee, 'Viện phí'); if (a.fainted) a.fainted(); a.S.save(); a.hud.say('Bạn tỉnh lại sau khi được chăm sóc. Viện phí ' + Math.round(fee / 1000) + ' nghìn', 4200); }); }
   // độ chao camera khi say
   sway() { const p = this.a.S.who(this.a.set.nv).say; return p > 12 ? (p - 12) / 88 : 0; }
 }

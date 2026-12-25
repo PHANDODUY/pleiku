@@ -41,5 +41,11 @@ export function gait(r, t, o) {
   } return r;
 }
 const X = new V3(1, 0, 0);
+// leo lên hoặc chống tay nhảy qua vật cản: o.k tiến độ 0..1, o.e mép cao hơn bàn chân bao nhiêu, o.f mép cách người bao xa
+export function climb(r, t, o) {
+  gait(r, t, { v: 0, ph: 0, gy: [0, 0] }); const q = o.k, w = sm(0, .16, q) * (1 - sm(.78, 1, q)), bend = sm(.26, .58, q) * (1 - sm(.72, 1, q)), e = o.e, z = Math.min(.50, Math.max(.16, o.f)), an = r.rest[r.i.chan_t].y; r.root.y -= .20 * bend; r.root.z -= .05 * w; r.set('hong', .12 * w + .26 * bend, 0, 0).set('lung1', .24 * bend, 0, 0).set('lung2', .18 * bend, 0, 0).set('dau', -.28 * w, 0, 0); r.solve();
+  for (const [s, k] of S) { const sh = r.p[r.i['tay1' + s]]; a.set(sh.x * 1.05, Math.min(e + .02, sh.y + .44), z).lerpVectors(r.p[r.i['ban' + s]], a.clone(), w); r.arm(s, a, b.set(k * .7, -.6, -.45)); r.hand(s, c.set(0, .15 * w - .6 * (1 - w), 1).normalize(), d.set(0, 1, -.1).normalize()).grip(s, .35, .3); }
+  const L = k => { const s = k > 0 ? '_t' : '_p', h = r.rest[r.i['dui' + s]], u_ = o.over ? bend : k > 0 ? sm(.30, .55, q) * (1 - sm(.70, 1, q)) : w * (1 - sm(.80, 1, q)); const y = o.over ? an + .42 * u_ : k > 0 ? mix(an, Math.max(an, e + an), u_) : an - .04 * u_, zz = o.over ? .22 * u_ * k : k > 0 ? mix(.02, z + .10, u_) : -.16 * u_; r.leg(s, a.set(h.x + k * (.02 + .05 * u_), y, zz), b.set(k * .25, .1, 1)).foot(s, c.set(0, k > 0 ? 0 : -.7 * u_, 1).normalize(), d.set(0, 1, k > 0 ? 0 : .7 * u_).normalize()); }; L(1); L(-1); return r.solve();
+}
 // nhảy: k 0 nhún, 1 đang bay lên, 2 rơi
 export function jump(r, t, o) { gait(r, t, { ...o, v: Math.min(o.v, 2.6) }); const q = o.air, s = '_t', w = '_p'; for (const [e, k] of S) { const h = r.p[r.i['dui' + e]]; r.leg(e, a.set(h.x + k * .02, h.y - mix(.80, .56, k > 0 ? q : q * .55), h.z + (k > 0 ? .16 : -.10) * q), b.set(k * .1, .1, 1)).foot(e, c.set(0, -.45 * q, 1).normalize(), d.set(0, 1, .45 * q).normalize()); u.set(k * (.35 + .4 * q), -.75, .25 * q).normalize(); f.set(k * .25, -.15, 1).normalize(); r.limb(e, u, f, k); } void s; void w; return r; }
