@@ -4,7 +4,7 @@ import { el, icon } from './dom.js';
 import { clamp } from '../core/util.js';
 const P = (x, y, s) => ['p', x, y, s], L = (x, y, s) => ['t', x, y, s];
 const CHAN = { chay: L(178, 38, 56), cui: L(236, 38, 46), tuchay: L(174, 98, 46), dibo: L(226, 94, 46), ai: L(134, 152, 46) }, CHAN_D = { chay: L(36, 180, 54), tuchay: L(94, 182, 46), cui: L(36, 238, 46), dibo: L(92, 236, 46), ai: L(36, 292, 46) };
-const TAIXE = { trai: L(46, 54, 78), phai: L(138, 54, 78), xitrai: L(32, 144, 44), den: L(86, 144, 44), xiphai: L(140, 144, 44), nhinsau: L(194, 144, 44), xuong: L(216, 88, 52) }, TAIXE_D = { trai: L(42, 58, 76), phai: L(126, 58, 76), xitrai: L(30, 150, 44), den: L(82, 150, 44), xiphai: L(134, 150, 44), nhinsau: L(30, 206, 46), xuong: L(86, 208, 52) };
+const TAIXE = { tt: P(256, 97, 62), ttm: P(256, 158, 48), trai: L(46, 54, 78), phai: L(138, 54, 78), xitrai: L(32, 144, 44), den: L(86, 144, 44), xiphai: L(140, 144, 44), nhinsau: L(194, 144, 44), xuong: L(216, 88, 52) }, TAIXE_D = { tt: P(50, 285, 62), ttm: P(118, 308, 48), trai: L(42, 58, 76), phai: L(126, 58, 76), xitrai: L(30, 150, 44), den: L(82, 150, 44), xiphai: L(134, 150, 44), nhinsau: L(30, 206, 46), xuong: L(86, 208, 52) };
 export const BO = {
   ngang: {
     bo: { dam: P(50, 52, 84), nhay: P(129, 38, 58), da: P(112, 98, 54), do: P(56, 130, 54), kynang: P(116, 178, 56), hd: P(175, 118, 56), bc: P(196, 44, 46), tt: P(242, 88, 62), ttm: P(242, 144, 44), ...CHAN },
