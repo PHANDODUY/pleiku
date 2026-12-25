@@ -6,6 +6,17 @@ Cập nhật 25/12/2026, 14 giờ, giờ Việt Nam.
 
 "Xong" nghĩa là đã chạy thật và có kết quả kiểm tra. "Một phần" là đã có trong game nhưng còn thiếu. "Chưa làm" là chưa có mã.
 
+## M02 · Cà phê ai bao?
+
+| Phần đã thử | Cách kiểm tra |
+|---|---|
+| Từ m01 tới m03, đi bộ, nổ máy, mời bạn, lái, đỗ và trở về xe | `node tests/cafeRide.cjs` |
+| Bàn ngoài hiên, chọn món, ảnh cũ, uống, hủy và trả tiền | `node tests/cafe.cjs` |
+| Ba giá đồ uống, chia tiền khi thiếu, chạm hai lần, nạp biên lai cũ | `node tests/bill.mjs` |
+| Mốc lưu chương 1, gồm định dạng cũ của bước uong | `node tests/story.cjs --ids=m01,m02,m03 --moc=1` |
+
+Ảnh Chromium trong [thư mục đối chiếu](docs/so_sanh/m02). Chưa đo trên máy iPhone thật.
+
 ## Kế hoạch
 
 | # | Hạng mục | Trạng thái | Đã có | Còn thiếu |

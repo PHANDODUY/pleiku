@@ -1,6 +1,13 @@
 # Bàn giao
 
-Cập nhật 25/12/2026, 14 giờ, giờ Việt Nam. Đọc sau `CLAUDE.md`. **Người dùng yêu cầu tạm dừng để chơi thử; chờ họ phản hồi rồi mới làm tiếp.**
+Cập nhật sau lượt 1 của cảnh U-ories 2. Đọc sau `CLAUDE.md`.
+
+## Cà phê ai bao?
+
+- Từ m01, tới cổng Trần Hưng Đạo và đi bộ vào gặp nhóm. Sau khi chọn người bao, lấy xe, chạm **Nổ máy**, **Mời bạn** và chờ bạn ngồi xong. Ô tô dùng số D. Chạy tới chỗ đỗ trên GPS, nhả ga, phanh và chạm **Gạt chống, đỗ xe** hoặc **Đỗ xe · P**.
+- Đi vào cửa quán. Nếu bạn bị kẹt, chạm **Gọi cả nhóm**. Ngồi vào bàn, chọn món, có thể xem ảnh cũ, uống, tính tiền, đứng dậy. m03 bắt đầu sau thẻ hoàn thành. Chơi tự do vẫn có thể dùng nút Ngồi ở bàn ngoài hiên.
+- Mốc `uong` cũ vẫn đọc `m02.bao`. Khi nạp lại sau lúc phục vụ, dựng nhanh nhóm ở bàn và khôi phục số ngụm. Nếu đã có biên lai, chỉ còn đoạn đứng dậy. Xem `docs/so_sanh/m02` để đối chiếu.
+- Chạy `node tests/cafeRide.cjs` để thử từ mốc Gặp cả nhóm qua tuyến đường thật. `node tests/cafe.cjs` thử các lựa chọn, hủy, ảnh và mốc thanh toán. `node tests/bill.mjs` thử số tiền và lưu ví. Chưa đo FPS trên Safari iPhone 15 thật.
 
 ## 1. Đang ở đâu
 
