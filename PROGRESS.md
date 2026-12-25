@@ -1,8 +1,8 @@
 # Tiến độ
 
-Cập nhật 24/12/2026, buổi tối, giờ Việt Nam.
+Cập nhật 25/12/2026, 14 giờ, giờ Việt Nam.
 
-**Chơi được ở mức khám phá tự do: lái xe ga hoặc ô tô khắp bản đồ Pleiku bằng nút cảm ứng, đổi giờ, thời tiết, đi nhanh tới địa danh. Có bốn nhân vật: đi bộ, chạy, nhảy, lên xuống xe, đổi nhân vật bằng menu tròn. Phố có người đi bộ, người ngồi quán, xe máy chở người, ô tô chạy và đậu. Quảng trường Đại Đoàn Kết và tháp ở vòng xoay Phù Đổng đã dựng. Chưa có nhiệm vụ.**
+**Chơi được khám phá tự do và chín nhiệm vụ đầu của cốt truyện (chương 1 đến 3), có lưu và chơi tiếp. Chưa thử trên điện thoại thật.**
 
 "Xong" nghĩa là đã chạy thật và có kết quả kiểm tra. "Một phần" là đã có trong game nhưng còn thiếu. "Chưa làm" là chưa có mã.
 
@@ -11,13 +11,13 @@ Cập nhật 24/12/2026, buổi tối, giờ Việt Nam.
 | # | Hạng mục | Trạng thái | Đã có | Còn thiếu |
 |---|---|---|---|---|
 | 1 | Dữ liệu bản đồ thật | Xong cho bản web | Bản đồ 1:1, gói `web/data/world.bin` | Gói cho Unreal |
-| 2 | Nhân vật 3D | Một phần | Bốn nhân vật có mặt, tóc, trang phục riêng, bộ xương 47 khớp, IK tay chân; đứng, đi, chạy, nhảy, lái xe máy, lái ô tô; mũ bảo hiểm | Leo; biểu cảm; đổi trang phục, kiểu tóc. Người đi đường có 8 kiểu (đi, đứng, nói chuyện, ngồi, lái xe máy, ngồi sau), chưa nói chuyện được |
+| 2 | Nhân vật 3D | Một phần | Bốn nhân vật, bộ xương 47 khớp, IK; đi, chạy, nhảy, leo, ngồi, lái xe, khoảng 45 động tác có đạo cụ, đánh nhau, cầm súng; đổi trang phục và kiểu tóc; 8 kiểu người đi đường | Biểu cảm khuôn mặt; tóc và áo quần chuyển động vật lý |
 | 3 | Đồ họa thế giới | Một phần | Xem `GRAPHICS_ROADMAP.md` | Phản chiếu, nước, địa danh, đo trên điện thoại |
-| 4 | Địa danh | Một phần | Quảng trường Đại Đoàn Kết (tượng, phù điêu, thềm, sân, đá khắc thư, tháp bazan), tháp vành đồng ở vòng xoay Phù Đổng; toạ độ 16 địa danh và 7 quán, 3 nơi cần xác minh | Biển Hồ, chùa Minh Thành, chợ, sân vận động, Hoa Lư, Diên Hồng, Biển Hồ Chè, Núi Đá, Đồi Thông, Chư Đang Ya, Glar, hai trường, các quán |
-| 5 | Gameplay trên điện thoại | Một phần | Menu, lái xe, đi bộ, chạy, nhảy, lên xuống xe, chuyển nhân vật (camera bay lên rồi hạ xuống), ba góc nhìn, bản đồ nhỏ, thể lực, cài đặt, đi nhanh, giao thông, người đi đường, chỉnh mật độ | Ba người bạn sinh hoạt độc lập, các chỉ số còn lại, kinh tế, điện thoại, GPS chỉ đường |
-| 6 | Cốt truyện, 6 nhiệm vụ, lưu và tải | Chưa làm | | Tất cả |
+| 4 | Địa danh | Một phần | Quảng trường, tháp Phù Đổng, hai trường THPT, chợ Pleiku, công viên Diên Hồng, sân vận động, chùa Minh Thành, nhà vọng cảnh Biển Hồ, trại Đồi Thông, đỉnh Núi Đá, hàng thông Biển Hồ Chè | Chợ đêm, Chư Đang Ya, Glar, V7, La La Land; 3 nơi cần xác minh vị trí |
+| 5 | Gameplay trên điện thoại | Một phần | Nút theo trạng thái, vòng hành động, GPS, bản đồ lớn, điện thoại, túi đồ, cửa hàng, cắm trại, chụp ảnh, bạn đi theo và tự lái xe, cận chiến, vũ khí hư cấu, kỹ năng riêng, đội tuần tra, đồ sưu tầm giấu | Trò câu cá, trường bắn, đấu trường, đường đua, công việc, bạn bè sinh hoạt riêng theo giờ |
+| 6 | Cốt truyện 15 nhiệm vụ, lưu và tải | Một phần | Mission Manager, nhiệm vụ 01 đến 09, mốc lưu, bỏ qua cảnh phim, chơi lại, tạm dừng để đi dạo | Nhiệm vụ 10 đến 15, bốn kết thúc |
 | 7 | Bản Unreal 5 | Chưa làm | | Người dùng đã chọn làm tiếp bằng three.js |
-| 8 | Kiểm thử, phát hành | Một phần | Khởi động, thiếu tài nguyên, dựng hình từng tài nguyên, vật lý xe, chơi thử bằng chạm giả lập | Kiểm thử trên điện thoại, xuất bản |
+| 8 | Kiểm thử, phát hành | Một phần | Khởi động ở ba mức đồ họa, vật lý, giao thông, địa danh, chơi thử bằng chạm giả lập, máy tự chơi cốt truyện (`tests/story.cjs`) | Kiểm thử trên điện thoại thật |
 | 9 | Phương tiện | Bước 1 gần xong | Hai xe mẫu lái được: xe ga 160, SUV cỡ C; vật lý, chuyển động, đèn, âm thanh | Người lái, thử trên điện thoại thật; 163 xe còn lại. Xem `VEHICLE_ROADMAP.md` |
 
 ## Số liệu thế giới

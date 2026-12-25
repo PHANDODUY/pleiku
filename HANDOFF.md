@@ -1,16 +1,16 @@
 # Bàn giao
 
-Cập nhật 24/12/2026, buổi tối, giờ Việt Nam. Đọc sau `CLAUDE.md`.
+Cập nhật 25/12/2026, 14 giờ, giờ Việt Nam. Đọc sau `CLAUDE.md`. **Người dùng yêu cầu tạm dừng để chơi thử; chờ họ phản hồi rồi mới làm tiếp.**
 
 ## 1. Đang ở đâu
 
 - Repo `PHANDODUY/pleiku` (công khai), nhánh `claude/pho-nui-stories`. Engine: three.js r170, WebGL2; người dùng đã chốt giữ engine này.
-- `web/index.html` là game: menu, khám phá tự do bằng xe ga hoặc SUV, nút cảm ứng, bản đồ nhỏ, cài đặt. Có bốn nhân vật, đi bộ, lên xuống xe, đổi nhân vật; phố có người đi bộ, giao thông, xe đậu. **Chưa có** nhiệm vụ; các mục chưa làm trong menu ghi "Đang làm".
+- `web/index.html` là game: menu, khám phá tự do, cốt truyện chương 1 đến 3 (nhiệm vụ 01 đến 09), lưu và chơi tiếp. Yêu cầu đang làm: `docs/YEU_CAU_GAMEPLAY_V4.md` và `docs/YEU_CAU_COT_TRUYEN.md`; bảng từng mục ở mục 5b bên dưới.
 - Người dùng có một trang chơi riêng trên claude.ai tên "Pleiku – Phố Núi Stories" (tìm bằng `list_artifacts`). Cập nhật: `node tools/release.mjs` rồi đăng các tệp đổi trong `tools/cache/release`; mã băm lần đăng trước ở `tools/cache/published.json`. Trang này chỉ chủ nhân mở được đầy đủ: khách mở bằng liên kết công khai không tải được tệp nhị phân.
 - `web/index.html?dev` là trang thử cho các bài kiểm tra hình ảnh, không có giao diện.
 - Lượt 2 đồ họa đã xong: người dùng gửi ảnh mẫu và yêu cầu "ít nhất phải được như này". Mốc đo của ảnh mẫu ghi ở `CLAUDE.md` mục 5, tin 17. Mỗi lần sửa ánh sáng phải đo lại theo mốc đó.
 - Lượt 1 của GRAPHICS OVERHAUL V2 đã xong; bảng từng phase ở `GRAPHICS_ROADMAP.md`.
-- Địa danh đợt 1 đã xong: Quảng trường Đại Đoàn Kết và tháp vòng xoay Phù Đổng (mục 4, dòng địa danh). Các nơi khác chưa dựng.
+- Địa danh đã dựng: Quảng trường, tháp Phù Đổng, hai trường, chợ Pleiku, công viên Diên Hồng, sân vận động, chùa Minh Thành, nhà vọng cảnh và bến câu Biển Hồ, trại Đồi Thông, đỉnh Núi Đá, hàng thông Biển Hồ Chè. Chưa dựng: chợ đêm, Chư Đang Ya, Glar, V7 Coffee, La La Land.
 - Đang làm: phương tiện bước 1, hai xe mẫu lái được (`VEHICLE_ROADMAP.md`, mục 5 bên dưới).
 
 ## 2. Chạy và kiểm tra
@@ -34,6 +34,7 @@ Rồi vào `http://localhost:8080/` (thế giới) hoặc `http://localhost:8080
 | Kiểm tra dựng hình mọi tài nguyên | `node tests/thumbs.cjs --part=1/3` (chạy đủ ba phần), rồi `node tests/thumbs.cjs --join` |
 | Tấm vỏ xe bị lật mặt | `node tools/vehicles/check.mjs suv_c` |
 | Vật lý xe | `node tests/physics.mjs` |
+| Tự chơi cả cốt truyện, vào lại từ mọi mốc lưu | `node tests/story.cjs --moc=1` (thêm `--ids=m07` để chạy một nhiệm vụ, `--root=tools/cache/release` để thử gói phát hành) |
 | Chơi thử bằng chạm, chụp ảnh | `node tests/play.cjs --veh=suv_c --steps=menu,lai,nhat,dem,mua,bo` |
 | Giao thông: vượt đèn đỏ, chồng xe, kẹt | `node tests/traffic.cjs --sec=60` |
 | Giữ một trang thử mở sẵn để chỉnh hình nhanh (2 giây mỗi lần tải lại) | `node tests/live.cjs --port=7001 &`, cách dùng ghi đầu tệp |
@@ -78,12 +79,30 @@ Yêu cầu: hoàn thiện một xe ga cỡ Air Blade và một SUV cỡ CR-V, l�
 - Trong mã dựng, x là bên phải xe; khi đóng gói `build.mjs` lấy đối xứng vì GLB dùng hệ trục tay phải (bên phải là −x). Vô lăng phải nằm bên trái.
 - Lúc chạy: `web/js/vehicles/physics.js` (không dùng three.js), `specs.js` (thông số, ghi rõ số nào có nguồn, số nào ước lượng), `vehicle.js` (ghép mẫu, vật lý, vật cản), `audio.js` (tiếng máy tự tổng hợp), `web/js/game/camera.js`, `web/js/ui/`.
 
+## 5b. Gameplay V4 và cốt truyện
+
+| Phần | Trạng thái | Mã |
+|---|---|---|
+| Nút theo trạng thái, sắp xếp nút, đồng hồ xe | Xong | `ui/hud.js`, `ui/layout.js`, `game/control.js` |
+| Vòng hành động, động tác có đạo cụ, guitar | Xong; câu cá mới có động tác, chưa có trò câu | `actors/emotes.js`, `actors/perform.js`, `game/actions.js` |
+| Cận chiến, bảy vũ khí hư cấu, vòng vũ khí | Xong lượt 1 | `game/fight.js`, `game/gun.js`, `game/weapons.js` |
+| Kỹ năng riêng bốn người | Xong | `game/skills.js` |
+| Leo trèo, đồ giấu, chỗ bí mật | Xong | `game/walker.js` (`grab`, `climb`), `game/secret.js` |
+| Đội tuần tra 0 đến 5 sao | Xong lượt 1, đã thử 2 và 4 sao | `game/law.js` |
+| Túi đồ, cửa hàng, cắm trại, chụp ảnh, điện thoại | Có; điện thoại còn thiếu mua xe, mua nhà, đặt đồ ăn, việc làm | `ui/bag.js`, `ui/shop.js`, `game/camp.js`, `ui/photo.js`, `ui/phone.js` |
+| Mission Manager, nhiệm vụ 01 đến 09 | Xong, máy tự chơi đạt cả khi vào lại từ mốc lưu | `game/missions.js`, `game/story/` |
+| Nhiệm vụ 10 đến 15, bốn kết thúc | Chưa làm | |
+| Trường bắn, đấu trường sơn, đường đua, bãi tập xe | Chưa dựng; đất trống dự kiến dọc đường Đinh Công Tráng, quanh (−572…−348, −2170) | |
+
+Chưa có chỗ mua vũ khí trong game: vật phẩm đã khai báo ở `game/items.js` nhưng chưa bán ở cửa hàng nào, vì trường bắn chưa dựng.
+
 ## 6. Bước tiếp theo
 
-1. Nghe người dùng thử trên điện thoại: số khung hình (Cài đặt → Hiện thông số máy), cảm giác nút, âm thanh.
-2. Phản chiếu mặt đường ướt và nước (phase 8, 9), rồi địa danh tiếp theo: Biển Hồ, chùa Minh Thành, chợ, sân vận động. Hỏi người dùng muốn nơi nào trước.
-3. Ba người bạn sinh hoạt độc lập; GPS chỉ đường; nhiệm vụ 1.
-4. 10 xe ưu tiên còn lại ở mức lái được. Tám ô tô chạy phố chỉ nhìn từ ngoài, chưa có nội thất, không tính là xe hoàn thiện.
+1. Nghe phản hồi sau khi người dùng chơi thử: số khung hình (Cài đặt → Hiện thông số máy), cảm giác nút, âm thanh, chỗ kẹt.
+2. Khu vui chơi hư cấu (trường bắn, sơn màu bốn người, đường đua, bãi tập), rồi trò câu cá.
+3. Công việc theo từng nhân vật, chương 4 và 5, bốn kết thúc.
+4. Mười xe ưu tiên còn lại, showroom, gara độ xe. Hiện chỉ có hai xe lái được.
+5. Phản chiếu mặt đường ướt và nước (phase 8, 9).
 
 ## 7. Những thứ người dùng chưa xác nhận
 
