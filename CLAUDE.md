@@ -137,6 +137,13 @@ Giờ Việt Nam, ngày 24/12/2026. Phần trong ngoặc kép là nguyên văn.
 
 18. (24/12/2026, khoảng 24 giờ, giờ Việt Nam) "làm tiếp đi": tiếp tục yêu cầu ở tin 17. Đã làm: hàng rào cây thật, hồ, cỏ, thông, mây; dựng Quảng trường Đại Đoàn Kết và tháp vòng xoay Phù Đổng.
 
+19. (25/12/2026, giờ Việt Nam) **GAMEPLAY EXPANSION V4**, nguyên văn ở `docs/YEU_CAU_GAMEPLAY_V4.md`. **Đọc tệp này trước khi làm nút bấm, xe, hành động, vũ khí, túi đồ, điện thoại, truy nã.** Điểm chính:
+    - Giữ nguyên bản đồ, nhân vật, địa danh, đồ họa, GPS và chức năng đang có. three.js r170, WebGL2, iPhone 15 trở lên, tiếng Việt.
+    - HUD kiểu game hành động: icon SVG, nút tròn nền đen bán trong suốt, vùng chạm từ 44 px, đổi nút theo trạng thái, tùy chỉnh vị trí, cỡ, độ mờ.
+    - Mỗi hành động phải có animation thật, đạo cụ 3D, đủ ba đoạn bắt đầu, đang làm, kết thúc. Hút thuốc không cộng chỉ số; say thì không lái được xe; có công tắc tắt nội dung người lớn.
+    - Nhạc chỉ phát từ tệp do người dùng cung cấp. Vũ khí, đội tuần tra, trường bắn đều hư cấu; không bạo lực quá mức.
+20. Ngay sau đó, **cốt truyện chính thức "PLEIKU – NHỮNG NGÀY KHÔNG QUÊN"**, nguyên văn ở `docs/YEU_CAU_COT_TRUYEN.md`: 5 chương, 15 nhiệm vụ, 4 kết thúc, Mission Manager riêng (checkpoint, bỏ qua cutscene, chơi lại). Bản này thay cho sáu nhiệm vụ đầu ở mục 10 của bản gốc; nhóm chat tên "4 THẰNG PHỐ NÚI".
+
 ## 6. Nguyên văn yêu cầu gốc
 
 Người dùng gửi lúc 14:22 ngày 24/12/2026.
