@@ -1,0 +1,11 @@
+// Cột sáng đánh dấu điểm cần tới và vòng tròn dưới đất. Vẽ sau cùng, mờ dần khi lại gần.
+import { T, G, SKY_FN, FOG_FN } from './shader.js';
+export class Marker {
+  constructor(scene) {
+    const g = new T.CylinderGeometry(1, 1, 1, 40, 1, true); g.translate(0, .5, 0); const ring = new T.RingGeometry(.86, 1, 48); ring.rotateX(-Math.PI / 2); const P = [], U = [], I = []; for (const [q, k] of [[g, 0], [ring, 1]]) { const o = P.length / 3; P.push(...q.attributes.position.array); for (let i = 0; i < q.attributes.position.count; i++) U.push(k, q.attributes.position.getY(i)); I.push(...[...q.index.array].map(i => i + o)); } const b = new T.BufferGeometry(); b.setAttribute('position', new T.Float32BufferAttribute(P, 3)); b.setAttribute('aU', new T.Float32BufferAttribute(U, 2)); b.setIndex(I);
+    this.u = { ...G, uC: { value: new T.Color('#ffd24a') }, uA: { value: 1 } }; this.m = new T.Mesh(b, new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, uniforms: this.u, blending: T.CustomBlending, blendSrc: T.SrcAlphaFactor, blendDst: T.OneMinusSrcAlphaFactor, blendSrcAlpha: T.ZeroFactor, blendDstAlpha: T.OneFactor, vertexShader: 'attribute vec2 aU; varying vec2 vU; varying vec3 vW; void main(){ vU=aU; vW=(modelMatrix*vec4(position,1.)).xyz; gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.); }', fragmentShader: `varying vec2 vU; varying vec3 vW; uniform vec3 uC,uKeyE,uSH[9]; uniform float uA,uTime; void main(){ float l=max(.25,dot(uKeyE*.35+uSH[0]*.5,vec3(.33))), a=vU.x>.5?.85:.42*pow(1.-vU.y,2.2)+.05*(1.-vU.y)*sin(vU.y*26.-uTime*4.); gl_FragColor=vec4(uC*l*.9,clamp(a*uA,0.,1.)); }` })); this.m.frustumCulled = false; this.m.visible = false; this.m.renderOrder = 85; scene.add(this.m); void SKY_FN; void FOG_FN;
+  }
+  show(x, y, z, r = 1.1, col = '#ffd24a') { this.m.position.set(x, y + .06, z); this.r = r; this.u.uC.value.set(col); this.m.visible = true; this.on = 1; }
+  hide() { this.m.visible = false; this.on = 0; }
+  update(t, cam) { if (!this.on) return; const d = Math.hypot(cam.position.x - this.m.position.x, cam.position.z - this.m.position.z), k = 1 + .05 * Math.sin(t * 3); this.m.scale.set(this.r * k, 2.6 + Math.min(30, d * .16), this.r * k); this.u.uA.value = Math.min(1, Math.max(.25, (d - 1.2) / 5)); }
+}

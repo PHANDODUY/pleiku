@@ -38,6 +38,8 @@ export class Actor {
   look(o) { for (const i in o.mau || {}) { const [h, r, ...f] = o.mau[i], c = new T.Color(h); this.u.uC.value[i].set(c.r, c.g, c.b, r); this.u.uF.value[i].set(f[0] || 0, f[1] || 0, f[2] || 0, f[3] || 0); } if (o.lop !== undefined) this.u.uLay.value = o.lop; if (o.mat) { const c = new T.Color(o.mat); this.u.uIris.value.set(c.r, c.g, c.b); } }
   skin(tex) { if (tex) this.u.uSkin.value = tex; return this; }
   setLod(l) { l = Math.min(l, this.m.length - 1); if (l === this.lod) return; this.lod = l; this.m.forEach((m, i) => { m.visible = i === l; }); this.u.uS.value = this.m[l].userData.S; }
-  apply() { this.rig.write(this.tex); }
+  // noi: đang nói tới thời điểm nào (theo Actor.t), miệng mấp máy theo nhịp chữ
+  apply() { if (this.noi > Actor.t) { const r = this.rig, i = r.i.ham, t = Actor.t; r.q[i].setFromEuler(E.set(.13 * Math.max(0, Math.sin(t * 11.3)) * (.55 + .45 * Math.sin(t * 3.7)), 0, 0)); r.solve(i); } this.rig.write(this.tex); }
   dispose() { this.root.removeFromParent(); this.k.mat.dispose(); this.k.cast.dispose(); this.tex.dispose(); }
 }
+Actor.t = 0;
