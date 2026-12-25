@@ -201,3 +201,5 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #dia small{font-size:.74em}
 @media (orientation:portrait){#dia{top:24%;max-width:90vw;font-size:20px}}
 @media (orientation:landscape) and (min-width:760px){#dia{left:54%;max-width:34vw;top:calc(var(--t) + 8px);font-size:clamp(16px,2vw,26px)}}
+/* Ảnh Rom đưa cho nhóm. Chừa hàng thoại, nút bỏ qua và hai mép an toàn. */
+.anh-quan{position:fixed;z-index:29;pointer-events:none;top:calc(var(--t) + 10px);left:50%;transform:translateX(-50%) rotate(-2deg);width:min(84vw,460px);max-height:calc(100dvh - var(--t) - var(--b) - 128px);filter:drop-shadow(0 5px 10px #140e0999)}

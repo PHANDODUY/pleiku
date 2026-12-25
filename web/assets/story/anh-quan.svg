@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 378">
+  <title>Bốn ghế ngoài hiên</title>
+  <defs>
+    <linearGradient id="paper" x2=".44" y2="1">
+      <stop stop-color="#f9edce"/><stop offset="1" stop-color="#c69765"/>
+    </linearGradient>
+    <radialGradient id="fade"><stop offset=".44" stop-color="#a57540" stop-opacity="0"/><stop offset="1" stop-color="#452814" stop-opacity=".48"/></radialGradient>
+    <pattern id="tile" width="94" height="47" patternUnits="userSpaceOnUse" patternTransform="skewX(20)">
+      <path fill="#bb936e" stroke="#846752" d="M0 0h94v47H0z"/>
+      <path d="M0 24 47 0l47 24-47 23z" fill="#cfa886" opacity=".7"/>
+    </pattern>
+    <g id="chair" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-45 69 -38 2 -46 -84 Q-4 -94 45 -85 L39 2 46 74 M-24 -77 -19 -4 M0 -79V-4 M24 -78 20 -4" stroke="#553b29" stroke-width="8" fill="none"/>
+      <path d="M-42 -86Q0 -98 44 -86V-67Q0 -75 -41 -65Z" fill="#684930"/>
+      <path d="M-36 17 -39 95 M51 17 57 95 M-37 54 55 54" stroke="#513626" stroke-width="8" fill="none"/>
+      <path d="M-44 -2 42 -2 56 17 -34 17Z" fill="#c99d66" stroke="#765333" stroke-width="6"/>
+      <path d="M-35 19H55" stroke="#573921" stroke-width="9"/>
+    </g>
+  </defs>
+  <path fill="#f6e6c9" d="M0 0H640V378H0z"/>
+  <svg x="15" y="15" width="610" height="335" viewBox="0 0 610 335">
+    <path fill="url(#paper)" d="M0 0h610v335H0z"/>
+    <path fill="#927e5e" d="M0 99Q80 90 140 55T278 73Q325 90 401 47T610 73V177H0Z"/>
+    <path fill="#665d42" d="M0 88 57 67 65 53 72 67 78 45 85 77 99 58 105 71 115 61 120 77 138 68 150 81Q252 112 326 96T481 77L566 34 610 65V183H0Z"/>
+    <path fill="#dec096" d="M0 121 162 101 415 126 610 101V208H0Z"/>
+    <path fill="#805844" d="M215 128 271 91H388L421 126H391V157H229V128"/>
+    <path fill="#d6b383" d="M231 125H392V165H231z"/>
+    <path fill="#644939" d="M248 132h19v26h-19zM312 131h29v32h-29zM360 132h13v19h-13z"/>
+    <path fill="url(#tile)" d="M0 175H610V335H0Z"/>
+    <path fill="#5a3926" d="M0 0H610V18H0zM49 12H72V187H49zM494 0H515V199H494z"/>
+    <path stroke="#755139" stroke-width="8" fill="none" d="M0 147H610M0 170H610"/>
+    <path d="M36 273 397 206 566 240 245 322Z" fill="#67462d" opacity=".48"/>
+    <use href="#chair" transform="translate(233 175) scale(.78)"/>
+    <use href="#chair" transform="translate(383 174) scale(.78)"/>
+    <path fill="#603d29" d="M207 186H225V281H207zM371 184H389V274H371z"/>
+    <ellipse cx="297" cy="186" rx="119" ry="26" fill="#503526"/>
+    <ellipse cx="297" cy="177" rx="119" ry="25" fill="#997048"/>
+    <path fill="#e3d7ad" d="M277 143h34l-4 35h-26z"/>
+    <path stroke="#443a28" stroke-width="3" fill="none" d="M295 147 281 109M293 144 310 112M290 142 270 122"/>
+    <path fill="#f1d992" d="M266 118q0 -18 14 -10 4 -18 14 -2 11 -9 18 3 13 12 -3 16L277 129Z"/>
+    <use href="#chair" transform="translate(132 211) skewY(6)"/>
+    <use href="#chair" transform="translate(457 216) scale(-1 1) skewY(6)"/>
+    <path fill="#343434" stroke="#25211c" stroke-width="2" d="M408 136Q416 112 444 115L468 104 489 112 511 123 537 229 517 237 499 183 501 256Q457 269 416 243L423 164 399 215 380 205Z"/>
+    <path d="M421 125 443 115 452 123 467 107 488 111 466 141 444 129 M425 162 432 229 426 240M489 164 495 243M456 143 450 249M516 221 533 215" fill="none" stroke="#73675a" stroke-width="4"/>
+    <path fill="url(#fade)" d="M0 0h610v335H0z"/>
+    <path stroke="#fff6dd" opacity=".38" stroke-width="1.3" fill="none" d="M73 0 67 320M480 0 480 55M612 268 420 277 278 272 7 280M562 22 575 329"/>
+  </svg>
+  <text x="592" y="370" font-family="monospace" font-size="15" letter-spacing="3" text-anchor="end" fill="#815b43">PLEIKU</text>
+</svg>

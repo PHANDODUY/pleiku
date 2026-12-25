@@ -156,6 +156,14 @@ Quán người dùng nêu tên:
 
 Link share.google người dùng gửi mở ra bản đồ Google của thành phố Pleiku.
 
+## U-ories 2
+
+`game/story/toCafe.js` điều khiển tuyến đi và kiểm tra ô địa danh trong `stream.lm` trước khi mở bàn. `world/sites.js` lưu chung cao độ ghế và bàn cho `sitebuild.js` và `game/story/cafe.js`. Các hình khối tĩnh gộp vào lưới quán. `actors/coffee.js` dùng lại hình học của từng loại ly và khay. Chỉ tạo vật thể khi nhận món và gỡ chúng khi thoát nhiệm vụ.
+
+`truyen.cur.v.cafe` giữ món, số ngụm, đáp án và biên lai. `game/story/bill.js` đối chiếu với giá trong `game/items.js` và ghi toàn bộ khoản trả trong một lần lưu. `truyen.chon` giữ `m02.bao`, `m02.xe`, `m02.mon`, `m02.anh`, `m02.olai` và `m02.hoadon`. Cờ ảnh chỉ mở thêm câu nhận xét ở m09.
+
+Bàn ghế, ly, khay, hình minh họa `assets/story/anh-quan.svg` và hiệu ứng âm thanh của cảnh được tạo trong dự án. Không có giấy phép bên thứ ba mới.
+
 ## Nguồn dữ liệu và giấy phép
 
 | Nguồn | Dùng cho | Giấy phép |

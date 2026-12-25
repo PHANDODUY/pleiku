@@ -68,7 +68,28 @@ const DUNG = {
   },
   // ---- bàn ghế vỉa hè U-ories 2
   quan_uories2(c) {
-    const { B, f, P } = c; rect(B, f, [-4.6, -.015, 6.2], [9.2, 0, 0], [0, 0, -6.2], null, 0xb8745a, K.TILES, .97); sanTruoc(c, -4.6, 4.6, 6.2); for (const [i, [s, q]] of P.ban.entries()) { box(B, f, s - .34, s + .34, .46, .50, q - .26, q + .26, 0x6e4a30, K.WOOD, S6); for (const a of [-.29, .29]) for (const b of [-.21, .21]) box(B, f, s + a - .018, s + a + .018, 0, .46, q + b - .018, q + b + .018, 0x3a2a1e, K.WOOD, 'FBLR'); for (let k = 0; k < 4; k++) { const t = k * PI / 2 + PI / 4; c.vat('ghe_dau', s + Math.sin(t) * .78, q + Math.cos(t) * .72, 0, t, .95, (i * 4 + k) / 8); } lathe(B, f, s, q, [[.045, .50], [.05, .56], [.045, .57], [.035, .52]], 10, 0x7a4a33, K.TILES, { cap: false }); }
+    const { B, f, P } = c; rect(B, f, [-4.6, -.015, 6.2], [9.2, 0, 0], [0, 0, -6.2], null, 0xb8745a, K.TILES, .97); sanTruoc(c, -4.6, 4.6, 6.2);
+    // Mặt bàn 68 cm, ghế 44 cm cùng bản vẽ với điểm đặt hông và ly.
+    awning(B, f, -4.48, 4.48, 3.01, 0, 5.75, 0, 0x486451);
+    for (const [i, [s,q]] of P.ban.entries()) {
+      const top = P.tableHeight, wood = 0x88512f, iron = 0x283331;
+      for (let u=0;u<5;u++) {
+        const x = s-.41+u*.164;
+        box(B,f,x,x+.162,top-.044,top,q-.33,q+.33,u%2?wood:0x935835,K.WOOD,S6);
+      }
+      for (const a of [-.33,.33]) for (const b of [-.25,.25])
+        box(B,f,s+a-.021,s+a+.021,0,top-.044,q+b-.021,q+b+.021,iron,K.METAL,'FBLR');
+      for (const seat of P.stools[i]) {
+        const {s:x,q:z,h} = seat;
+        lathe(B,f,x,z,[[.16,h-.045],[.185,h-.035],[.185,h-.007],[.178,h],[.001,h]],20,wood,K.WOOD);
+        for (const u of [-1,1]) for (const v of [-1,1]) {
+          beam(B,f,[x+u*.147,0,z+v*.147],[x+u*.10,h-.035,z+v*.10],.016,6,iron,K.METAL);
+          beam(B,f,[x+u*.128,.16,z+v*.128],[x-v*.128,.16,z+u*.128],.009,5,iron,K.METAL);
+        }
+      }
+      lathe(B,f,s,q,[[.041,top],[.038,top+.082],[.042,top+.085],[.032,top+.055]],12,0x35533e,K.TILES,{cap:false});
+      for (let n=-2;n<=2;n++) beam(B,f,[s,top+.052,q],[s+n*.012,top+.125+.004*n,q+n*.01],.003,4,0xf0d5a1,K.WOOD);
+    }
     for (const s of [-1.7, 1.7]) c.vat('chau_cay_2', s, .7, 0, 1, .9); const g = sub(f, 3.9, 0, 5.4, -.35); /* bảng đứng ghi món */ c.cay(-3.7, 5.3, 6, .9, .1); bonCay(B, f, -3.7, 5.3, 0, .8); for (const k of [-1, 1]) { const e = sub(g, 0, 0, k * .16, k > 0 ? 0 : PI); beam(B, e, [-.28, 0, .10], [-.28, 1.02, -.12], .016, 4, 0x6e4a30, K.WOOD); beam(B, e, [.28, 0, .10], [.28, 1.02, -.12], .016, 4, 0x6e4a30, K.WOOD); rect(B, e, [-.26, .28, .055], [.52, 0, 0], [0, .72, -.155], null, 0x20302a, K.PLAIN); for (let i = 0; i < 5; i++) rect(B, e, [-.20, .80 - i * .12, .062 - (.52 - i * .12) * .215], [.24 + c.h(i, k) * .16, 0, 0], [0, .035, -.0075], null, i ? 0xdfe3d6 : 0xffd27a, K.PLAIN); } c.den(0, 2.5, 1.8, 9, VANG, 7); for (let i = 0; i <= 12; i++) { const u = i / 12, a = [-4.4 + 8.8 * u, 2.95 - .45 * Math.sin(u * PI), 5.6]; if (i) { const v = (i - 1) / 12; beam(B, f, [-4.4 + 8.8 * v, 2.95 - .45 * Math.sin(v * PI), 5.6], a, .006, 3, 0x1d1f21, K.PLAIN); } ball(B, f, [a[0], a[1] - .06, a[2]], .035, 6, 0xffd9a0, K.LAMP); } for (const s of [-4.4, 4.4]) beam(B, f, [s, 0, 5.6], [s, 3.0, 5.6], .03, 6, 0x4a3a2c, K.WOOD); c.den(0, 2.4, 5.4, 8, VANG, 5);
   },
   // ---- trường học: cổng, sân, dãy phòng

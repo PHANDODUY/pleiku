@@ -25,7 +25,7 @@ export async function hello(m, f, c) {
     v.pose(0);
     f.shot(goc(at(3.5, 1.75, 1.35), at(.3, 0, .95), 42));
     a.friends.leave('duyno');
-    await f.wait(1.22);
+    await m.guard(f.wait(1.22));
     // Để Transfer kết thúc cả khi người chơi chạm Bỏ qua ngay khung đầu.
     await m.until(() => !a.trs.some(t => t.m.id === 'duyno'));
     const d = m.man('duyno');
@@ -82,6 +82,8 @@ export async function driveToCafe(m) {
   m.clean.push(off);
   try {
     await m.until(() => {
+      // Nút Xuống xe của HUD cũng là xác nhận nếu đã dừng trong vùng đỗ.
+      if (!parked && a.tr && !a.tr.e && a.tr.seat < 0 && dist(a.tr.v.b,r)<5) parked=a.tr.v;
       if (parked) return a.on === 'bo' && !a.tr;
       const car = a.on === 'xe', p = a.gps.pos(), d = dist(p, r);
       if (car && d < 170 && !warmup) { warm(m); warmup = true; }
@@ -104,15 +106,17 @@ export async function driveToCafe(m) {
   } finally { off(); clear(); a.marker.hide(); a.gps.set(null); a.hud.kA = null; m.cho = null; }
   const b = parked.b;
   m.v.park = [parked.uid, b.x, b.z, b.yaw];
+  m.S.d.truyen.chon['m02.xe'] = m.v.park;
   a.gps.set(...noi('quan_uories2').W(0, 6.1), 'Cửa U-ories 2', 1);
 }
 
-export function resumeCafe(m) {
+export function resumeCafe(m, next = false) {
   const P = noi('quan_uories2'), r = parking(m);
-  const [id, x, z, yaw] = m.v.park || ['ab_tienno', r.x, r.z, r.yaw];
+  const spot = next ? m.chosen('m02.xe') : m.v.park;
+  const [id, x, z, yaw] = spot || ['ab_tienno', r.x, r.z, r.yaw];
   dauXe(m, ...P.W(0, 10), r.yaw, ['ab_duyno','ab_rom','suv_duccong'].filter(u => u !== id));
   m.parkAt(id, x, z, yaw);
-  m.time(7.6);
+  m.time(next ? 8.4 : 7.6);
   m.put('tienno', ...P.W(1.2, 7), P.yaw(Math.PI));
   ban.forEach((k,i) => m.put(k, ...P.W(-1.6 + i * 1.25, 6.8), P.yaw(Math.PI)));
 }
@@ -121,12 +125,14 @@ export async function enterCafe(m) {
   const a = m.a, P = noi('quan_uories2'), stream = a.V.stream;
   warm(m);
   await m.go(...P.W(0, 6.1), { foot:1, r:2.25, text:'Đi bộ tới cửa U-ories 2', ten:'Cửa U-ories 2' });
-  let t = 0;
-  await m.until(dt => {
-    if (stream.lm.has(P.id)) return true;
+  let t = 0, elapsed = 0;
+  const ready = await m.until(dt => {
+    if (stream.lm.has(P.id)) return 'ok';
+    if ((elapsed += dt) > 18) return 'timeout';
     if ((t -= dt) <= 0) { t = .35; stream.update(a.me.w.p); warm(m); }
     return false;
   });
+  if (ready !== 'ok') m.fail('Chưa tải được bàn ghế U-ories 2. Thử lại ở cửa quán nhé.');
   const here = k => {
     const o = m.man(k);
     return !o.veh && !o.fr.up && !a.trs.some(q => q.m === o) && dist(o.w.p,P) < 13;
